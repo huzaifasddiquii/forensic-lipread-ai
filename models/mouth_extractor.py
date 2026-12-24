@@ -107,7 +107,7 @@ def cut_mouths(measured, numbers):
         k = k + filled[i].mean(0) - k.mean(0)                   # smooth the shape, but stay on the face
         t = int(nearest[i])
         if t not in cache:
-            cache = {t: cv2.imdecode(measured[t]["patch"], cv2.IMREAD_GRAYSCALE)}
+            cache = {t: cv2.imdecode(np.frombuffer(measured[t]["patch"].tobytes(), np.uint8), cv2.IMREAD_GRAYSCALE)}
         back = cv2.invertAffineTransform(measured[t]["to_patch"])
         lips[i] = _warp(cache[t], _lip_transform(k), back)[4:92, 4:92]
         faces[i] = _warp(cache[t], _face_transform(k), back)[4:92, 4:92]

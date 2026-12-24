@@ -92,11 +92,10 @@ def _process(items, mode, engine):
     try:
         with st.status("Checking the video", expanded=True) as status:
             for name, data in items:
-                status.update(label=f"Checking {name}")
-                clip = session.add_clip(name, data)
+                status.update(label=f"Checking {name}", expanded=True)
+                bar = st.progress(0.0, "Starting")
+                clip = session.add_clip(name, data, lambda share, text, b=bar, n=name: b.progress(min(1.0, share), f"{n}: {text}"))
                 s.clips.append(clip)
-                bar = st.progress(0.0, "Finding faces")
-                session.scan(clip, lambda share, text, b=bar, n=name: b.progress(share, f"Finding faces in {n}. {text}"))
                 n = len(clip.scan.people)
                 bar.progress(1.0, f"{name}: {n} {'person' if n == 1 else 'people'} found")
             status.update(label="Finished", state="complete", expanded=False)
@@ -107,6 +106,12 @@ def _process(items, mode, engine):
     except ModelDownloadError as e:
         session.reset()
         st.error(f"The face models could not be downloaded. {e}. Check the internet connection and try again.")
+    except MemoryError:
+        session.reset()
+        st.error("This video needs more memory than the server has, so it was stopped. Cut out a shorter part, or save it in Full HD (1080p), and try again.")
+    except RuntimeError:
+        session.reset()
+        st.error("Something went wrong with this video, and nothing was kept. Try again. If it happens again, save the video as an MP4 in Full HD (1080p) first.")
 
 
 def upload():

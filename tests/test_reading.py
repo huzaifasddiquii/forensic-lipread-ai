@@ -97,7 +97,7 @@ def test_split_decoder_gives_identical_numbers(models):
     memory = models.net["avsr_encoder"].run(None, {"video": ((lips.astype(np.float32) / 255 - .421) / .165)[None, None]})[0].reshape(1, 12, 768)
     ys = np.array([[AVSR_EOS, 5, 100], [AVSR_EOS, 9, 3]])
     whole = ort.InferenceSession(str(path_of("avsr_decoder"))).run(None, {"ys": ys, "memory": np.repeat(memory, 2, 0)})[0]
-    split = models.next_avsr(ys, models.encode(lips, lips)["avsr"][:1])
+    split = models.next_avsr(ys, models.prepare_decoder(models.look_avsr(lips))["avsr"][:1])
     assert np.abs(whole - split).max() < 1e-4
 
 

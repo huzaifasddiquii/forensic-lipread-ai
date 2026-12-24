@@ -91,9 +91,10 @@ Click **Upload a video**, then **Use the example conversation** for a first try.
 3. In **Advanced settings** choose Python 3.12. No secrets are needed.
 4. Open the app and run the example once, so the models are downloaded before you show it to anyone.
 
-**Will it fit?** In tests the app used at most 1.9 GB of memory. Community Cloud allows
-[about 2.7 GB and 2 CPU cores](https://docs.streamlit.io/deploy/streamlit-community-cloud/manage-your-app), so one analysis at a time is fine,
-and the app makes other visitors wait their turn. It has no graphics card: plan 4 to 5 seconds of waiting for each second of speech, and more
+**Will it fit?** Yes. With two visitors uploading 4K videos at the same time, the app used at most 1.4 GB of memory. Community Cloud allows
+[about 2.7 GB and 2 CPU cores](https://docs.streamlit.io/deploy/streamlit-community-cloud/manage-your-app). Finding faces and reading lips run in a
+separate helper process that gives its memory back when it is done, and other visitors wait their turn. If the helper ever fails, the visitor sees
+a message and the app keeps running. It has no graphics card: plan 4 to 5 seconds of waiting for each second of speech, and more
 when the server is busy. "Faster" needs about 2 seconds.
 
 **For many users or long videos**, use a server with more CPU cores or an NVIDIA GPU. The `Dockerfile` works on any container host. With a GPU, replace

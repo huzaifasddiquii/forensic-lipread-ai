@@ -10,6 +10,7 @@ from models.face_tracker import FaceTracker, ShotDetector, group_tracks, surroun
 from models.mouth_extractor import MouthExtractor
 from pipeline import video_loader
 from utils.logging_config import get_logger
+from utils.stored import PictureStore
 
 log = get_logger("lipread.scan")
 
@@ -40,11 +41,13 @@ class Scan:
         return self.frames / config.FPS
 
 
-def scan_clip(path, progress=lambda share, text: None, expected_frames=None):
+def scan_clip(path, progress=lambda share, text: None, expected_frames=None, preview=None, store=None):
+    """preview: also write a small silent copy there. store: keep the face pictures in this file instead of in memory."""
     detector, tracker, cut = FaceDetector(), FaceTracker(), ShotDetector()
     n = w = h = 0
+    store = PictureStore(store) if store else None
     with MouthExtractor() as mouths:
-        for t, frame in video_loader.frames(path):
+        for t, frame in video_loader.frames(path, preview):
             h, w = frame.shape[:2]
             if cut(frame):
                 tracker.cut()
@@ -55,6 +58,8 @@ def scan_clip(path, progress=lambda share, text: None, expected_frames=None):
                 m = mouths.measure(frame, tr.box)
                 if m is None or _strayed(m["box"], tr.box):
                     continue
+                if store:
+                    m["patch"] = store.add(m["patch"].tobytes())
                 tr.frames[t], tr.last = m, t
                 tr.box = 0.5 * tr.box + 0.5 * _like_detector(m["box"])      # follow the head between looks
                 if len(tr.looks) < 8 and t % 5 == 0:
@@ -65,7 +70,9 @@ def scan_clip(path, progress=lambda share, text: None, expected_frames=None):
             tracker.expire(t)
             n = t + 1
             if t % 10 == 0:
-                progress(min(0.99, n / expected_frames) if expected_frames else 0.0, f"Frame {n}")
+                progress(min(0.99, n / expected_frames) if expected_frames else 0.0, f"finding faces, {n / config.FPS:.0f} seconds done")
+    if store:
+        store.close()
     tracks = [tr for tr in tracker.finish() if len(tr.frames) >= config.MIN_TRACK_SECONDS * config.FPS]
     scan = Scan(n, w, h, tracker.shot + 1, _people(tracks))
     log.info("scanned %d frames, %d shots, %d people", n, scan.shots, len(scan.people))

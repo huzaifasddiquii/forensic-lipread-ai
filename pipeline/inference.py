@@ -1,5 +1,4 @@
 """Second pass: decide when each chosen person speaks, and read those parts."""
-import threading
 import time
 
 import numpy as np
@@ -12,7 +11,6 @@ from utils.helpers import runs
 from utils.logging_config import get_logger
 
 log = get_logger("lipread.read")
-_one_at_a_time = threading.Semaphore(1)         # two readings at once would only slow each other down
 
 
 def speech_parts(track_frames, total):
@@ -48,14 +46,13 @@ def _split(a, b, active):
     return [(a, cut)] + _split(cut, b, active)
 
 
-def read_part(models, track_frames, a, b, mode):
-    """Read one stretch of one person. Returns (words, detail)."""
-    lips, faces = cut_mouths(track_frames, range(a, b))
-    enc = models.encode(lips, faces, with_flare=mode != "commands")     # command mode uses only Auto-AVSR
+def read_part(models, seen, a, b, mode):
+    """Turn what the networks saw in one stretch into words. Returns (words, detail)."""
+    enc = models.prepare_decoder(seen)
     candidates, favorites = (decoder.read_commands if mode == "commands" else decoder.read)(models, enc)
     kind = "commands" if mode == "commands" else models.engine
     words = transcript_generator.words_of(candidates, favorites, enc, a, kind) if candidates else []
-    covered = quality.covered_frames(lips)
+    covered = seen["covered"]
     if covered.any():                                   # never trust words read while the mouth is covered
         for w in words:
             i, j = int(w["start"] * config.FPS) - a, int(np.ceil(w["end"] * config.FPS)) - a
@@ -72,16 +69,34 @@ def read_clip(models, scan, people, mode="open", clip=0, progress=lambda share, 
     jobs = [(p, track.frames, a, b) for p in people for track in p.tracks
             for a, b in speech_parts(track.frames, scan.frames)]
     jobs.sort(key=lambda j: j[2])
-    pieces, started = [], time.time()
+    pieces, seen, started = [], [], time.time()
     total = sum(b - a for *_, a, b in jobs) or 1
-    done = 0
-    with _one_at_a_time:
-        for person, frames, a, b in jobs:
-            progress(done / total, f"{person.id}: {a / config.FPS:.1f} to {b / config.FPS:.1f} seconds")
-            words, detail = read_part(models, frames, a, b, mode)
-            pieces.append({"clip": clip, "person": person.id, "start": round(a / config.FPS, 2),
-                           "end": round(b / config.FPS, 2), "words": words, "detail": detail})
+    flare = models.engine == "best" and mode != "commands"              # command mode uses only Auto-AVSR
+    rounds = {"look": (0.0, 0.35), "look again": (0.35, 0.35), "decide": (0.7, 0.3)} if flare else {"look": (0.0, 0.6), "decide": (0.6, 0.4)}
+
+    def each(name, what):
+        """Goes through all stretches and reports how far it is."""
+        (start, size), done = rounds[name], 0
+        for n, (person, frames, a, b) in enumerate(jobs):
+            progress(start + size * done / total, f"{person.id}: {what} {a / config.FPS:.1f} to {b / config.FPS:.1f} seconds")
+            yield n, person, frames, a, b
             done += b - a
+
+    # One network after the other instead of one stretch after the other, so they never have to be in memory together.
+    for n, person, frames, a, b in each("look", "watching the lips,"):
+        lips, _ = cut_mouths(frames, range(a, b))
+        seen.append({**models.look_avsr(lips), "covered": quality.covered_frames(lips)})
+    models.done_with("avsr_encoder")
+    if flare:
+        for n, person, frames, a, b in each("look again", "second model,"):
+            seen[n]["flare"] = models.look_flare(*cut_mouths(frames, range(a, b)))
+        models.done_with("flare_encoder")
+    for n, person, frames, a, b in each("decide", "choosing the words,"):
+        words, detail = read_part(models, seen[n], a, b, mode)
+        pieces.append({"clip": clip, "person": person.id, "start": round(a / config.FPS, 2),
+                       "end": round(b / config.FPS, 2), "words": words, "detail": detail})
+        seen[n] = None
+    models.done_with("avsr_prepare", "avsr_step", "flare_decoder")
     progress(1.0, "Done")
     log.info("read %.1f seconds of speech in %.1f seconds", total / config.FPS, time.time() - started)
     return pieces

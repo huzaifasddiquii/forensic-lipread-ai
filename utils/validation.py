@@ -9,6 +9,7 @@ import cv2
 import imageio_ffmpeg
 
 import config
+from pipeline.video_loader import open_video
 
 
 class VideoProblem(ValueError):
@@ -56,7 +57,7 @@ def check_video(path, name=None):
     video = re.search(r"Stream #.*?: Video: (\w+)", text)
     if not video:
         raise VideoProblem(f"{name} has no readable picture. The file is damaged or is not a video.")
-    cap = cv2.VideoCapture(str(path))
+    cap = open_video(path)
     ok, frame = cap.read()
     fps, promised = cap.get(cv2.CAP_PROP_FPS), cap.get(cv2.CAP_PROP_FRAME_COUNT)
     cap.release()
@@ -86,15 +87,19 @@ def check_video(path, name=None):
 
 
 def _count_frames(path, fps):
-    """Count by reading. The number written in the file header is often wrong."""
-    cap, n, last = cv2.VideoCapture(str(path)), 0, 0.0
-    while cap.grab():
-        n += 1
-        last = cap.get(cv2.CAP_PROP_POS_MSEC) / 1000
-        if n > config.MAX_SECONDS * 250:
-            break
-    cap.release()
-    return n, max(n / fps, last + 1 / fps if last < 1e6 else 0)
+    """Number of pictures and length in seconds, from the list of pictures in the file. The header is often wrong.
+
+    The pictures are not decoded for this, so it takes a moment even for a big 4K video.
+    """
+    cmd = [imageio_ffmpeg.get_ffmpeg_exe(), "-nostdin", "-loglevel", "error", "-i", str(path), "-map", "0:v:0", "-c", "copy",
+           "-t", str(config.MAX_SECONDS + 5), "-f", "framecrc", "-"]
+    lines = subprocess.run(cmd, capture_output=True, text=True, errors="replace", timeout=120).stdout.splitlines()
+    unit = next((l.split(":")[1] for l in lines if l.startswith("#tb")), "1/1000")
+    unit = int(unit.split("/")[0]) / int(unit.split("/")[1])
+    times = [int(l.split(",")[2]) for l in lines if l and l[0] != "#"]
+    known = [t * unit for t in times if t > -2 ** 62]                   # some old formats leave out the time
+    last = max(known) - min(known) if known else 0.0
+    return len(times), last + 1 / fps if len(known) > 0.5 * len(times) else len(times) / fps
 
 
 def to_json(data):

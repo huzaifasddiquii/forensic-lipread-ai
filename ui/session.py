@@ -12,13 +12,9 @@ import streamlit as st
 
 import config
 from forensic import metadata, quality_analysis
-from models.visual_speech_model import LipReadingModels
-from pipeline import video_loader
-from pipeline.inference import read_clip
-from pipeline.preprocessing import Person, scan_clip
+from pipeline import jobs
+from pipeline.preprocessing import Person
 from pipeline.transcript_generator import calibration, conversation
-from utils.downloads import missing, path_of
-from utils.validation import check_video
 
 COLORS = ["#d28e05", "#338ced", "#00a888", "#9887ef"]
 # 12 points around the lips and 8 around the opening are enough to draw the mouth over the video
@@ -53,21 +49,15 @@ def reset():
     s.workdir = tempfile.TemporaryDirectory(prefix="lipread_")
 
 
-def add_clip(name, data):
-    """Keep the original exactly as uploaded, check it, and make a small silent copy for the browser."""
+def add_clip(name, data, progress):
+    """Keep the original exactly as uploaded, check it, make a small silent copy for the browser and find the faces."""
     folder = Path(state().workdir.name) / uuid.uuid4().hex
     folder.mkdir()
     path = folder / ("original" + Path(name).suffix.lower())
     path.write_bytes(data)
-    info = check_video(path, name)
     path.chmod(0o444)
-    preview = video_loader.preview_mp4(path, folder / "preview.mp4").read_bytes()
-    return Clip(path, metadata.file_facts(path, info), info, preview)
-
-
-def scan(clip, progress):
-    clip.scan = scan_clip(clip.path, progress, round(clip.info.duration * config.FPS))
-    clip.quality = {p.id: quality_analysis.describe(p, clip.scan.frames) for p in clip.scan.people}
+    out = jobs.run("prepare", progress, path=str(path), name=name, folder=str(folder))
+    return Clip(path, out["file"], out["info"], (folder / "preview.mp4").read_bytes(), out["scan"], out["quality"])
 
 
 def set_default_names():
@@ -85,24 +75,6 @@ def color_of(name):
     return COLORS[order.index(name) % len(COLORS)] if name in order else COLORS[0]
 
 
-@st.cache_resource(max_entries=1, show_spinner="Loading the lip-reading models")
-def _models(engine):
-    return LipReadingModels(engine)
-
-
-def models(engine, progress):
-    keys = config.ENGINES[engine]["files"]
-    todo = missing(keys)
-    whole = sum(config.FILES[k].megabytes for k in todo) or 1
-    before = 0
-    for k in todo:
-        size = config.FILES[k].megabytes
-        path_of(k, lambda have, total, b=before, z=size: progress(min(1.0, (b + have / max(total, 1) * z) / whole),
-                                                                  f"Downloading models, {b + have / 1e6:.0f} of {whole} MB. This happens only once."))
-        before += size
-    return _models(engine)
-
-
 def _joined(i, clip):
     """Chosen people of one clip. The same name twice means: this is one person."""
     s, by_name = state(), {}
@@ -116,17 +88,16 @@ def _joined(i, clip):
 
 def read(progress):
     s = state()
-    net = models(s.engine, progress)
     chosen = [_joined(i, c) for i, c in enumerate(s.clips)]
-    pieces, busy = [], [i for i, c in enumerate(chosen) if c]
-    for k, i in enumerate(busy):
-        head = f"Clip {i + 1}. " if len(s.clips) > 1 else ""
 
-        def step(share, text, k=k, i=i, head=head):
-            for p in chosen[i]:                         # show the typed name instead of the internal id
-                text = text.replace(p.id + ":", s.names[f"{i}:{p.id}"] + ":")
-            progress((k + share) / len(busy), head + text)
-        pieces += read_clip(net, s.clips[i].scan, chosen[i], s.mode, i, step)
+    def step(share, text):                              # show the typed name instead of the internal id
+        i = int(text[5:text.index(".")]) - 1 if text.startswith("Clip ") else next(i for i, c in enumerate(chosen) if c)
+        for p in chosen[i]:
+            text = text.replace(p.id + ":", s.names[f"{i}:{p.id}"] + ":")
+        progress(share, text)
+    out = jobs.run("read", step, engine=s.engine, mode=s.mode,
+                   clips=[(i, s.clips[i].scan, people) for i, people in enumerate(chosen) if people])
+    pieces = out["pieces"]
     turns = conversation(pieces)
     s.result = {
         "names": dict(s.names), "turns": turns,
@@ -134,7 +105,7 @@ def read(progress):
                    "people": [{"id": p.id, "name": s.names[f"{i}:{p.id}"], "read": bool(s.chosen.get(f"{i}:{p.id}")),
                                "quality": c.quality[p.id], "hidden": quality_analysis.hidden_parts(p, c.scan.frames)}
                               for p in c.scan.people]} for i, c in enumerate(s.clips)],
-        "processing": metadata.processing_facts(s.engine, s.mode, net.device)}
+        "processing": metadata.processing_facts(s.engine, s.mode, out["device"])}
     s.player = player_data(chosen)
     return s.result
 
