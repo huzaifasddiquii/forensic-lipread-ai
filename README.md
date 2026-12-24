@@ -3,6 +3,8 @@
 Reads the lips of people in silent English video and writes the conversation: who spoke, when, and what they said. Every word is
 marked as recognised, uncertain or unintelligible.
 
+**Try it live: [forensic-lipread-ai.streamlit.app](https://forensic-lipread-ai.streamlit.app)**. Open *Upload video* and press *Use the example conversation*.
+
 It uses only the picture. Sound is removed before any analysis, and no text generator corrects or completes the words.
 
 > AI-generated visual speech predictions are probabilistic and may be inaccurate. They are investigative leads, not verified statements

@@ -32,3 +32,8 @@ jobs:
           python -c "from utils.downloads import path_of; import config; [path_of(k) for k in config.FILES]"
       - name: Run all tests
         run: python -m pytest -q
+      - name: The start file really starts the app
+        run: |
+          bash start_mac.command --server.headless true --server.port 8765 > start.log 2>&1 &
+          for i in $(seq 90); do sleep 5; curl -sf http://localhost:8765/_stcore/health && exit 0; done
+          cat start.log; exit 1
