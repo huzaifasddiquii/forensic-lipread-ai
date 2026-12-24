@@ -1,0 +1,180 @@
+{
+ "best": {
+  "weights": [
+   0.12827,
+   2.42357,
+   0.45053
+  ],
+  "intercept": -0.21564,
+  "limits": [
+   0.79,
+   0.45
+  ],
+  "words": 487,
+  "clips": 47,
+  "labels": {
+   "Recognised": {
+    "words": 334,
+    "right": 0.931
+   },
+   "Uncertain": {
+    "words": 124,
+    "right": 0.685
+   },
+   "Unintelligible": {
+    "words": 29,
+    "right": 0.379
+   }
+  },
+  "average_gap": 0.027,
+  "reliability": [
+   {
+    "predicted": 0.201,
+    "right": 0.471,
+    "words": 17
+   },
+   {
+    "predicted": 0.403,
+    "right": 0.312,
+    "words": 16
+   },
+   {
+    "predicted": 0.611,
+    "right": 0.604,
+    "words": 53
+   },
+   {
+    "predicted": 0.754,
+    "right": 0.702,
+    "words": 47
+   },
+   {
+    "predicted": 0.858,
+    "right": 0.805,
+    "words": 41
+   },
+   {
+    "predicted": 0.939,
+    "right": 0.946,
+    "words": 313
+   }
+  ]
+ },
+ "commands": {
+  "weights": [
+   0.70771,
+   0.0,
+   0.37771
+  ],
+  "intercept": 2.07761,
+  "limits": [
+   0.75,
+   0.45
+  ],
+  "words": 60,
+  "clips": 10,
+  "labels": {
+   "Recognised": {
+    "words": 46,
+    "right": 0.978
+   },
+   "Uncertain": {
+    "words": 12,
+    "right": 0.833
+   },
+   "Unintelligible": {
+    "words": 2,
+    "right": 0.0
+   }
+  },
+  "average_gap": 0.052,
+  "reliability": [
+   {
+    "predicted": 0.391,
+    "right": 0.0,
+    "words": 3
+   },
+   {
+    "predicted": 0.635,
+    "right": 1.0,
+    "words": 4
+   },
+   {
+    "predicted": 0.768,
+    "right": 0.667,
+    "words": 3
+   },
+   {
+    "predicted": 0.892,
+    "right": 1.0,
+    "words": 1
+   },
+   {
+    "predicted": 0.979,
+    "right": 0.98,
+    "words": 49
+   }
+  ]
+ },
+ "fast": {
+  "weights": [
+   0.23558,
+   0.0,
+   0.8831
+  ],
+  "intercept": 1.25907,
+  "limits": [
+   0.85,
+   0.45
+  ],
+  "words": 489,
+  "clips": 47,
+  "labels": {
+   "Recognised": {
+    "words": 321,
+    "right": 0.931
+   },
+   "Uncertain": {
+    "words": 131,
+    "right": 0.649
+   },
+   "Unintelligible": {
+    "words": 37,
+    "right": 0.378
+   }
+  },
+  "average_gap": 0.047,
+  "reliability": [
+   {
+    "predicted": 0.153,
+    "right": 0.308,
+    "words": 26
+   },
+   {
+    "predicted": 0.445,
+    "right": 0.4,
+    "words": 20
+   },
+   {
+    "predicted": 0.603,
+    "right": 0.5,
+    "words": 30
+   },
+   {
+    "predicted": 0.759,
+    "right": 0.605,
+    "words": 43
+   },
+   {
+    "predicted": 0.847,
+    "right": 0.837,
+    "words": 86
+   },
+   {
+    "predicted": 0.921,
+    "right": 0.947,
+    "words": 284
+   }
+  ]
+ }
+}

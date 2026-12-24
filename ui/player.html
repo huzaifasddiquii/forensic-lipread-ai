@@ -1,0 +1,164 @@
+<!-- The transcript player. app data arrives in place of __DATA__; all names and words are inserted as plain text. -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  @import url("https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600&family=Barlow:wght@400;500;600&display=swap");
+  :root { --panel:#241a1d; --line:#46343a; --ink:#f5eaea; --soft:#bfa3a8; --lip:#e5495f; }
+  * { box-sizing: border-box; }
+  body { margin: 0; color: var(--ink); font: 16px/1.45 Barlow, system-ui, sans-serif; }
+  .top { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 18px; }
+  .stage { position: relative; background: #0b0708; }
+  video, canvas { display: block; width: 100%; }
+  canvas { position: absolute; inset: 0; height: 100%; pointer-events: none; }
+  .sub { background: #0b0708; text-align: center; padding: 8px 14px 11px; min-height: 52px; font-size: clamp(17px, 2.1vw, 22px); font-weight: 600; }
+  .bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 10px 0 4px; }
+  button { font: inherit; color: var(--ink); background: var(--panel); border: 1px solid var(--line); border-radius: 4px; padding: 6px 14px; cursor: pointer; }
+  button:hover { border-color: #7a5b63; }
+  button.main { background: #b72c43; border-color: #b72c43; font-weight: 600; min-width: 84px; }
+  button[aria-pressed=true] { border-color: var(--ink); }
+  button:focus-visible, .w:focus-visible, .cue:focus-visible { outline: 3px solid #ffb3bb; outline-offset: 2px; }
+  .time { margin-left: auto; color: var(--soft); font-variant-numeric: tabular-nums; }
+  .talk { background: var(--panel); display: flex; flex-direction: column; min-height: 320px; max-height: 560px; }
+  .turns { overflow-y: auto; padding: 14px 16px 8px; flex: 1; scroll-behavior: smooth; }
+  .turn { border-left: 4px solid var(--c); padding: 2px 0 2px 12px; margin: 0 34px 18px 0; }
+  .turn.right { margin: 0 0 18px 34px; border-left: 0; border-right: 4px solid var(--c); padding: 2px 12px 2px 0; text-align: right; }
+  .who { font-weight: 600; } .when { color: var(--soft); font-size: 14px; margin: 0 8px; font-variant-numeric: tabular-nums; }
+  .also { display: block; color: var(--soft); font-size: 14px; }
+  .words { font-size: 19px; line-height: 1.62; }
+  .w { font: inherit; background: none; border: 0; border-radius: 3px; padding: 1px 3px; color: #a8898f; transition: color .12s, background .12s; }
+  .w.said { color: var(--ink); } .w.now { background: var(--c); color: #120a0c; }
+  .w.u { text-decoration: underline wavy #e3a33b 1.5px; text-underline-offset: 5px; }
+  .w.x { background: repeating-linear-gradient(135deg, #6b5057 0 4px, #46343a 4px 8px); color: transparent; min-width: 44px; }
+  .clip { color: var(--soft); font: 600 18px "Barlow Condensed", sans-serif; margin: 4px 0 10px; }
+  .info { border-top: 1px solid var(--line); padding: 10px 16px; min-height: 74px; color: var(--soft); font-size: 15px; }
+  .info b { color: var(--ink); }
+  .lanes { margin-top: 16px; position: relative; }
+  .lane { display: grid; grid-template-columns: 110px 1fr; align-items: center; margin-bottom: 7px; }
+  .lane > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding-right: 10px; font-weight: 500; }
+  .track { position: relative; height: 30px; background: #0b0708; }
+  .cue { position: absolute; top: 4px; bottom: 4px; padding: 0; min-width: 3px; border: 0; border-radius: 2px; background: var(--c); }
+  .cue.u { background: repeating-linear-gradient(90deg, var(--c) 0 3px, transparent 3px 5px); }
+  .cue.x { background: #6b5057; }
+  .head { position: absolute; top: 0; bottom: 0; width: 2px; background: #fff; pointer-events: none; }
+  .key { display: flex; flex-wrap: wrap; gap: 4px 20px; color: var(--soft); font-size: 14px; padding-left: 110px; }
+  .key i { display: inline-block; width: 20px; height: 11px; margin-right: 6px; background: #cdb5b9; border-radius: 2px; }
+  .key i.u { background: repeating-linear-gradient(90deg, #cdb5b9 0 3px, transparent 3px 5px); } .key i.x { background: #6b5057; }
+  @media (max-width: 760px) { .top { grid-template-columns: 1fr; } .talk { max-height: 420px; } .lane { grid-template-columns: 84px 1fr; font-size: 15px; } .key { padding-left: 0; } }
+</style>
+<div class="top">
+  <div>
+    <div class="stage"><video id="v" muted playsinline preload="auto"></video><canvas id="o"></canvas></div><div class="sub" id="sub"></div>
+    <div class="bar"><button class="main" id="play">Play</button><button id="slow" aria-pressed="false">Half speed</button><span id="tabs"></span><span class="time" id="time"></span></div>
+  </div>
+  <div class="talk"><div class="turns" id="turns"></div><div class="info" id="info">Point at a word to see how certain it is. Click it to jump there in the video.</div></div>
+</div>
+<div class="lanes" id="lanes"></div>
+<div class="key"><span><i></i>Recognised</span><span><i class="u"></i>Uncertain</span><span><i class="x"></i>Unintelligible</span></div>
+<script>
+const D = __DATA__, $ = id => document.getElementById(id), v = $("v"), pen = $("o").getContext("2d");
+const make = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; };
+const clock = s => Math.floor(s / 60) + ":" + (s % 60).toFixed(1).padStart(4, "0");
+const kind = { Recognised: "", Uncertain: "u", Unintelligible: "x" };
+let clip = 0, items = [], heads = [], wanted = null;
+
+function tell(w) {
+  const box = $("info"); box.replaceChildren();
+  box.append(make("b", "", w.l === "Unintelligible" ? "Unintelligible" : `“${w.t}” ${w.l.toLowerCase()}`));
+  const odds = D.odds[w.l];
+  let text = ` at ${clock(w.s)}. `;
+  if (odds) text += `In tests, ${Math.round(odds * 100)} of 100 words with this label were right. `;
+  box.append(text);
+  const others = (w.l === "Unintelligible" ? [w.t] : []).concat(w.a);
+  if (others.length) box.append((w.l === "Unintelligible" ? "Weak guesses, not to be relied on: " : "Could also be: ") + others.join(", ") + ".");
+}
+function go(w, c) { if (c !== clip) load(c, w.s); else v.currentTime = Math.max(0, w.s + .02); tell(w); }
+
+// conversation
+let shown = -1;
+D.turns.forEach(turn => {
+  if (D.clips.length > 1 && turn.clip !== shown) { $("turns").append(make("div", "clip", D.clips[turn.clip].title)); shown = turn.clip; }
+  const box = make("div", "turn" + (turn.side ? " right" : "")); box.style.setProperty("--c", turn.color);
+  box.append(make("span", "who", turn.name), make("span", "when", clock(turn.start)));
+  if (turn.both) box.append(make("small", "also", "Someone else moves their lips at the same time"));
+  const line = make("div", "words"); box.append(line);
+  turn.words.forEach(w => {
+    const b = make("button", "w " + kind[w.l], w.l === "Unintelligible" ? "unclear" : w.t);
+    b.style.setProperty("--c", turn.color);
+    if (w.l === "Unintelligible") b.setAttribute("aria-label", "unclear word");
+    b.onclick = () => go(w, turn.clip); b.onmouseenter = b.onfocus = () => tell(w);
+    line.append(b, " "); items.push({ w, el: b, clip: turn.clip, turn });
+  });
+  if (!turn.words.length) line.append(make("span", "when", "Lips move, but no words could be read"));
+  $("turns").append(box);
+});
+if (!D.turns.length) $("turns").append(make("p", "", "No speech was found for the people you chose."));
+
+// timeline
+function lanes() {
+  const L = $("lanes"), P = D.clips[clip]; L.replaceChildren(); heads = [];
+  P.people.forEach(p => {
+    const row = make("div", "lane"), track = make("div", "track"); row.append(make("span", "", p.name), track);
+    items.filter(i => i.clip === clip && i.turn.pid === p.id).forEach(i => {
+      const c = make("button", "cue " + kind[i.w.l]); c.style.setProperty("--c", p.color);
+      c.style.left = 100 * i.w.s / P.seconds + "%"; c.style.width = Math.max(.3, 100 * (i.w.e - i.w.s) / P.seconds - .15) + "%";
+      c.setAttribute("aria-label", `${i.w.l === "Unintelligible" ? "unclear" : i.w.t} at ${clock(i.w.s)}`); c.tabIndex = -1;
+      c.onclick = () => go(i.w, clip); c.onmouseenter = () => tell(i.w); track.append(c);
+    });
+    const h = make("div", "head"); track.append(h); heads.push(h); L.append(row);
+  });
+}
+
+// boxes, names and lips over the video
+function overlay(t) {
+  const c = $("o"), r = devicePixelRatio || 1, W = c.clientWidth, H = c.clientHeight;
+  if (c.width !== Math.round(W * r)) { c.width = Math.round(W * r); c.height = Math.round(H * r); }
+  pen.setTransform(r, 0, 0, r, 0, 0); pen.clearRect(0, 0, W, H);
+  const f = Math.floor(t * 25);
+  D.clips[clip].people.forEach(p => {
+    const b = p.boxes[f]; if (!b) return;
+    const [x, y, w, h] = [b[0] / 1000 * W, b[1] / 1000 * H, b[2] / 1000 * W, b[3] / 1000 * H];
+    const on = D.turns.some(q => q.clip === clip && q.pid === p.id && t >= q.start && t <= q.end), a = Math.min(w, h) * .2;
+    pen.globalAlpha = on ? 1 : .55; pen.strokeStyle = p.color; pen.lineWidth = on ? 3.5 : 2; pen.beginPath();
+    [[x, y, 1, 1], [x + w, y, -1, 1], [x, y + h, 1, -1], [x + w, y + h, -1, -1]].forEach(([X, Y, i, j]) => { pen.moveTo(X + i * a, Y); pen.lineTo(X, Y); pen.lineTo(X, Y + j * a); });
+    pen.stroke();
+    const l = p.lips[Math.floor(f / D.step)];
+    if (l) [[0, 12], [12, 20]].forEach(([s, e]) => {
+      pen.beginPath(); for (let i = s; i < e; i++) pen[i === s ? "moveTo" : "lineTo"](x + l[2 * i] / 1000 * w, y + l[2 * i + 1] / 1000 * h);
+      pen.closePath(); pen.lineWidth = 1.5; pen.stroke(); });
+    pen.font = "600 16px Barlow, system-ui, sans-serif"; const tw = pen.measureText(p.name).width + 14, ty = y > 28 ? y - 28 : y + h + 4;
+    const tx = Math.max(0, Math.min(W - tw, x)); pen.globalAlpha = on ? 1 : .8; pen.fillStyle = on ? p.color : "#0b0708"; pen.fillRect(tx, ty, tw, 23);
+    pen.fillStyle = on ? "#120a0c" : p.color; pen.fillText(p.name, tx + 7, ty + 17);
+  });
+  pen.globalAlpha = 1;
+}
+let nowEl = null;
+function show() {
+  const t = v.currentTime, P = D.clips[clip]; overlay(t);
+  heads.forEach(h => h.style.left = 100 * t / P.seconds + "%");
+  $("time").textContent = clock(t) + " of " + clock(P.seconds);
+  let now = null, said = [];
+  items.forEach(i => {
+    const past = i.clip < clip || (i.clip === clip && t >= i.w.s); i.el.classList.toggle("said", past);
+    const at = i.clip === clip && t >= i.w.s && t < i.w.e; i.el.classList.toggle("now", at); if (at) now = i;
+    if (i.clip === clip && t >= i.w.s && t < i.turn.end + .6 && t - i.w.s < 3) said.push(i);
+  });
+  const last = said.at(-1);
+  $("sub").textContent = last ? (P.people.length > 1 ? last.turn.name + ": " : "") + said.filter(i => i.turn === last.turn).map(i => i.w.l === "Unintelligible" ? "…" : i.w.t).join(" ") : "";
+  if (now && now.el !== nowEl) {
+    nowEl = now.el; const box = $("turns"), top = nowEl.offsetTop - box.offsetTop;
+    if (!v.paused && (top < box.scrollTop + 20 || top > box.scrollTop + box.clientHeight - 60)) box.scrollTop = top - box.clientHeight / 2;
+  }
+}
+function load(n, at = 0) {
+  clip = n; wanted = at; v.src = D.clips[n].video; lanes();
+  [...$("tabs").children].forEach((b, i) => b.setAttribute("aria-pressed", i === n));
+}
+v.onloadeddata = () => { if (wanted !== null) { v.currentTime = wanted; wanted = null; } v.playbackRate = $("slow").getAttribute("aria-pressed") === "true" ? .5 : 1; show(); };
+if (D.clips.length > 1) D.clips.forEach((c, i) => { const b = make("button", "", `Clip ${i + 1}`); b.onclick = () => load(i); $("tabs").append(b, " "); });
+$("play").onclick = () => { if (v.paused) { if (v.ended) v.currentTime = 0; v.play(); } else v.pause(); };
+$("slow").onclick = e => { const on = e.target.getAttribute("aria-pressed") !== "true"; e.target.setAttribute("aria-pressed", on); v.playbackRate = on ? .5 : 1; };
+v.onplay = () => { $("play").textContent = "Pause"; (function loop() { show(); if (!v.paused) requestAnimationFrame(loop); })(); };
+v.onpause = () => { $("play").textContent = "Play"; show(); };
+v.onended = () => { if (clip + 1 < D.clips.length) { load(clip + 1); v.play().catch(() => {}); } };
+v.onseeked = show; addEventListener("resize", show);
+load(0);
+</script>

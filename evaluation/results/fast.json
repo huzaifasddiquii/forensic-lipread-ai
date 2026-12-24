@@ -1,0 +1,129 @@
+{
+  "engine": "fast",
+  "flare_weight": 0.3,
+  "device": "CPU",
+  "machine": "x86_64, 2 threads",
+  "sets": {
+    "TED talks (open)": {
+      "clips": 26,
+      "words": 310,
+      "wer": 0.1387,
+      "wer_95_percent_range": [
+        0.0814,
+        0.2007
+      ],
+      "cer": 0.0868,
+      "seconds_needed_per_second_of_video": 1.76,
+      "labels": {
+        "Recognised": {
+          "words": 271,
+          "right": 0.934
+        },
+        "Uncertain": {
+          "words": 30,
+          "right": 0.5
+        },
+        "Unintelligible": {
+          "words": 2,
+          "right": 0.0
+        }
+      }
+    },
+    "BBC television (open)": {
+      "clips": 11,
+      "words": 127,
+      "wer": 0.252,
+      "wer_95_percent_range": [
+        0.1379,
+        0.4
+      ],
+      "cer": 0.1404,
+      "seconds_needed_per_second_of_video": 1.64,
+      "labels": {
+        "Recognised": {
+          "words": 105,
+          "right": 0.838
+        },
+        "Uncertain": {
+          "words": 17,
+          "right": 0.529
+        }
+      }
+    },
+    "GRID commands (commands)": {
+      "clips": 10,
+      "words": 60,
+      "wer": 0.0833,
+      "wer_95_percent_range": [
+        0.0167,
+        0.1667
+      ],
+      "cer": 0.0294,
+      "seconds_needed_per_second_of_video": 3.11,
+      "labels": {
+        "Recognised": {
+          "words": 45,
+          "right": 0.978
+        },
+        "Unintelligible": {
+          "words": 6,
+          "right": 0.5
+        },
+        "Uncertain": {
+          "words": 9,
+          "right": 0.889
+        }
+      }
+    },
+    "GRID commands (open)": {
+      "clips": 10,
+      "words": 60,
+      "wer": 0.5333,
+      "wer_95_percent_range": [
+        0.3,
+        0.7667
+      ],
+      "cer": 0.3529,
+      "seconds_needed_per_second_of_video": 1.59,
+      "labels": {
+        "Uncertain": {
+          "words": 17,
+          "right": 0.294
+        },
+        "Recognised": {
+          "words": 46,
+          "right": 0.609
+        },
+        "Unintelligible": {
+          "words": 1,
+          "right": 0.0
+        }
+      }
+    }
+  },
+  "all_open": {
+    "clips": 47,
+    "words": 497,
+    "wer": 0.2153,
+    "wer_95_percent_range": [
+      0.1583,
+      0.2863
+    ],
+    "cer": 0.1264,
+    "seconds_needed_per_second_of_video": 1.7,
+    "labels": {
+      "Recognised": {
+        "words": 422,
+        "right": 0.874
+      },
+      "Uncertain": {
+        "words": 64,
+        "right": 0.453
+      },
+      "Unintelligible": {
+        "words": 3,
+        "right": 0.0
+      }
+    }
+  }
+}

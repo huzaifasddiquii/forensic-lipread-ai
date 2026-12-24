@@ -1,0 +1,38 @@
+{
+ "sets": [
+  {
+   "title": "TED talks",
+   "clips": 26,
+   "words": 310,
+   "wer": 0.1161,
+   "wer_95_percent_range": [
+    0.0615,
+    0.1799
+   ],
+   "cer": 0.068
+  },
+  {
+   "title": "BBC television",
+   "clips": 11,
+   "words": 127,
+   "wer": 0.2283,
+   "wer_95_percent_range": [
+    0.1284,
+    0.3478
+   ],
+   "cer": 0.1213
+  },
+  {
+   "title": "GRID commands mode",
+   "clips": 10,
+   "words": 60,
+   "wer": 0.0833,
+   "wer_95_percent_range": [
+    0.0167,
+    0.1667
+   ],
+   "cer": 0.0294
+  }
+ ],
+ "note": "Measured on short clips with one clear face. The white lines show how uncertain each number still is, because the tests are small. Small, dark, blurry or turned faces give worse results. Nobody can promise a fixed accuracy for every video."
+}

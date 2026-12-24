@@ -1,0 +1,87 @@
+"""Second pass: decide when each chosen person speaks, and read those parts."""
+import threading
+import time
+
+import numpy as np
+
+import config
+from forensic import quality_analysis as quality
+from models.mouth_extractor import cut_mouths
+from pipeline import decoder, transcript_generator
+from utils.helpers import runs
+from utils.logging_config import get_logger
+
+log = get_logger("lipread.read")
+_one_at_a_time = threading.Semaphore(1)         # two readings at once would only slow each other down
+
+
+def speech_parts(track_frames, total):
+    """Stretches in which these lips are talking, as (first frame, last frame + 1)."""
+    if not track_frames:
+        return []
+    first, last = min(track_frames), max(track_frames) + 1
+    active = quality.lip_activity(track_frames, total)
+    talking = np.nan_to_num(active) > quality.speech_threshold(track_frames)
+    parts = []
+    for a, b in runs(talking):
+        if parts and a - parts[-1][1] < 0.6 * config.FPS:       # a short pause inside a sentence
+            parts[-1][1] = b
+        else:
+            parts.append([a, b])
+    parts = [p for p in parts if p[1] - p[0] >= 0.35 * config.FPS]
+    out = []
+    for i, (a, b) in enumerate(parts):                          # lips start moving a little before the first sound
+        before = parts[i - 1][1] if i else first - 20
+        after = parts[i + 1][0] if i + 1 < len(parts) else last + 20
+        a2, b2 = max(first, a - 6, (before + a) // 2), min(last, b + 6, (b + after + 1) // 2)
+        out += _split(first if a2 - first < 10 else a2, last if last - b2 < 10 else b2, active)
+    return out
+
+
+def _split(a, b, active):
+    """The models can take only a few seconds at once, so cut long speech where the lips move least."""
+    longest = int(config.MAX_CHUNK_SECONDS * config.FPS)
+    if b - a <= longest:
+        return [(a, b)]
+    lo, hi = a + longest // 2, min(a + longest, b - 25)
+    cut = lo + int(np.nanargmin(np.nan_to_num(active[lo:hi], nan=9.0)))
+    return [(a, cut)] + _split(cut, b, active)
+
+
+def read_part(models, track_frames, a, b, mode):
+    """Read one stretch of one person. Returns (words, detail)."""
+    lips, faces = cut_mouths(track_frames, range(a, b))
+    enc = models.encode(lips, faces, with_flare=mode != "commands")     # command mode uses only Auto-AVSR
+    candidates, favorites = (decoder.read_commands if mode == "commands" else decoder.read)(models, enc)
+    kind = "commands" if mode == "commands" else models.engine
+    words = transcript_generator.words_of(candidates, favorites, enc, a, kind) if candidates else []
+    covered = quality.covered_frames(lips)
+    if covered.any():                                   # never trust words read while the mouth is covered
+        for w in words:
+            i, j = int(w["start"] * config.FPS) - a, int(np.ceil(w["end"] * config.FPS)) - a
+            if covered[max(0, i):j].mean() > 0.3 and w["label"] == "Recognised":
+                w["label"] = "Uncertain"
+    detail = {"start": round(a / config.FPS, 2), "end": round(b / config.FPS, 2),
+              "candidates": [{"text": c["text"], "raw_score": round(c["score"], 3)} for c in candidates[:5]],
+              "each_model": favorites, "mouth_covered": round(float(covered.mean()), 3)}
+    return words, detail
+
+
+def read_clip(models, scan, people, mode="open", clip=0, progress=lambda share, text: None):
+    """Read every chosen person of one clip. Returns the pieces, ready for transcript_generator.conversation()."""
+    jobs = [(p, track.frames, a, b) for p in people for track in p.tracks
+            for a, b in speech_parts(track.frames, scan.frames)]
+    jobs.sort(key=lambda j: j[2])
+    pieces, started = [], time.time()
+    total = sum(b - a for *_, a, b in jobs) or 1
+    done = 0
+    with _one_at_a_time:
+        for person, frames, a, b in jobs:
+            progress(done / total, f"{person.id}: {a / config.FPS:.1f} to {b / config.FPS:.1f} seconds")
+            words, detail = read_part(models, frames, a, b, mode)
+            pieces.append({"clip": clip, "person": person.id, "start": round(a / config.FPS, 2),
+                           "end": round(b / config.FPS, 2), "words": words, "detail": detail})
+            done += b - a
+    progress(1.0, "Done")
+    log.info("read %.1f seconds of speech in %.1f seconds", total / config.FPS, time.time() - started)
+    return pieces

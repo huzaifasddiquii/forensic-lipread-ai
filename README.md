@@ -1,0 +1,188 @@
+# Forensic LipRead AI
+
+Reads the lips of people in silent English video and writes the conversation: who spoke, when, and what they said. Every word is
+marked as recognised, uncertain or unintelligible.
+
+It uses only the picture. Sound is removed before any analysis, and no text generator corrects or completes the words.
+
+> AI-generated visual speech predictions are probabilistic and may be inaccurate. They are investigative leads, not verified statements
+> or standalone forensic evidence. Independent expert review and corroboration are required.
+
+**For research, education and other non-commercial use only.** The pretrained weights do not allow commercial use, see [NOTICE.md](NOTICE.md).
+
+## How accurate is it?
+
+Measured with the finished app on clips with known sentences ([full numbers](evaluation/results)):
+
+| Test | Clips | Words right | Likely range | Words marked "recognised" that were right |
+|---|---|---|---|---|
+| TED talks (LRS3 test clips) | 26 | **88%** | 82 to 94% | 96% |
+| BBC television (LRS2 clips) | 11 | **77%** | 65 to 87% | 92% |
+| GRID commands, command mode | 10 | **92%** | 83 to 98% | 98% (46 words) |
+| GRID commands, normal mode | 10 | 50% | 27 to 72% | 72% |
+
+"Words right" is 100% minus the word error rate, so extra words count as mistakes too.
+
+**No lip reader can honestly promise 90 to 95% on every video.** Many sounds look identical on the lips: "pat", "bat" and "mat" cannot be
+told apart by sight. The best published result on TED talks is about 87% of words
+([FLARE, 2026](https://arxiv.org/abs/2610.19559)), and the same system gets about 66% on harder internet video. What this app does instead
+is show which words can be trusted.
+
+What to keep in mind about these numbers:
+
+- The tests are small. The clips come from the public [LipVoicer](https://github.com/lipvoicer/lipvoicer.github.io) demo page, whose authors
+  picked some of them as good or bad examples.
+- The mix of the two models was tuned on the TED and BBC clips. Checked leave-one-clip-out, the two sets together give 84%.
+- The BBC sentences were written down by a speech recognizer from the original sound, so a few may contain small errors.
+- The last line shows what happens when the model meets sentences unlike normal speech.
+
+### How much does bad video hurt?
+
+The TED clips again, spoiled on purpose, with the faster single-model setting:
+
+| Video | Words right |
+|---|---|
+| Original (224 x 224 face clips) | 86% |
+| Half the size | 77% |
+| A third of the size | 72% |
+| Blurry | 78% |
+| Dark, low contrast | 72% |
+| 12 pictures per second instead of 25 | 64% |
+| Strong compression | 21% |
+
+## What it can do
+
+- **Conversations.** Follows up to four people, gives each one their own transcript line, and shows the talk in order. Works with people side
+  by side, with camera cuts between them, and with a separate clip for each person.
+- **Names over heads.** You type the names. The app never tries to recognise who somebody is.
+- **A player that shows its work.** Lips are outlined on the video, words light up in time, and any word can be clicked, slowed down and checked.
+- **Honest labels.** Uncertain words come with other candidates. Unintelligible words are blocked out instead of guessed.
+- **Reports.** PDF, TXT, JSON and CSV with the file's SHA-256, metadata, settings, model versions and limitations.
+- **Command mode.** For the GRID corpus only: allows just its 51 words in their fixed order, which cuts mistakes sharply.
+
+## Run it on your computer
+
+On a Mac, double-click `start_mac.command`. It installs everything the first time and opens the app. It needs Python 3.12 or 3.13.
+
+Or do it by hand:
+
+```bash
+git clone https://github.com/huzaifasddiquii/forensic-lipread-ai.git
+cd forensic-lipread-ai
+python3 -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+streamlit run app.py
+```
+
+The first analysis downloads the models (about 810 MB) into `weights/`. To get them in advance:
+
+```bash
+python -c "from utils.downloads import path_of; import config; [path_of(k) for k in config.FILES]"
+```
+
+Click **Upload a video**, then **Use the example conversation** for a first try.
+
+## Put it on Streamlit Community Cloud
+
+1. Push this folder to a GitHub repository. `weights/` stays out, the app downloads it.
+2. On [share.streamlit.io](https://share.streamlit.io) choose **Create app**, pick the repository and set the main file to `app.py`.
+3. In **Advanced settings** choose Python 3.12. No secrets are needed.
+4. Open the app and run the example once, so the models are downloaded before you show it to anyone.
+
+**Will it fit?** In tests the app used at most 1.9 GB of memory. Community Cloud allows
+[about 2.7 GB and 2 CPU cores](https://docs.streamlit.io/deploy/streamlit-community-cloud/manage-your-app), so one analysis at a time is fine,
+and the app makes other visitors wait their turn. It has no graphics card: plan 4 to 5 seconds of waiting for each second of speech, and more
+when the server is busy. "Faster" needs about 2 seconds.
+
+**For many users or long videos**, use a server with more CPU cores or an NVIDIA GPU. The `Dockerfile` works on any container host. With a GPU, replace
+`onnxruntime` by `onnxruntime-gpu` in `requirements.txt`; the app then uses it by itself.
+
+### Settings (environment variables)
+
+| Name | Default | Meaning |
+|---|---|---|
+| `LIPREAD_MAX_SECONDS` | 180 | Longest clip |
+| `LIPREAD_MAX_UPLOAD_MB` | 200 | Biggest file. Change `maxUploadSize` in `.streamlit/config.toml` too |
+| `LIPREAD_THREADS` | up to 4 | CPU threads for the models |
+| `LIPREAD_WEIGHTS` | `weights/` | Where the models are stored |
+| `LIPREAD_MODEL_MIRROR` | none | Your own web folder with the model files, in case the public links disappear |
+| `LIPREAD_SAVE_TO_DISK` | 0 | 1 keeps saved analyses in `outputs/`. Only for private installations: every visitor could open them |
+
+## How it works
+
+| Step | What happens | Where |
+|---|---|---|
+| 1. Check | Format, damage, length, frame rate, SHA-256. The original is only read, never changed | `utils/validation.py`, `forensic/` |
+| 2. Find and follow faces | YuNet finds faces, a tracker follows each one, camera cuts start new tracks | `models/face_detector.py`, `face_tracker.py` |
+| 3. Cut out the mouth | 478 face points, face turned upright and scaled to a standard face, 88 x 88 gray pictures at 25 per second | `models/mouth_extractor.py` |
+| 4. Who speaks when | Lip movement above a measured limit counts as talking | `forensic/quality_analysis.py`, `pipeline/inference.py` |
+| 5. Read | Two networks look at the clip and at its mirror image, and each judges the other's sentences | `models/visual_speech_model.py`, `pipeline/decoder.py` |
+| 6. Label | Agreement and lip evidence give an estimated chance for every word | `pipeline/transcript_generator.py` |
+| 7. Show and export | Pages, player and reports | `ui/`, `forensic/report_generator.py` |
+
+Long speech is cut at pauses into parts of at most 9 seconds, because the networks accept at most 20.
+
+### Why these models?
+
+Word error rates on LRS3 as published. Lower is better.
+
+| Model | Error rate | Decision |
+|---|---|---|
+| [AV-HuBERT Large](https://github.com/facebookresearch/av_hubert) | 28.6% (LRS3 labels only) | Not used. More errors, and it depends on an old framework |
+| [Auto-AVSR](https://github.com/mpc001/auto_avsr) | 19.1% | **Used.** Steady on every test, small 8-bit version available |
+| [VALLR](https://github.com/MarshallT-99/VALLR) | 18.7% | Not used. Needs a text-generating LLM, which may invent words |
+| [FLARE Large](https://github.com/jxzhanggg/FLARE) with its small decoder | 15.9% | **Used** as the second reader. It also looks at the whole face |
+| FLARE with a 7-billion LLM | 13.2% | Not used. Needs about 5 GB of memory, and the LLM may invent words |
+
+On our clips Auto-AVSR alone made 13% (TED) and 26% (BBC) word errors, FLARE alone 26% and 24%, and both together 12% and 23%. An
+English language model was tested as well. It did not lower the error rate, so it was left out.
+
+The models run with ONNX Runtime instead of PyTorch. The 8-bit files are about four times smaller, which is what makes free hosting possible.
+PyTorch is used in `training/`, where you can train a smaller lip reader yourself.
+
+### What the labels mean
+
+`evaluation/calibrate.py` compares the evidence for each word with the truth on 47 clips (487 words), always judging a clip with a fit that never
+saw it:
+
+| Label | Share that was right | Words |
+|---|---|---|
+| Recognised | 93% | 334 |
+| Uncertain | 69% | 124 |
+| Unintelligible | 38% | 29 |
+
+A word is never called recognised while another candidate, such as "b" against "p", is still a serious rival. In command mode the labels rest on only
+60 words, so treat them as rough.
+
+These numbers come from clear, front-facing clips. On other video, trust them less.
+
+## Test it on your own videos
+
+```bash
+python -m evaluation.evaluate labels.csv --out outputs/eval       # labels.csv: file,text,set,speaker,mode
+python -m evaluation.calibrate outputs/eval/clips.json            # refit the labels
+python -m evaluation.benchmark labels.csv                         # small, blurry, dark, slow and compressed versions
+python -m pytest                                                  # 39 automatic tests (pip install pytest)
+```
+
+LRW, LRS2 and LRS3 have their own access conditions. Check them before downloading, and never pass the data on.
+
+## Limits
+
+- English only. Other languages produce English words that were never said.
+- A turned head, a small face, darkness or a covered mouth lower the accuracy. The app reports what it can measure. A hand in front of the
+  mouth is often not detected as such, but in tests most words read from it were marked uncertain or unintelligible.
+- Chewing, laughing or silent mouthing can look like speech.
+- People from different camera shots are grouped by background and clothes. Check the pictures before reading.
+- File information does not prove that a video is authentic, and the app does not look for deepfakes.
+- Lip reading can reveal private conversations. Use it only with permission or a legal basis. Recording or analysing people secretly is illegal in
+  many places.
+
+Thanks to everyone whose work this builds on, listed in [NOTICE.md](NOTICE.md).
+
+## Author
+
+**Huzaifa Siddiqui**, AIML Engineer
+
+[![GitHub](https://img.shields.io/badge/GitHub-huzaifasddiquii-181717?logo=github)](https://github.com/huzaifasddiquii)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-Huzaifa%20Siddiqui-0A66C2?logo=linkedin)](https://www.linkedin.com/in/huzaifa-siddiqui-393b08247)

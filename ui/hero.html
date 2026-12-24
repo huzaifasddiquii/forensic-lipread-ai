@@ -1,0 +1,56 @@
+<!-- Opening animation. The moving lips are real: measured by this app on a GRID corpus clip (CC BY 4.0). -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  @import url("https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600&display=swap");
+  * { box-sizing: border-box; }
+  body { margin: 0; color: #f5eaea; font-family: "Barlow Condensed", "Arial Narrow", sans-serif; }
+  .film { background: #0b0708; position: relative; padding: 30px 0; overflow: hidden; }
+  .film::before, .film::after { content: ""; position: absolute; left: -54px; right: 0; height: 12px;
+    background: repeating-linear-gradient(90deg, transparent 0 10px, #3b2b30 10px 27px, transparent 27px 36px); }
+  .film::before { top: 9px; } .film::after { bottom: 9px; }
+  .film.on::before, .film.on::after { animation: run 1.44s linear infinite; }
+  @keyframes run { to { transform: translateX(36px); } }
+  .gate { position: relative; height: 312px; background: radial-gradient(ellipse at 50% 46%, #5b1622 0, #2a0d13 52%, #14080b 100%); }
+  canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .words { position: absolute; left: 0; right: 0; bottom: 16px; display: flex; justify-content: center; flex-wrap: wrap;
+    gap: 0 .42em; font-size: clamp(26px, 5vw, 44px); font-weight: 600; line-height: 1.12; }
+  .words span { opacity: .13; transition: opacity .16s; }
+  .words span.on { opacity: 1; }
+  .edge { position: absolute; top: 10px; left: 16px; font-size: 16px; color: #d09a53; font-variant-numeric: tabular-nums; }
+</style>
+<div class="film" id="film"><div class="gate">
+  <canvas id="c"></canvas><div class="edge" id="edge"></div><div class="words" id="words"></div>
+</div></div>
+<script>
+const D = __DATA__, still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const c = document.getElementById("c"), pen = c.getContext("2d"), edge = document.getElementById("edge");
+const spans = D.words.map(([w]) => { const s = document.createElement("span"); s.textContent = w; document.getElementById("words").append(s); return s; });
+let W = 0, H = 0, k = 1;
+function size() { const r = devicePixelRatio || 1; W = c.clientWidth; H = c.clientHeight; c.width = W * r; c.height = H * r; pen.setTransform(r, 0, 0, r, 0, 0); k = Math.min(W * .42, 235); }
+function ring(p, from) {
+  const at = i => [W / 2 + p[from + 2 * (i % 20)] / 1000 * k, H * .35 + p[from + 2 * (i % 20) + 1] / 1000 * k];
+  pen.beginPath();
+  for (let i = 0; i <= 20; i++) { const [x, y] = at(i), [nx, ny] = at(i + 1); i ? pen.quadraticCurveTo(x, y, (x + nx) / 2, (y + ny) / 2) : pen.moveTo((x + nx) / 2, (y + ny) / 2); }
+  pen.closePath();
+}
+function draw(f) {
+  const a = Math.floor(f), m = f - a, A = D.lips[Math.min(a, D.lips.length - 1)], B = D.lips[Math.min(a + 1, D.lips.length - 1)];
+  const p = A.map((v, i) => v + (B[i] - v) * m);
+  pen.clearRect(0, 0, W, H);
+  for (let g = 3; g > 0; g--) { const o = D.lips[Math.max(0, a - g * 3)]; ring(o, 0); pen.strokeStyle = `rgba(255,120,135,${.16 - g * .04})`; pen.lineWidth = 1; pen.stroke(); }
+  ring(p, 0); pen.fillStyle = "rgba(229,73,95,.34)"; pen.fill(); pen.strokeStyle = "#ff7c8b"; pen.lineWidth = 2.5; pen.stroke();
+  ring(p, 40); pen.fillStyle = "#14070a"; pen.fill(); pen.strokeStyle = "#ffb3bb"; pen.lineWidth = 1.5; pen.stroke();
+  pen.fillStyle = "#ffe0e3";
+  for (let i = 0; i < 80; i += 2) { pen.beginPath(); pen.arc(W / 2 + p[i] / 1000 * k, H * .35 + p[i + 1] / 1000 * k, 1.7, 0, 7); pen.fill(); }
+  spans.forEach((s, i) => s.classList.toggle("on", f >= D.words[i][1]));
+  edge.textContent = (f / D.fps).toFixed(2) + " s";
+}
+size(); addEventListener("resize", () => { size(); if (still) draw(last); });
+const last = D.lips.length - 1;
+if (still) draw(last);
+else {
+  document.getElementById("film").classList.add("on");
+  const hold = 1.8, T = last / D.fps + hold, t0 = performance.now();
+  (function loop(now) { draw(Math.min(last, (Math.max(0, now - t0) / 1000 % T) * D.fps)); requestAnimationFrame(loop); })(t0);
+}
+</script>

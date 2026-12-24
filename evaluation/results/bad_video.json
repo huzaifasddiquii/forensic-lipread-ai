@@ -1,0 +1,89 @@
+{
+  "engine": "fast",
+  "conditions": {
+    "Original": {
+      "clips": 26,
+      "words": 310,
+      "wer": 0.1387,
+      "wer_95_percent_range": [
+        0.0814,
+        0.2007
+      ],
+      "cer": 0.0868,
+      "seconds_needed_per_second_of_video": 1.4,
+      "no_face_found": 0
+    },
+    "Half the size": {
+      "clips": 26,
+      "words": 310,
+      "wer": 0.2258,
+      "wer_95_percent_range": [
+        0.1441,
+        0.3121
+      ],
+      "cer": 0.1473,
+      "seconds_needed_per_second_of_video": 1.33,
+      "no_face_found": 0
+    },
+    "A third of the size": {
+      "clips": 26,
+      "words": 310,
+      "wer": 0.2839,
+      "wer_95_percent_range": [
+        0.1789,
+        0.3937
+      ],
+      "cer": 0.1904,
+      "seconds_needed_per_second_of_video": 1.67,
+      "no_face_found": 0
+    },
+    "Blurry": {
+      "clips": 26,
+      "words": 310,
+      "wer": 0.2161,
+      "wer_95_percent_range": [
+        0.1493,
+        0.2883
+      ],
+      "cer": 0.1386,
+      "seconds_needed_per_second_of_video": 1.84,
+      "no_face_found": 0
+    },
+    "Dark": {
+      "clips": 26,
+      "words": 310,
+      "wer": 0.2774,
+      "wer_95_percent_range": [
+        0.173,
+        0.3911
+      ],
+      "cer": 0.1841,
+      "seconds_needed_per_second_of_video": 1.45,
+      "no_face_found": 0
+    },
+    "12 pictures per second": {
+      "clips": 26,
+      "words": 310,
+      "wer": 0.3613,
+      "wer_95_percent_range": [
+        0.2679,
+        0.4587
+      ],
+      "cer": 0.2303,
+      "seconds_needed_per_second_of_video": 1.37,
+      "no_face_found": 0
+    },
+    "Strong compression": {
+      "clips": 26,
+      "words": 310,
+      "wer": 0.7935,
+      "wer_95_percent_range": [
+        0.6755,
+        0.8943
+      ],
+      "cer": 0.5874,
+      "seconds_needed_per_second_of_video": 0.92,
+      "no_face_found": 0
+    }
+  }
+}

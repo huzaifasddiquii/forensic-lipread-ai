@@ -1,0 +1,13 @@
+# Python 3.12 or 3.13
+streamlit>=1.69,<2
+mediapipe>=0.10.32,<0.11
+onnxruntime>=1.22,<2
+onnx>=1.18,<2
+sentencepiece>=0.2,<0.3
+imageio-ffmpeg>=0.6,<1
+plotly>=6,<8
+fpdf2>=2.8.3,<3
+matplotlib>=3.9,<4
+numpy>=2,<3
+pillow>=11
+# mediapipe installs opencv-contrib-python. With an NVIDIA GPU, install onnxruntime-gpu instead of onnxruntime.

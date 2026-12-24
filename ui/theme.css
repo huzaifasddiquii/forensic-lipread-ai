@@ -1,0 +1,40 @@
+/* A photo darkroom: safelight red on near-black brown, film strips, grease pencil. */
+.block-container { max-width: 1160px; padding-top: 3.2rem; padding-bottom: 5rem; }
+h1 { font-size: 2.9rem !important; font-weight: 600 !important; letter-spacing: 0; line-height: 1.05 !important; padding-bottom: .3rem !important; }
+h2 { font-size: 1.75rem !important; font-weight: 600 !important; }
+h3 { font-size: 1.3rem !important; font-weight: 600 !important; }
+[data-testid="stSidebar"] { border-right: 1px solid #46343a; }
+.notice { border-left: 5px solid #e5495f; background: #2d1a1f; padding: 13px 18px; margin: 4px 0 20px; font-weight: 500; line-height: 1.45; }
+.lede { font-size: 1.16rem; color: #d9c5c8; max-width: 46rem; margin-bottom: 1.2rem; line-height: 1.5; }
+.facts { width: 100%; border-collapse: collapse; margin: 2px 0 14px; }
+.facts td { padding: 7px 14px 7px 0; border-bottom: 1px solid #38292e; vertical-align: top; }
+.facts td:first-child { color: #bfa3a8; width: 11.5rem; }
+.facts code { background: none; color: #f5eaea; padding: 0; word-break: break-all; font-size: .88rem; }
+
+/* contact sheet */
+.sheet { position: relative; background: #0b0708; padding: 24px 20px 26px; overflow: hidden; }
+.sheet::before, .sheet::after { content: ""; position: absolute; left: 0; right: 0; height: 9px;
+  background: repeating-linear-gradient(90deg, transparent 0 9px, #3b2b30 9px 22px, transparent 22px 27px); }
+.sheet::before { top: 7px; } .sheet::after { bottom: 7px; }
+.sheet .row { display: flex; gap: 5px; }
+.sheet figure { margin: 0; flex: 1 1 0; min-width: 0; }
+.sheet img { width: 100%; aspect-ratio: 1 / .82; object-fit: cover; object-position: 50% 12%; display: block; filter: contrast(1.06) sepia(.14); }
+.sheet figcaption { font: 500 13px "Barlow Condensed", sans-serif; color: #d09a53; padding-top: 3px; }
+.sheet .ring { position: absolute; inset: 15px 5px 17px; border: 5px solid #ff4d63; opacity: .93; pointer-events: none; transform: rotate(-.5deg);
+  border-radius: 235px 30px 190px 36px / 34px 180px 30px 210px; animation: ring .7s ease-out; }
+.sheet.off img { filter: grayscale(1) brightness(.45); }
+@keyframes ring { from { clip-path: inset(-8px 100% -8px -8px); } to { clip-path: inset(-8px); } }
+
+/* reading */
+.eyepiece { background: #0b0708; padding: 14px; display: flex; gap: 18px; align-items: center; margin: 8px 0 14px; }
+.eyepiece img { width: 210px; max-width: 45%; image-rendering: auto; }
+.eyepiece p { margin: 0; color: #d9c5c8; }
+.eyepiece b { display: block; font: 600 1.45rem "Barlow Condensed", sans-serif; color: #f5eaea; }
+
+/* transcript lines in the report */
+.line { padding: 9px 0; border-bottom: 1px solid #38292e; }
+.line b { margin-right: .5rem; } .line time { color: #bfa3a8; margin-right: .6rem; font-variant-numeric: tabular-nums; }
+.uncertain { text-decoration: underline wavy #e3a33b 1.5px; text-underline-offset: 4px; }
+.unclear { background: repeating-linear-gradient(135deg, #5a434a 0 4px, #46343a 4px 8px); color: transparent; border-radius: 2px; padding: 0 .3em; user-select: none; }
+@media (prefers-reduced-motion: reduce) { .sheet .ring { animation: none; } }
+@media (max-width: 640px) { h1 { font-size: 2.2rem !important; } .facts td:first-child { width: 8rem; } .sheet figure:nth-child(n+5) { display: none; } }

@@ -1,0 +1,18 @@
+[theme]
+base = "dark"
+primaryColor = "#c93a51"
+backgroundColor = "#170f11"
+secondaryBackgroundColor = "#241a1d"
+textColor = "#f5eaea"
+linkColor = "#ff8f9c"
+borderColor = "#46343a"
+baseRadius = "4px"
+font = "Barlow:https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&display=swap"
+headingFont = "'Barlow Condensed':https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&display=swap"
+chartCategoricalColors = ["#d28e05", "#338ced", "#00a888", "#9887ef"]
+
+[server]
+maxUploadSize = 200
+
+[browser]
+gatherUsageStats = false

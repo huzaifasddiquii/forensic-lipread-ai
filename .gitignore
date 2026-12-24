@@ -1,0 +1,11 @@
+weights/
+outputs/
+training/data/
+training/models/
+training/runs/
+training/examples/
+__pycache__/
+.pytest_cache/
+.venv/
+.DS_Store
+.streamlit/secrets.toml

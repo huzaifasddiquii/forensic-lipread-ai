@@ -1,0 +1,149 @@
+{
+  "engine": "best",
+  "flare_weight": 0.3,
+  "device": "CPU",
+  "machine": "x86_64, 2 threads",
+  "sets": {
+    "TED talks (open)": {
+      "clips": 26,
+      "words": 310,
+      "wer": 0.1161,
+      "wer_95_percent_range": [
+        0.0615,
+        0.1799
+      ],
+      "cer": 0.068,
+      "seconds_needed_per_second_of_video": 4.39,
+      "wer_of_each_model": {
+        "Auto-AVSR": 0.1323,
+        "FLARE Large": 0.2581
+      },
+      "labels": {
+        "Recognised": {
+          "words": 237,
+          "right": 0.954
+        },
+        "Unintelligible": {
+          "words": 18,
+          "right": 0.389
+        },
+        "Uncertain": {
+          "words": 47,
+          "right": 0.851
+        }
+      }
+    },
+    "BBC television (open)": {
+      "clips": 11,
+      "words": 127,
+      "wer": 0.2283,
+      "wer_95_percent_range": [
+        0.1284,
+        0.3478
+      ],
+      "cer": 0.1213,
+      "seconds_needed_per_second_of_video": 5.28,
+      "wer_of_each_model": {
+        "Auto-AVSR": 0.2598,
+        "FLARE Large": 0.2362
+      },
+      "labels": {
+        "Uncertain": {
+          "words": 23,
+          "right": 0.652
+        },
+        "Recognised": {
+          "words": 89,
+          "right": 0.91
+        },
+        "Unintelligible": {
+          "words": 10,
+          "right": 0.4
+        }
+      }
+    },
+    "GRID commands (commands)": {
+      "clips": 10,
+      "words": 60,
+      "wer": 0.0833,
+      "wer_95_percent_range": [
+        0.0167,
+        0.1667
+      ],
+      "cer": 0.0294,
+      "seconds_needed_per_second_of_video": 5.05,
+      "labels": {
+        "Recognised": {
+          "words": 43,
+          "right": 1.0
+        },
+        "Unintelligible": {
+          "words": 6,
+          "right": 0.5
+        },
+        "Uncertain": {
+          "words": 11,
+          "right": 0.818
+        }
+      }
+    },
+    "GRID commands (open)": {
+      "clips": 10,
+      "words": 60,
+      "wer": 0.5,
+      "wer_95_percent_range": [
+        0.2833,
+        0.7333
+      ],
+      "cer": 0.3361,
+      "seconds_needed_per_second_of_video": 4.08,
+      "wer_of_each_model": {
+        "Auto-AVSR": 0.5333,
+        "FLARE Large": 0.5167
+      },
+      "labels": {
+        "Uncertain": {
+          "words": 25,
+          "right": 0.36
+        },
+        "Recognised": {
+          "words": 28,
+          "right": 0.714
+        },
+        "Unintelligible": {
+          "words": 10,
+          "right": 0.5
+        }
+      }
+    }
+  },
+  "all_open": {
+    "clips": 47,
+    "words": 497,
+    "wer": 0.1911,
+    "wer_95_percent_range": [
+      0.1341,
+      0.2588
+    ],
+    "cer": 0.1078,
+    "seconds_needed_per_second_of_video": 4.54,
+    "wer_of_each_model": {
+      "Auto-AVSR": 0.2133,
+      "FLARE Large": 0.2837
+    },
+    "labels": {
+      "Recognised": {
+        "words": 354,
+        "right": 0.924
+      },
+      "Unintelligible": {
+        "words": 38,
+        "right": 0.421
+      },
+      "Uncertain": {
+        "words": 95,
+        "right": 0.674
+      }
+    }
+  }
+}
