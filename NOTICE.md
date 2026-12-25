@@ -10,6 +10,7 @@
 | FLARE Large model | Jing-Xuan Zhang and others ([code](https://github.com/jxzhanggg/FLARE), [paper](https://arxiv.org/abs/2610.19559)) | Code MIT. Weights CC BY-NC 4.0 according to the ONNX release |
 | FLARE 8-bit ONNX files | [sloemo01/thin-stt](https://github.com/sloemo01/thin-stt) | As above |
 | `assets/flare_dict.txt`, `flare_spm.model` | FLARE repository | MIT |
+| Part of `assets/first_names.txt` and `surnames.txt` (below "# More names") | [Faker](https://github.com/joke2k/faker) | MIT |
 | YuNet face detector | [OpenCV Zoo](https://github.com/opencv/opencv_zoo) | MIT |
 | MediaPipe Face Landmarker | [Google](https://ai.google.dev/edge/mediapipe) | Apache 2.0 |
 | `assets/example_conversation.mp4`, `assets/hero_lips.json`, `tests/data/grid_lrwp9a.mpg` | GRID corpus: Cooke, Barker, Cunningham and Shao, JASA 120(5), 2006 ([Zenodo](https://zenodo.org/records/3625687)) | CC BY 4.0. The conversation was put together from three clips; the lip data was measured from one clip |

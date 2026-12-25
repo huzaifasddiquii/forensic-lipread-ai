@@ -18,8 +18,9 @@ Measured with the finished app on clips with known sentences ([full numbers](eva
 
 | Test | Clips | Words right | Likely range | Words marked "recognised" that were right |
 |---|---|---|---|---|
-| TED talks (LRS3 test clips) | 26 | **88%** | 82 to 94% | 96% |
+| TED talks (LRS3 test clips) | 26 | **89%** | 83 to 94% | 96% |
 | BBC television (LRS2 clips) | 11 | **77%** | 65 to 87% | 92% |
+| Harder clips, heads often turned (never used for tuning) | 36 | **70%** | 60 to 79% | 92% |
 | GRID commands, command mode | 10 | **92%** | 83 to 98% | 98% (46 words) |
 | GRID commands, normal mode | 10 | 50% | 27 to 72% | 72% |
 
@@ -36,7 +37,22 @@ What to keep in mind about these numbers:
   picked some of them as good or bad examples.
 - The mix of the two models was tuned on the TED and BBC clips. Checked leave-one-clip-out, the two sets together give 84%.
 - The BBC sentences were written down by a speech recognizer from the original sound, so a few may contain small errors.
+- The harder clips come from the examples of [souvikg544/lip2speech](https://github.com/souvikg544/lip2speech), also with sentences from a
+  speech recognizer. Nothing in this app was tuned on them.
 - The last line shows what happens when the model meets sentences unlike normal speech.
+
+### Faces seen from the side
+
+The 73 normal-English clips, sorted by how far the head is turned:
+
+| Head turned | Clips | Words right |
+|---|---|---|
+| Less than 20 degrees | 43 | 83% |
+| 20 to 30 degrees | 22 | 75% |
+| 30 to 46 degrees | 8 | 63% |
+
+A full profile was not tested. Expect little there, because half of the mouth is hidden. A video that lies on its side or stands on its head is a
+different matter: the app notices it (right in 55 of 55 clips) and turns it upright by itself.
 
 ### How much does bad video hurt?
 
@@ -51,6 +67,33 @@ The TED clips again, spoiled on purpose, with the faster single-model setting:
 | Dark, low contrast | 72% |
 | 12 pictures per second instead of 25 | 64% |
 | Strong compression | 21% |
+
+### How far away can people stand?
+
+What counts is how many pixels the mouth has. 30 are fine, below 20 it gets hard. With a small face the app takes the pixels straight from the
+original 4K picture instead of a smaller working copy, and it searches for faces at higher resolution. In one test a 4K phone video was
+shrunk step by step: the sentence was still read when the face was 12 times smaller than in a selfie, and one word was lost at 16 times.
+A real room adds noise and blur, so film in 4K, with good light, and use the phone's optical zoom.
+
+## Names of people
+
+The networks learned from English talks and hardly know names like "Huzaifa Siddiqui". Left alone, they replace them by something common that
+looks similar, such as "Joseph". So after words like "my name is", the app scores every name of a list by the lips:
+
+    what the model says while looking at the lips  -  what the same model says without seeing anything
+
+The list has about 4,200 first names and surnames from all communities of India and many other countries (`assets/first_names.txt`,
+`assets/surnames.txt`; add your own, one word each). Names can also be typed in before reading. Those are preferred, and the report lists them.
+
+What was measured:
+
+- **No invented names:** none in the 73 clips, where hardly any names are spoken.
+- **Finding the right one:** long words were hidden among 2,279 first names, and the app was told where to look. The right one came first for 9 of 17
+  words that it had misread before, and for 17 of 20 that it had read correctly.
+- **Real names:** "John Lennon" in a TED talk came first out of 1.7 million combinations. The name "Huzaifa Siddiqui" came out as "Yosef Siddiqi",
+  and as "Huzaifa Siddiqui" once it had been typed in. Yosef and Huzaifa look nearly the same on the lips.
+
+That is why a name is never marked as recognised. The networks themselves were not retrained: that would take thousands of videos of people saying names.
 
 ## What it can do
 
@@ -120,8 +163,9 @@ when the server is busy. "Faster" needs about 2 seconds.
 | 3. Cut out the mouth | 478 face points, face turned upright and scaled to a standard face, 88 x 88 gray pictures at 25 per second | `models/mouth_extractor.py` |
 | 4. Who speaks when | Lip movement above a measured limit counts as talking | `forensic/quality_analysis.py`, `pipeline/inference.py` |
 | 5. Read | Two networks look at the clip and at its mirror image, and each judges the other's sentences | `models/visual_speech_model.py`, `pipeline/decoder.py` |
-| 6. Label | Agreement and lip evidence give an estimated chance for every word | `pipeline/transcript_generator.py` |
-| 7. Show and export | Pages, player and reports | `ui/`, `forensic/report_generator.py` |
+| 6. Names | After words like "my name is", names from a list are scored by the lips | `pipeline/names.py` |
+| 7. Label | Agreement and lip evidence give an estimated chance for every word | `pipeline/transcript_generator.py` |
+| 8. Show and export | Pages, player and reports | `ui/`, `forensic/report_generator.py` |
 
 Long speech is cut at pauses into parts of at most 9 seconds, because the networks accept at most 20.
 
@@ -165,7 +209,7 @@ These numbers come from clear, front-facing clips. On other video, trust them le
 python -m evaluation.evaluate labels.csv --out outputs/eval       # labels.csv: file,text,set,speaker,mode
 python -m evaluation.calibrate outputs/eval/clips.json            # refit the labels
 python -m evaluation.benchmark labels.csv                         # small, blurry, dark, slow and compressed versions
-python -m pytest                                                  # 39 automatic tests (pip install pytest)
+python -m pytest                                                  # 61 automatic tests (pip install pytest)
 ```
 
 LRW, LRS2 and LRS3 have their own access conditions. Check them before downloading, and never pass the data on.

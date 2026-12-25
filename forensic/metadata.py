@@ -3,6 +3,7 @@ from datetime import datetime, timezone
 
 import config
 from forensic.hashing import sha256_of_file
+from pipeline.names import lists as names_lists
 from pipeline.transcript_generator import calibration
 
 LIMITATIONS = [
@@ -15,6 +16,9 @@ LIMITATIONS = [
     "People are separated by their position in the picture. The system does not know who they are. All names were typed in "
     "by the person who used the app.",
     "Who is speaking is decided from lip movement alone. Chewing, laughing or silent mouthing can look like speech.",
+    "Names of people are picked from a fixed list, and from the names typed in by the user, by how well they fit the lips. Typed "
+    "names are preferred. Many names look alike on the lips, such as Yosef and Huzaifa, so every name is marked as uncertain "
+    "and must be checked.",
     "No sound was used at any step, and no text generator corrected or completed the words.",
 ]
 
@@ -26,7 +30,7 @@ def file_facts(path, info):
             "sound_used": False, "warnings": info.warnings}
 
 
-def processing_facts(engine, mode, device):
+def processing_facts(engine, mode, device, find_names=False, expected=()):
     kind = "commands" if mode == "commands" else engine
     fit = calibration().get(kind)
     names = (["Auto-AVSR"] if mode == "commands" else config.ENGINES[engine]["models"]) + ["YuNet", "MediaPipe Face Landmarker"]
@@ -38,6 +42,8 @@ def processing_facts(engine, mode, device):
         "settings": {"frames_per_second": config.FPS, "mouth_picture": "88 x 88 gray, aligned to a standard face",
                      "mirrored_second_look": engine == "best", "beam": 12 if mode == "commands" else 8,
                      "ctc_weight": config.CTC_WEIGHT, "language_model": "none",
+                     "name_search": f"{len(set().union(*names_lists())):,} first names and surnames" if find_names else "off",
+                     **({"names_typed_by_the_user": ", ".join(expected) or "none"} if find_names else {}),
                      **({"flare_weight": config.FLARE_WEIGHT} if engine == "best" and mode == "open" else {})},
         "models": [{"name": n, **config.MODEL_CARDS[n]} for n in names],
         "certainty": None if not fit else {

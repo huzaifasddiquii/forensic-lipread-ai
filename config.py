@@ -4,7 +4,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 APP_NAME = "Forensic LipRead AI"
-VERSION = "1.1.0"
+VERSION = "1.2.0"
 ROOT = Path(__file__).resolve().parent
 ASSETS = ROOT / "assets"
 WEIGHTS = Path(os.environ.get("LIPREAD_WEIGHTS", ROOT / "weights"))         # env: where models are stored
@@ -18,6 +18,7 @@ MAX_CLIPS = 4
 MIN_SECONDS = 0.4
 FPS = 25                    # both lip-reading models were trained on 25 frames per second
 MAX_SIDE = 1920             # bigger frames are scaled down in the working copy
+ZOOM_SIDE = 3840            # with a small face, up to this many pixels of the original are used
 VIDEO_THREADS = 2           # every extra thread holds several whole pictures. 16 threads on a 4K video take about 1 GB
 
 # ---- faces --------------------------------------------------------------------------------------

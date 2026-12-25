@@ -6,7 +6,7 @@
   * { box-sizing: border-box; }
   body { margin: 0; color: var(--ink); font: 16px/1.45 Barlow, system-ui, sans-serif; }
   .top { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 18px; }
-  .stage { position: relative; background: #0b0708; }
+  .stage { position: relative; background: #0b0708; margin: 0 auto; }
   video, canvas { display: block; width: 100%; }
   canvas { position: absolute; inset: 0; height: 100%; pointer-events: none; }
   .sub { background: #0b0708; text-align: center; padding: 8px 14px 11px; min-height: 52px; font-size: clamp(17px, 2.1vw, 22px); font-weight: 600; }
@@ -27,6 +27,7 @@
   .w { font: inherit; background: none; border: 0; border-radius: 3px; padding: 1px 3px; color: #a8898f; transition: color .12s, background .12s; }
   .w.said { color: var(--ink); } .w.now { background: var(--c); color: #120a0c; }
   .w.u { text-decoration: underline wavy #e3a33b 1.5px; text-underline-offset: 5px; }
+  .w.n { font-weight: 600; }
   .w.x { background: repeating-linear-gradient(135deg, #6b5057 0 4px, #46343a 4px 8px); color: transparent; min-width: 44px; }
   .clip { color: var(--soft); font: 600 18px "Barlow Condensed", sans-serif; margin: 4px 0 10px; }
   .info { border-top: 1px solid var(--line); padding: 10px 16px; min-height: 74px; color: var(--soft); font-size: 15px; }
@@ -65,7 +66,8 @@ function tell(w) {
   box.append(make("b", "", w.l === "Unintelligible" ? "Unintelligible" : `“${w.t}” ${w.l.toLowerCase()}`));
   const odds = D.odds[w.l];
   let text = ` at ${clock(w.s)}. `;
-  if (odds) text += `In tests, ${Math.round(odds * 100)} of 100 words with this label were right. `;
+  if (w.n) text += "This is a name, picked by the lips from a list of names. Many names look alike, so please check it. ";
+  else if (odds) text += `In tests, ${Math.round(odds * 100)} of 100 words with this label were right. `;
   box.append(text);
   const others = (w.l === "Unintelligible" ? [w.t] : []).concat(w.a);
   if (others.length) box.append((w.l === "Unintelligible" ? "Weak guesses, not to be relied on: " : "Could also be: ") + others.join(", ") + ".");
@@ -81,7 +83,7 @@ D.turns.forEach(turn => {
   if (turn.both) box.append(make("small", "also", "Someone else moves their lips at the same time"));
   const line = make("div", "words"); box.append(line);
   turn.words.forEach(w => {
-    const b = make("button", "w " + kind[w.l], w.l === "Unintelligible" ? "unclear" : w.t);
+    const b = make("button", "w " + kind[w.l] + (w.n ? " n" : ""), w.l === "Unintelligible" ? "unclear" : w.t);
     b.style.setProperty("--c", turn.color);
     if (w.l === "Unintelligible") b.setAttribute("aria-label", "unclear word");
     b.onclick = () => go(w, turn.clip); b.onmouseenter = b.onfocus = () => tell(w);
@@ -152,6 +154,7 @@ function load(n, at = 0) {
   clip = n; wanted = at; v.src = D.clips[n].video; lanes();
   [...$("tabs").children].forEach((b, i) => b.setAttribute("aria-pressed", i === n));
 }
+v.onloadedmetadata = () => { v.parentElement.style.maxWidth = Math.max(250, Math.round(520 * v.videoWidth / v.videoHeight)) + "px"; };      // upright phone videos: keep Play in sight
 v.onloadeddata = () => { if (wanted !== null) { v.currentTime = wanted; wanted = null; } v.playbackRate = $("slow").getAttribute("aria-pressed") === "true" ? .5 : 1; show(); };
 if (D.clips.length > 1) D.clips.forEach((c, i) => { const b = make("button", "", `Clip ${i + 1}`); b.onclick = () => load(i); $("tabs").append(b, " "); });
 $("play").onclick = () => { if (v.paused) { if (v.ended) v.currentTime = 0; v.play(); } else v.pause(); };

@@ -4,10 +4,10 @@
    "title": "TED talks",
    "clips": 26,
    "words": 310,
-   "wer": 0.1161,
+   "wer": 0.1129,
    "wer_95_percent_range": [
-    0.0615,
-    0.1799
+    0.0604,
+    0.1724
    ],
    "cer": 0.068
   },
@@ -21,6 +21,17 @@
     0.3478
    ],
    "cer": 0.1213
+  },
+  {
+   "title": "Harder clips, heads often turned",
+   "clips": 36,
+   "words": 545,
+   "wer": 0.3028,
+   "wer_95_percent_range": [
+    0.2108,
+    0.3972
+   ],
+   "cer": 0.2074
   },
   {
    "title": "GRID commands mode",

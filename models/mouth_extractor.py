@@ -80,12 +80,12 @@ def _mouth_numbers(pts, full, gray):
     face = np.linalg.norm(full[RIGHT_EYE + LEFT_EYE].mean(0) - full[LIPS].mean(0)) + 1e-6
     # how far the head is turned: depth difference between the two sides of the face
     side = pts[454] - pts[234]
-    turn = abs(np.degrees(np.arctan2(side[2], side[0])))
+    turn = abs(np.degrees(np.arctan2(side[2], np.hypot(side[0], side[1]))))
     m = pts[LIPS][:, :2]
     (x0, y0), (x1, y1) = np.maximum(m.min(0) - 6, 0).astype(int), (m.max(0) + 6).astype(int)
     mouth = gray[y0:y1, x0:x1]
     return {"width": dist(*CORNERS), "open": dist(*INNER_GAP) / face, "tall": dist(*OUTER_GAP) / face,
-            "wide": dist(*CORNERS) / face, "turn": float(min(turn, 180 - turn)),
+            "wide": dist(*CORNERS) / face, "turn": float(turn),
             "light": float(mouth.mean()) if mouth.size else 0.0}
 
 
@@ -99,6 +99,7 @@ def cut_mouths(measured, numbers):
     numbers = np.asarray(numbers)
     filled = np.stack([np.interp(numbers, seen, keys[:, j]) for j in range(8)], 1).reshape(-1, 4, 2)
     nearest = seen[np.abs(seen[None] - numbers[:, None]).argmin(1)]
+    tilt = _tilt(np.median(filled, 0))
     lips, faces = np.empty((2, len(numbers), 88, 88), np.uint8)
     cache = {}
     for i in range(len(numbers)):
@@ -110,7 +111,7 @@ def cut_mouths(measured, numbers):
             cache = {t: cv2.imdecode(np.frombuffer(measured[t]["patch"].tobytes(), np.uint8), cv2.IMREAD_GRAYSCALE)}
         back = cv2.invertAffineTransform(measured[t]["to_patch"])
         lips[i] = _warp(cache[t], _lip_transform(k), back)[4:92, 4:92]
-        faces[i] = _warp(cache[t], _face_transform(k), back)[4:92, 4:92]
+        faces[i] = _warp(cache[t], _face_transform(k, tilt), back)[4:92, 4:92]
     return lips, faces
 
 
@@ -133,8 +134,22 @@ def _lip_transform(keys):
     return m
 
 
-def _face_transform(keys):
+def _tilt(keys):
+    """Angle of a head that leans strongly to one side. Small angles are normal in the clips the model learned from."""
+    eyes = keys[1] - keys[0]
+    angle = np.arctan2(eyes[1], eyes[0])
+    return angle if abs(angle) > np.radians(12) else 0.0
+
+
+def _face_transform(keys, tilt=0.0):
     """The whole face the way it sits in LRS3 clips: eyes at 26% and mouth at 52% of the height."""
+    if tilt:
+        c, s, middle = np.cos(-tilt), np.sin(-tilt), keys.mean(0)
+        turn = np.array([[c, -s], [s, c]])
+        straight = _face_transform((keys - middle) @ turn.T + middle)
+        whole = np.eye(3)
+        whole[:2, :2], whole[:2, 2] = turn, middle - turn @ middle
+        return straight @ whole
     eyes, mouth = keys[:2].mean(0), keys[3]
     side = max(np.linalg.norm(eyes - mouth), 1) / 0.2615
     k = 96 / side

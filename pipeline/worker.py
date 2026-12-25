@@ -40,12 +40,15 @@ def prepare(path, name, folder):
     facts = metadata.file_facts(path, info)
     scan = scan_clip(path, report, round(info.duration * config.FPS), preview, folder / "faces.bin")
     if not preview.exists() or not preview.stat().st_size:
-        preview_mp4(path, preview)
+        preview_mp4(path, preview, turn=scan.turned)
+    if scan.turned:
+        facts["warnings"] = [*facts["warnings"], "The picture was " + ("upside down" if scan.turned == 180 else "lying on its side") +
+                             ". It was turned upright for the reading. The original file was not changed."]
     return {"info": info, "file": facts, "scan": scan,
             "quality": {p.id: quality_analysis.describe(p, scan.frames) for p in scan.people}}
 
 
-def read(engine, mode, clips):
+def read(engine, mode, clips, expected=(), find_names=True):
     """Read the chosen people of every clip. clips: [(clip number, scan, people)]"""
     import config
     from models.visual_speech_model import LipReadingModels
@@ -61,7 +64,8 @@ def read(engine, mode, clips):
     net, pieces = LipReadingModels(engine, keep=False), []
     for n, (i, scan, people) in enumerate(clips):
         head = f"Clip {i + 1}. " if len(clips) > 1 else ""
-        pieces += read_clip(net, scan, people, mode, i, lambda share, text, n=n, h=head: report((n + share) / len(clips), h + text))
+        pieces += read_clip(net, scan, people, mode, i, lambda share, text, n=n, h=head: report((n + share) / len(clips), h + text),
+                            expected, find_names)
     return {"pieces": pieces, "device": net.device}
 
 

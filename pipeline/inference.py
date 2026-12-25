@@ -6,7 +6,7 @@ import numpy as np
 import config
 from forensic import quality_analysis as quality
 from models.mouth_extractor import cut_mouths
-from pipeline import decoder, transcript_generator
+from pipeline import decoder, names, transcript_generator
 from utils.helpers import runs
 from utils.logging_config import get_logger
 
@@ -46,12 +46,15 @@ def _split(a, b, active):
     return [(a, cut)] + _split(cut, b, active)
 
 
-def read_part(models, seen, a, b, mode):
+def read_part(models, seen, a, b, mode, blind=None, expected=()):
     """Turn what the networks saw in one stretch into words. Returns (words, detail)."""
     enc = models.prepare_decoder(seen)
     candidates, favorites = (decoder.read_commands if mode == "commands" else decoder.read)(models, enc)
     kind = "commands" if mode == "commands" else models.engine
     words = transcript_generator.words_of(candidates, favorites, enc, a, kind) if candidates else []
+    found = names.read_names(models, enc, blind, candidates, expected) if blind and words else None
+    if found:
+        words = names.put_in(words, found, enc, a)
     covered = seen["covered"]
     if covered.any():                                   # never trust words read while the mouth is covered
         for w in words:
@@ -60,12 +63,16 @@ def read_part(models, seen, a, b, mode):
                 w["label"] = "Uncertain"
     detail = {"start": round(a / config.FPS, 2), "end": round(b / config.FPS, 2),
               "candidates": [{"text": c["text"], "raw_score": round(c["score"], 3)} for c in candidates[:5]],
+              "name": found and {k: found[k] for k in ("name", "others", "replaced", "gain", "typed")},
               "each_model": favorites, "mouth_covered": round(float(covered.mean()), 3)}
     return words, detail
 
 
-def read_clip(models, scan, people, mode="open", clip=0, progress=lambda share, text: None):
-    """Read every chosen person of one clip. Returns the pieces, ready for transcript_generator.conversation()."""
+def read_clip(models, scan, people, mode="open", clip=0, progress=lambda share, text: None, expected=(), find_names=True):
+    """Read every chosen person of one clip. Returns the pieces, ready for transcript_generator.conversation().
+
+    find_names: look for names of people from the long list and from 'expected', the names typed by the user.
+    """
     jobs = [(p, track.frames, a, b) for p in people for track in p.tracks
             for a, b in speech_parts(track.frames, scan.frames)]
     jobs.sort(key=lambda j: j[2])
@@ -91,8 +98,9 @@ def read_clip(models, scan, people, mode="open", clip=0, progress=lambda share, 
         for n, person, frames, a, b in each("look again", "second model,"):
             seen[n]["flare"] = models.look_flare(*cut_mouths(frames, range(a, b)))
         models.done_with("flare_encoder")
+    blind = names.Blind(models) if find_names and mode != "commands" and jobs else None
     for n, person, frames, a, b in each("decide", "choosing the words,"):
-        words, detail = read_part(models, seen[n], a, b, mode)
+        words, detail = read_part(models, seen[n], a, b, mode, blind, expected)
         pieces.append({"clip": clip, "person": person.id, "start": round(a / config.FPS, 2),
                        "end": round(b / config.FPS, 2), "words": words, "detail": detail})
         seen[n] = None

@@ -7,29 +7,29 @@
     "TED talks (open)": {
       "clips": 26,
       "words": 310,
-      "wer": 0.1161,
+      "wer": 0.1129,
       "wer_95_percent_range": [
-        0.0615,
-        0.1799
+        0.0604,
+        0.1724
       ],
       "cer": 0.068,
-      "seconds_needed_per_second_of_video": 4.39,
+      "seconds_needed_per_second_of_video": 2.94,
       "wer_of_each_model": {
         "Auto-AVSR": 0.1323,
-        "FLARE Large": 0.2581
+        "FLARE Large": 0.2613
       },
       "labels": {
+        "Uncertain": {
+          "words": 71,
+          "right": 0.831
+        },
         "Recognised": {
-          "words": 237,
-          "right": 0.954
+          "words": 217,
+          "right": 0.963
         },
         "Unintelligible": {
-          "words": 18,
-          "right": 0.389
-        },
-        "Uncertain": {
-          "words": 47,
-          "right": 0.851
+          "words": 12,
+          "right": 0.417
         }
       }
     },
@@ -42,23 +42,23 @@
         0.3478
       ],
       "cer": 0.1213,
-      "seconds_needed_per_second_of_video": 5.28,
+      "seconds_needed_per_second_of_video": 5.26,
       "wer_of_each_model": {
         "Auto-AVSR": 0.2598,
-        "FLARE Large": 0.2362
+        "FLARE Large": 0.2126
       },
       "labels": {
         "Uncertain": {
-          "words": 23,
-          "right": 0.652
+          "words": 30,
+          "right": 0.7
         },
         "Recognised": {
-          "words": 89,
-          "right": 0.91
+          "words": 83,
+          "right": 0.916
         },
         "Unintelligible": {
-          "words": 10,
-          "right": 0.4
+          "words": 9,
+          "right": 0.333
         }
       }
     },
@@ -71,19 +71,48 @@
         0.1667
       ],
       "cer": 0.0294,
-      "seconds_needed_per_second_of_video": 5.05,
+      "seconds_needed_per_second_of_video": 3.14,
       "labels": {
         "Recognised": {
-          "words": 43,
-          "right": 1.0
+          "words": 46,
+          "right": 0.978
         },
         "Unintelligible": {
-          "words": 6,
-          "right": 0.5
+          "words": 2,
+          "right": 0.0
         },
         "Uncertain": {
-          "words": 11,
-          "right": 0.818
+          "words": 12,
+          "right": 0.833
+        }
+      }
+    },
+    "TED talks and BBC, second set (open)": {
+      "clips": 36,
+      "words": 545,
+      "wer": 0.3028,
+      "wer_95_percent_range": [
+        0.2108,
+        0.3972
+      ],
+      "cer": 0.2074,
+      "seconds_needed_per_second_of_video": 2.43,
+      "wer_of_each_model": {
+        "Auto-AVSR": 0.3266,
+        "FLARE Large": 0.3945
+      },
+      "labels": {
+        "Recognised": {
+          "words": 321,
+          "right": 0.922
+        },
+        "Uncertain": {
+          "words": 151,
+          "right": 0.589
+        },
+        "Unintelligible": {
+          "words": 45,
+          "right": 0.222
         }
       }
     },
@@ -118,32 +147,33 @@
     }
   },
   "all_open": {
-    "clips": 47,
-    "words": 497,
-    "wer": 0.1911,
+    "clips": 73,
+    "words": 982,
+    "wer": 0.2332,
     "wer_95_percent_range": [
-      0.1341,
-      0.2588
+      0.1721,
+      0.2951
     ],
-    "cer": 0.1078,
-    "seconds_needed_per_second_of_video": 4.54,
+    "cer": 0.1527,
+    "seconds_needed_per_second_of_video": 2.94,
     "wer_of_each_model": {
-      "Auto-AVSR": 0.2133,
-      "FLARE Large": 0.2837
+      "Auto-AVSR": 0.2566,
+      "FLARE Large": 0.3289
     },
     "labels": {
+      "Uncertain": {
+        "words": 252,
+        "right": 0.671
+      },
       "Recognised": {
-        "words": 354,
-        "right": 0.924
+        "words": 621,
+        "right": 0.936
       },
       "Unintelligible": {
-        "words": 38,
-        "right": 0.421
-      },
-      "Uncertain": {
-        "words": 95,
-        "right": 0.674
+        "words": 66,
+        "right": 0.273
       }
     }
-  }
+  },
+  "app_version": "1.2.0"
 }

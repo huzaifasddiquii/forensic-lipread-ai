@@ -1,6 +1,7 @@
 """What the app remembers while one visitor uses it, and the steps that connect the pages with the pipeline."""
 import base64
 import json
+import re
 import tempfile
 import uuid
 from dataclasses import dataclass, field
@@ -39,6 +40,7 @@ def state():
         s.saved = []
         s.workdir = tempfile.TemporaryDirectory(prefix="lipread_")
         s.mode, s.engine = "open", "best"
+        s.expected, s.find_names = "", True
     return s
 
 
@@ -86,8 +88,17 @@ def _joined(i, clip):
             for ps in by_name.values()]
 
 
+def expected_names():
+    """Names the user typed: the people in the video, except 'Person 1', and the names that may be spoken."""
+    s = state()
+    typed = [n for k, n in s.names.items() if not n.startswith("Person ")] + re.split(r"[,;\n]", s.expected)
+    return tuple(dict.fromkeys(n for n in map(str.strip, typed) if n))[:12]
+
+
 def read(progress):
     s = state()
+    look = s.find_names and s.mode != "commands"
+    expected = expected_names() if look else ()
     chosen = [_joined(i, c) for i, c in enumerate(s.clips)]
 
     def step(share, text):                              # show the typed name instead of the internal id
@@ -96,7 +107,8 @@ def read(progress):
             text = text.replace(p.id + ":", s.names[f"{i}:{p.id}"] + ":")
         progress(share, text)
     out = jobs.run("read", step, engine=s.engine, mode=s.mode,
-                   clips=[(i, s.clips[i].scan, people) for i, people in enumerate(chosen) if people])
+                   clips=[(i, s.clips[i].scan, people) for i, people in enumerate(chosen) if people],
+                   expected=expected, find_names=look)
     pieces = out["pieces"]
     turns = conversation(pieces)
     s.result = {
@@ -105,7 +117,7 @@ def read(progress):
                    "people": [{"id": p.id, "name": s.names[f"{i}:{p.id}"], "read": bool(s.chosen.get(f"{i}:{p.id}")),
                                "quality": c.quality[p.id], "hidden": quality_analysis.hidden_parts(p, c.scan.frames)}
                               for p in c.scan.people]} for i, c in enumerate(s.clips)],
-        "processing": metadata.processing_facts(s.engine, s.mode, out["device"])}
+        "processing": metadata.processing_facts(s.engine, s.mode, out["device"], look, expected)}
     s.player = player_data(chosen)
     return s.result
 
@@ -143,7 +155,7 @@ def player_data(chosen):
         name = s.names[f"{t['clip']}:{t['person']}"]
         turns.append({"clip": t["clip"], "pid": t["person"], "name": name, "color": color_of(name), "side": names.index(name) % 2,
                       "start": t["start"], "end": t["end"], "both": t["at_the_same_time"],
-                      "words": [{"t": w["text"], "s": w["start"], "e": w["end"], "l": w["label"],
+                      "words": [{"t": w["text"], "s": w["start"], "e": w["end"], "l": w["label"], "n": bool(w.get("name")),
                                  "a": [a["text"] for a in w["alternatives"]]} for w in t["words"]]})
     fit = calibration().get("commands" if s.mode == "commands" else s.engine) or {}
     return {"clips": clips, "turns": turns, "step": step, "odds": {k: v["right"] for k, v in fit.get("labels", {}).items() if v["words"] >= 10}}

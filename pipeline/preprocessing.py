@@ -35,19 +35,54 @@ class Scan:
     height: int
     shots: int
     people: list = field(default_factory=list)
+    turned: int = 0                 # degrees the video was turned for the analysis
 
     @property
     def duration(self):
         return self.frames / config.FPS
 
 
-def scan_clip(path, progress=lambda share, text: None, expected_frames=None, preview=None, store=None):
+@dataclass
+class View:
+    """How the video has to be looked at."""
+    turn: int = 0                   # degrees clockwise that bring the picture upright
+    side: int = config.MAX_SIDE     # longest side of the pictures that are used
+    search: int = 800               # size at which faces are searched
+
+
+def choose_view(path):
+    """Look at a few pictures: does the video lie on its side, and is the face so small that every pixel is needed?"""
+    pictures = video_loader.samples(path, 4)
+    view = View()
+    if not pictures:
+        return view
+    turns = {0: None, 90: cv2.ROTATE_90_CLOCKWISE, 180: cv2.ROTATE_180, 270: cv2.ROTATE_90_COUNTERCLOCKWISE}
+    longest, detector = max(pictures[0].shape[:2]), FaceDetector()
+    with MouthExtractor() as mouths:
+        for view.search in (800, 1600, 3200):                   # faces far away show up only at a bigger size
+            seen = {d: [detector.look(p if r is None else cv2.rotate(p, r), mouths, view.search) for p in pictures] for d, r in turns.items()}
+            upright = {d: sum(u for u, _ in s) / len(s) for d, s in seen.items()}
+            best = max(upright, key=upright.get)
+            if upright[best] > 0.2 or longest <= view.search:
+                break
+    if upright[best] > 0.25 and upright[best] > 1.5 * upright[0]:       # only turn when it is clearly better
+        view.turn = best
+    if upright[best] <= 0.2:
+        view.search = 800
+    widths = [m for _, m in seen[view.turn] if m]
+    if widths and longest > config.MAX_SIDE and np.median(widths) * config.MAX_SIDE / longest < 2 * config.GOOD_MOUTH_PX:
+        view.side = min(config.ZOOM_SIDE, longest)
+    return view
+
+
+def scan_clip(path, progress=lambda share, text: None, expected_frames=None, preview=None, store=None, view=None):
     """preview: also write a small silent copy there. store: keep the face pictures in this file instead of in memory."""
-    detector, tracker, cut = FaceDetector(), FaceTracker(), ShotDetector()
+    view = view or choose_view(path)
+    detector, tracker, cut = FaceDetector(work_side=view.search), FaceTracker(), ShotDetector()
     n = w = h = 0
     store = PictureStore(store) if store else None
     with MouthExtractor() as mouths:
-        for t, frame in video_loader.frames(path, preview):
+        for t, frame in video_loader.frames(path, preview, turn=view.turn, side=view.side):
             h, w = frame.shape[:2]
             if cut(frame):
                 tracker.cut()
@@ -74,7 +109,7 @@ def scan_clip(path, progress=lambda share, text: None, expected_frames=None, pre
     if store:
         store.close()
     tracks = [tr for tr in tracker.finish() if len(tr.frames) >= config.MIN_TRACK_SECONDS * config.FPS]
-    scan = Scan(n, w, h, tracker.shot + 1, _people(tracks))
+    scan = Scan(n, w, h, tracker.shot + 1, _people(tracks), view.turn)
     log.info("scanned %d frames, %d shots, %d people", n, scan.shots, len(scan.people))
     return scan
 

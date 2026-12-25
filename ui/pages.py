@@ -209,6 +209,14 @@ def read():
     if talk:
         st.caption(f"There are about {talk:.0f} seconds of speech to read. A small server without a graphics card needs roughly "
                    f"{'4 to 5' if s.engine == 'best' else '2'} seconds for each second of speech.")
+    if s.mode != "commands":
+        s.find_names = st.toggle("Look for names of people", s.find_names, help="About 4,200 first names and surnames from all communities of India "
+                                 "and many other countries. The lips decide which one fits best.")
+        if s.find_names:
+            s.expected = st.text_input("Names that may be spoken (optional)", s.expected, max_chars=300, placeholder="Huzaifa Siddiqui, Priya, Rahul",
+                                       help="Separate them with commas. The names you gave the people in the video are used too.")
+            st.caption("If you know which names may come up, type them here. It helps a lot, because many names look the same on the lips. "
+                       "The report lists what you typed.")
     if st.button("Start reading", type="primary"):
         started, bar = time.time(), st.progress(0.0, "Getting the models ready")
         try:
