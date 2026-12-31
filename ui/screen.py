@@ -91,7 +91,7 @@ def start():
 
 def accuracy():
     data = json.loads((config.ASSETS / "accuracy.json").read_text())
-    st.plotly_chart(ui.accuracy_chart(data["sets"]), width="stretch", config={"displayModeBar": False})
+    st.plotly_chart(ui.accuracy_chart(data["sets"]), width="stretch", config={"displayModeBar": False}, theme=None)
     st.write(data["note"])
 
 
@@ -101,6 +101,7 @@ def work(videos=()):
     s = session.state()
     s.problem = None
     begin = FACES if videos else 0.0
+    st.html("<style>.st-key-top { opacity: 0; pointer-events: none; }</style>")               # a click on the switch would stop the reading
     st.title("Reading the lips")
     film, bar = st.empty(), st.progress(0.0, "Opening the video")
     try:
@@ -208,20 +209,19 @@ def details(r):
     with check:
         doubtful = [(t, w) for t in r["turns"] for w in t["words"] if w["label"] != "Recognised"]
         if doubtful:
-            st.dataframe([{"Time": clock(w["start"]), "Speaker": report_generator.name_of(r, t["person"], t["clip"]), "Best guess": w["text"],
-                           "Label": w["label"], "Could also be": ", ".join(a["text"] for a in w["alternatives"])} for t, w in doubtful],
-                         width="stretch", hide_index=True)
+            ui.table([{"Time": clock(w["start"]), "Speaker": report_generator.name_of(r, t["person"], t["clip"]), "Best guess": w["text"],
+                           "Label": w["label"], "Could also be": ", ".join(a["text"] for a in w["alternatives"])} for t, w in doubtful])
         else:
             st.write("Every word is marked as recognised. Mistakes are still possible.")
         fit = r["processing"]["certainty"]
         if fit:
             st.write(" ".join(f"In tests, {v['right']:.0%} of {v['words']} words marked {k.lower()} were right." for k, v in fit["labels"].items() if v["words"] >= 10))
     with faces:
-        st.dataframe([{"Name": x["name"], "Read": x["read"], "Quality": x["quality"]["grade"],
+        ui.table([{"Name": x["name"], "Read": x["read"], "Quality": x["quality"]["grade"],
                        "On screen": f"{clock(x['quality']['first_seen'])} to {clock(x['quality']['last_seen'])}",
                        "Mouth width (pixels)": x["quality"]["mouth_pixels"], "Head turn (degrees)": x["quality"]["head_turn_degrees"],
                        "Mouth not visible": ", ".join(f"{clock(a)} to {clock(b)}" for a, b in x["hidden"]) or "No long gaps",
-                       "Remarks": " ".join(x["quality"]["reasons"]) or "None"} for c in r["clips"] for x in c["people"]], width="stretch", hide_index=True)
+                       "Remarks": " ".join(x["quality"]["reasons"]) or "None"} for c in r["clips"] for x in c["people"]])
     with file:
         for c in r["clips"]:
             ui.facts(ui.file_rows(c["file"]) + [("Camera shots", c["shots"])])
@@ -232,7 +232,7 @@ def details(r):
         for t in r["turns"]:
             for seg in t["segments"]:
                 st.markdown(f"**{ui.escape(report_generator.name_of(r, t['person'], t['clip']))}**, {clock(seg['start'])} to {clock(seg['end'])}")
-                st.dataframe([{"Sentence": x["text"], "Raw score": x["raw_score"]} for x in seg["candidates"]], width="stretch", hide_index=True)
+                ui.table([{"Sentence": x["text"], "Raw score": x["raw_score"]} for x in seg["candidates"]])
     with method:
         p = r["processing"]
         ui.facts([("Finished", p["finished_utc"].replace("T", " ").replace("+00:00", " UTC")), ("App", f"{p['app']} {p['version']}"),

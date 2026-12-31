@@ -9,6 +9,7 @@ from pipeline.sounds import pieces
 
 NEVER = -1e10
 CREDIT = 10.0                   # every beat is one of thousands of possible ones, so unlikely by itself. Chosen on 118 long words in place of names
+WORD = 4.0                      # the same for a word piece of the network. It fits its own pieces better, so they need less
 WINDOW = 90                     # a name takes at most this many pictures (3.6 seconds)
 
 

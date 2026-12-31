@@ -19,25 +19,25 @@ from evaluation.metrics import alignment
 from models.sound_units import SoundUnits
 from models.visual_speech_model import AVSR_EOS, FLARE_EOS
 from pipeline import decoder
-from pipeline.sound_match import CREDIT, NameTable, backward, forward
+from pipeline.sound_match import WORD, NameTable, backward, forward
 from pipeline.sounds import looks, spoken
 
 BEAM = 48               # name beginnings that are followed at the same time while spelling
 KEEP, SPELLED = 12, 6   # names that the spelling search returns, and the best of them that are always judged
 FAMILIES, JUDGED = 8, 5 # different first names that get the full search, and those that both decoders judge, each alone and with three surnames
 FIRSTS, SHORT, PAIRS = 50, 20, 250      # first names tried with every surname, single names kept, whole names kept
-HOPELESS = -10.0        # typed names whose sounds fit so much worse than the words read are not judged further
+HOPELESS = -3.0         # when even the best name sounds this much worse than the words read, the decoders are not asked
 TAIL = 4                # words after a name that the decoders look at
 MODELS = 0.4            # weight of the two decoders. The sounds have weight 1, because the decoders know English spelling but hardly any names
-# How much better a sentence with a name must be. Best false scores in tests: -5 at 35 places without a name that were treated as if
-# "my name is" came before, and 0.2 for typed names that nobody says, anywhere in 85 passages.
-MARGIN, MARGIN_AFTER_CUE = 2.0, -2.0
-SURE_CUE = 0.5          # cues at least this likely use the second margin
-
+MARGIN, MARGIN_SURE, SURE = 12.0, 3.0, 0.3
 # After these words a name is likely. The number is how likely, as a share of all sentences that go on from here.
 CUES = {"name is": 0.9, "name's": 0.9, "names": 0.3, "i am": 0.05, "i'm": 0.05, "this is": 0.05, "mister": 0.8, "mr": 0.8, "mrs": 0.8, "miss": 0.4,
         "doctor": 0.4, "dr": 0.8, "hello": 0.3, "hi": 0.3, "hey": 0.2, "dear": 0.3, "called": 0.1, "named": 0.7, "meet": 0.1,
-        "brother": 0.1, "sister": 0.1, "friend": 0.1, "uncle": 0.2, "aunt": 0.2, "professor": 0.3, "sir": 0.05, "and i'm": 0.1}
+        "brother": 0.1, "sister": 0.1, "friend": 0.1, "uncle": 0.2, "aunt": 0.2, "professor": 0.3, "sir": 0.05}
+# How people begin when they say who they are. These are looked for in the lips themselves, even if the beginning was misread.
+OPENINGS = {"my name is": 0.9, "hi my name is": 0.9, "hello my name is": 0.9, "i am": 0.3, "i'm": 0.3, "hi i'm": 0.6, "hello i'm": 0.6, "hello i am": 0.6,
+            "myself": 0.5}
+CLEAR = 1.0             # evidence per word piece from which an opening counts as seen. Seen ones reach 2 to 4, others stay below 0
 
 
 def clean(name):
@@ -45,18 +45,21 @@ def clean(name):
     return " ".join(re.sub(r"[^A-Za-z' ]", " ", name).split())
 
 
+WEIGHTS = {"Very common": 4.0, "Usual": 1.5, "More": 0.25}
+
+
 @lru_cache
 def lists():
     """(first names, surnames) of all regions and communities, from the two text files in assets/: {name: share of 1}
 
-    Names below "# More" are rarer and count a quarter as much, the usual spellings below "# Usual" a bit more.
+    Names below "# Very common" count four times, usual spellings below "# Usual" a bit more, and rarer names below "# More" a quarter.
     """
     out = []
     for file in ("first_names.txt", "surnames.txt"):
         weight, found = 1.0, {}
         for line in (config.ASSETS / file).read_text(encoding="utf-8").splitlines():
             if line.startswith("#"):
-                weight = 0.25 if line.startswith("# More") else 1.5 if line.startswith("# Usual") else 1.0
+                weight = next((w for word, w in WEIGHTS.items() if line.startswith("# " + word)), 1.0)
             else:
                 found.update({w: weight for w in line.split() if w not in found})
         total = sum(found.values())
@@ -213,13 +216,18 @@ class Finder:
 
 
 class Place:
-    """One place in a sentence where a name may be, and what CTC says about the words around it."""
+    """One place in a sentence where a name may be, and what CTC says about the words around it.
 
-    def __init__(self, enc, before, rests):
-        self.enc, self.before = enc, before
+    Only where the new sentence differs from the one that was read (text), beats and words get a credit.
+    """
+
+    def __init__(self, enc, before, rests, text):
+        self.enc, self.words, words = enc, text.split(), before.split()
+        self.same = next((i for i, (a, b) in enumerate(zip(words, self.words)) if a != b), min(len(words), len(self.words)))
         self.ctc = np.logaddexp.reduce(enc["ctc"]) - np.log(len(enc["ctc"]))
-        self.blank, self.start = self.ctc[:, 0], forward(self.ctc, decoder.avsr_ids(before))
-        self.after = list(dict.fromkeys(" ".join(r[k:]) for r in rests[:4] for k in range(min(6, len(r) + 1))))
+        self.blank, self.begin = self.ctc[:, 0], forward(self.ctc, decoder.avsr_ids(" ".join(words[:self.same])))
+        self.start = forward(self.ctc, decoder.avsr_ids(" ".join(words[self.same:])), WORD, self.begin)
+        self.after = list(dict.fromkeys(" ".join(r[k:]) for r in rests[:4] for k in range(min(8, len(r) + 1))))
         self.rest = np.array([backward(self.ctc, decoder.avsr_ids(a)) for a in self.after])
 
     def fit(self, units, names):
@@ -228,9 +236,14 @@ class Place:
         found = (table.ends(table.look(units, self.enc), self.blank, self.start)[:, None] + self.rest[None]).max(2)
         return {n: (float(f.max()), self.after[int(f.argmax())]) for n, f in zip(table.names, found)}
 
-    def fit_words(self, words, after):
-        """The same evidence for the English words that were read here before."""
-        return float(forward(self.ctc, decoder.avsr_ids(after), start=forward(self.ctc, decoder.avsr_ids(words), CREDIT, self.start))[-1])
+    def instead_of(self, after):
+        """(the words that were read where the name goes, the same evidence for them), if these words follow the name"""
+        here, end = self.words[self.same:], after.split()
+        keep = 0
+        while keep < min(len(here), len(end)) and here[-1 - keep] == end[-1 - keep]:
+            keep += 1
+        replaced, tail = " ".join(here[:len(here) - keep]), " ".join(here[len(here) - keep:])
+        return replaced, float(forward(self.ctc, decoder.avsr_ids(tail), start=forward(self.ctc, decoder.avsr_ids(replaced), WORD, self.begin))[-1])
 
 
 def _sounds(name):
@@ -241,9 +254,20 @@ def _sounds(name):
     return ways[:6]
 
 
-def places(candidates):
+def openings(enc):
+    """The way of beginning that the lips show best: {words: how likely a name follows}, or nothing."""
+    ctc = np.logaddexp.reduce(enc["ctc"]) - np.log(len(enc["ctc"]))
+    seen = {}
+    for words in OPENINGS:
+        ids = decoder.avsr_ids(words)
+        seen[words] = forward(ctc, ids, WORD).max() / len(ids)
+    best = max(seen, key=seen.get)
+    return {best: OPENINGS[best]} if seen[best] > CLEAR else {}
+
+
+def places(candidates, seen=None):
     """Where a name may be: [(words before it, possible rests of the sentence, how likely a name is there)]"""
-    top, found = candidates[0]["score"], {}
+    top, found = candidates[0]["score"], dict(seen or {})
     for c in candidates[:4]:
         words = c["text"].split()
         if c["score"] < top - 10:
@@ -255,6 +279,7 @@ def places(candidates):
     out = []
     for before, likely in found.items():
         rests = [c["text"].split()[len(before.split()):] for c in candidates if (c["text"] + " ").startswith(before + " ")]
+        rests = rests or [candidates[0]["text"].split()]        # an opening that nobody read: the name may replace any words from the start
         if likely < 0.15 and len({" ".join(r[:2]) for r in rests[:5]}) < 2:
             continue                                            # all candidates agree on what comes next: no riddle here
         out.append((before, rests, likely))
@@ -279,7 +304,7 @@ def read_names(finder, enc, candidates, margin=None):
     if not candidates or not candidates[0]["text"]:
         return None
     best, text = None, candidates[0]["text"]
-    tries = [(*p, False) for p in places(candidates)]
+    tries = [(*p, False) for p in places(candidates, openings(enc))]
     if finder.expected:                                         # typed names may be anywhere in the sentence
         known = {t[0] for t in tries}
         spots = [b for b in (" ".join(text.split()[:i]) for i in disputed(candidates)[:8]) if b not in known]
@@ -288,20 +313,27 @@ def read_names(finder, enc, candidates, margin=None):
         found = compare(finder, enc, before, rests, likely, only, text)
         if not found:
             continue
-        limit = margin if margin is not None else MARGIN_AFTER_CUE if likely >= SURE_CUE else MARGIN
+        limit = margin if margin is not None else MARGIN_SURE if likely >= SURE else MARGIN
         if found["gain"] > limit and (best is None or found["gain"] > best["gain"]):
             best = found
     return best
 
 
 def compare(finder, enc, before, rests, likely, only_typed, text):
-    """The names that fit best at one place, against the words that were read there."""
-    place, prior = Place(enc, before, rests), lambda n: cost(n, finder.expected) + np.log(likely)               # noqa: E731
-    sounds, spelled = dict(finder.typed), []
-    if not only_typed:
-        spelled = finder.by_spelling(enc, before)
-        sounds = finder.by_sound(place) | {n: _sounds(n) for n in spelled} | sounds
+    """The names that fit best at one place, against the sentence that was read there."""
+    place, prior = Place(enc, before, rests, text), lambda n: cost(n, finder.expected) + np.log(likely)               # noqa: E731
+    sounds, spelled = dict(finder.typed) if only_typed else finder.by_sound(place) | finder.typed, []
     found = place.fit(finder.units, sounds)
+    if not found:
+        return None
+    best = max(found, key=lambda n: found[n][0] + prior(n))
+    if found[best][0] + prior(best) - place.instead_of(found[best][1])[1] < HOPELESS:
+        return None
+    if not only_typed:
+        spelled = [n for n in finder.by_spelling(enc, before) if n not in sounds]
+        if spelled:
+            sounds.update({n: _sounds(n) for n in spelled})
+            found.update(place.fit(finder.units, {n: sounds[n] for n in spelled}))
     value = {n: f[0] + prior(n) for n, f in found.items()}
 
     # Names that look the same count as one: their chances add up, and the usual spelling is shown. A first name may stand alone
@@ -322,25 +354,17 @@ def compare(finder, enc, before, rests, likely, only_typed, text):
     chosen = [x for i, c in enumerate(chosen) for x in c if i < JUDGED or good & set(x[1])]
     names, after = [g[0] for _, g in chosen], [found[g[0]][1] for _, g in chosen]
 
-    def against(i):
-        """(the words that name i replaces, how well those words fit the lips)"""
-        here = text.split()[len(before.split()):] if f"{text} ".startswith(f"{before} ".lstrip()) else rests[0]
-        keep = len(after[i].split())
-        replaced = here[:len(here) - keep] if here[len(here) - keep:] == after[i].split() else here
-        return " ".join(replaced), place.fit_words(" ".join(replaced), " ".join(here[len(replaced):])) + np.log(1 - likely)
-
-    if only_typed and chosen[0][0] - against(0)[1] < HOPELESS:
-        return None
     models, old = finder.by_models(enc, before, [n.lower() for n in names], after, text)
     score = np.array([v for v, _ in chosen]) + MODELS * models
     order = np.argsort(-score)
     top = int(order[0])
-    replaced, was = against(top)
+    replaced, was = place.instead_of(after[top])
+    was += np.log(1 - likely) + MODELS * old
     name, others = finder.show(names[top]), [finder.show(names[i]) for i in order[1:]]
     others = [n for n in dict.fromkeys(chosen[top][1][:3] + others) if n != name]
-    return {"before": before, "name": name, "after": after[top], "gain": round(float(np.logaddexp.reduce(score) - was - MODELS * old), 2),
-            "others": others[:6], "typed": any(p.lower() in " ".join(finder.expected).lower().split() for p in name.split()), "replaced": replaced,
-            "scores": [round(float(score[i] - score[top]), 2) for i in order[1:6]]}
+    return {"before": before, "name": name, "after": after[top], "gain": round(float(np.logaddexp.reduce(score) - was), 2),
+            "others": others[:6], "typed": any(p.lower() in " ".join(finder.expected).lower().split() for p in name.split()),
+            "replaced": replaced, "scores": [round(float(score[i] - score[top]), 2) for i in order[1:6]]}
 
 
 def put_in(words, found, enc, first_frame):

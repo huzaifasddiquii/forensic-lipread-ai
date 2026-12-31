@@ -5,6 +5,7 @@
 clips/ is a folder with videos of people talking. No text is needed: Auto-AVSR itself is the teacher. For each of its
 5,049 word pieces the network gets only the sounds of the piece and has to produce weights that react to the lips the
 way the piece itself does. Afterwards it can do the same for sounds that are no English word, such as names.
+Two networks are trained and their answers averaged. In the published file, one is still the network of version 1.3.
 
 Extra packages: python -m pip install torch onnx cmudict phonemizer-fork espeakng-loader
 """
@@ -90,7 +91,7 @@ def look(videos):
     return np.concatenate(seen).astype(np.float32)
 
 
-def train(seen, epochs=30, hidden=768, seed=0):
+def train(seen, steps=2400, hidden=768, seed=0):
     torch.manual_seed(seed)
     weights, bias = ctc_layer()
     pieces = sounds_of_pieces()
@@ -98,32 +99,43 @@ def train(seen, epochs=30, hidden=768, seed=0):
     start = np.array([AVSR_TOKENS[k].startswith("▁") for k in keys])
     x, h = torch.tensor(describe([pieces[k] for k in keys], start)), torch.tensor(seen)
     rows, first = torch.tensor(weights[keys]), torch.tensor(bias[keys])
-    often = (h @ torch.tensor(weights).T + torch.tensor(bias)).softmax(-1).sum(0)
+    written = h @ torch.tensor(weights).T + torch.tensor(bias)
+    often = written.softmax(-1).sum(0)
     often[0] = 0
     often = torch.log(0.8 * often[keys] / often.sum() + 0.2 / len(weights))         # frequent pieces win by habit, so this is taken out
+    best = written[:, 1:].argmax(1)
+    rare = torch.bincount(best, minlength=len(weights)).float()[best] ** -0.5       # pictures with rare pieces are drawn more often
     teacher, spread = h @ rows.T + first, rows.var(0, correction=0).mean()
 
     body = nn.Sequential(nn.Linear(SIZE, hidden), nn.GELU("tanh"), nn.Dropout(0.3), nn.Linear(hidden, hidden), nn.GELU("tanh"), nn.Dropout(0.3))
     row, begin = nn.Linear(hidden, rows.shape[1]), nn.Linear(hidden, 1)
     row.bias.data = rows.mean(0)
-    values, steps = [*body.parameters(), *row.parameters(), *begin.parameters()], max(1, len(h) // 256)
-    adam = torch.optim.AdamW(values, 2e-3, weight_decay=0.02)
-    plan = torch.optim.lr_scheduler.OneCycleLR(adam, 4e-3, total_steps=epochs * steps)
-    for epoch in range(epochs):
-        order, total = torch.randperm(len(h)), 0.0
-        for i in range(steps):
-            part, some = order[i * 256:(i + 1) * 256], torch.randperm(len(keys))[:1600]         # another third of the pieces every time
-            z = body(x[some])
-            w = row(z)
-            same = F.kl_div((h[part] @ w.T + begin(z)[:, 0] + often[some]).log_softmax(-1), teacher[part][:, some].softmax(-1), reduction="batchmean")
-            loss = same + ((w - rows[some]) ** 2).mean() / spread
-            adam.zero_grad()
-            loss.backward()
-            nn.utils.clip_grad_norm_(values, 1.0)
-            adam.step()
-            plan.step()
-            total += same.item()
-        print(f"round {epoch + 1} of {epochs}: difference to the teacher {total / steps:.3f}", flush=True)
+    values = [*body.parameters(), *row.parameters(), *begin.parameters()]
+    steady = [v.detach().clone() for v in values]                                   # the average over the last steps is what gets saved
+    adam = torch.optim.AdamW(values, 1.5e-3, weight_decay=0.02)
+    plan, total = torch.optim.lr_scheduler.OneCycleLR(adam, 1.5e-3, total_steps=steps), 0.0
+    for step in range(1, steps + 1):
+        part, some = torch.multinomial(rare, 256, replacement=len(h) < 256), torch.randperm(len(keys))[:1600]
+        z = body(x[some])
+        w = row(z)
+        same = F.kl_div((h[part] @ w.T + begin(z)[:, 0] + often[some]).log_softmax(-1), teacher[part][:, some].softmax(-1), reduction="batchmean")
+        loss = same + ((w - rows[some]) ** 2).mean() / spread
+        adam.zero_grad()
+        loss.backward()
+        nn.utils.clip_grad_norm_(values, 1.0)
+        adam.step()
+        plan.step()
+        with torch.no_grad():
+            keep = min(0.998, step / (step + 9))
+            for a, v in zip(steady, values):
+                a.mul_(keep).add_(v, alpha=1 - keep)
+        total += same.item()
+        if step % 200 == 0:
+            print(f"step {step} of {steps}: difference to the teacher {total / 200:.3f}", flush=True)
+            total = 0.0
+    with torch.no_grad():
+        for v, a in zip(values, steady):
+            v.copy_(a)
     out = {"a": body[0].weight.T, "a0": body[0].bias, "b": body[3].weight.T, "b0": body[3].bias, "row": row.weight.T, "row0": row.bias,
            "start": begin.weight.T, "start0": begin.bias}
     return {k: v.detach().numpy().astype(np.float16) for k, v in out.items()} | {"blank": weights[0], "blank0": bias[0]}
@@ -135,4 +147,6 @@ if __name__ == "__main__":
     args.add_argument("output", type=Path, nargs="?", default=config.ASSETS / "sound_units.npz")
     args = args.parse_args()
     videos = sorted(p for p in args.clips.rglob("*") if p.suffix.lower().lstrip(".") in [*config.VIDEO_TYPES, "flv"])
-    np.savez_compressed(args.output, **train(look(videos)))
+    seen = look(videos)
+    nets = [train(seen, seed=k) for k in (0, 1)]            # two networks, because they make different mistakes
+    np.savez_compressed(args.output, **{k: v if k.startswith("blank") else np.stack([n[k] for n in nets]) for k, v in nets[0].items()})

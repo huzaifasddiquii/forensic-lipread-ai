@@ -1,4 +1,12 @@
-# First names of people, all regions and communities. One list for everyone: the app never says anything about where a name comes from.
+# First names of people, all regions and communities. The app never says anything about where a name comes from.
+# Very common names, chosen from general knowledge
+Amit Rahul Rohit Raj Ravi Sanjay Vijay Ajay Anil Sunil Suresh Ramesh Rajesh Mahesh Mukesh Dinesh Ganesh Manoj Deepak Vikas Vikram Ashok
+Arjun Aditya Karan Nikhil Akash Abhishek Ankit Gaurav Harsh Sachin Santosh Prakash Vishal Vivek Varun Yash Aryan Krishna Kiran Rohan Priya Pooja
+Neha Anjali Kavita Sunita Anita Rekha Geeta Seema Sneha Shreya Riya Divya Nisha Ritu Swati Jyoti Lakshmi Aarti Asha Meena Sarita Kajal
+Komal Shweta Pallavi Ananya Mohammed Muhammad Ahmed Ali Imran Salman Irfan Faisal Arif Asif Aamir Bilal Hamza Hasan Hussain Ibrahim Yusuf Omar
+Umar Zaid Danish Farhan Faizan Sameer Shahid Aisha Fatima Zainab Sana Saba Shabana Rukhsar Nazia Ayesha John James David Michael Robert William
+Joseph Thomas Daniel Paul Mark George Kevin Brian Peter Mary Maria Jennifer Sarah Jessica Elizabeth Emily Emma Olivia Anna Lisa Linda Susan
+Laura Harpreet Gurpreet Manpreet Simran Jaspreet
 # Usual spellings. Where several spellings or names look the same on the lips, these are shown first
 Aakash Aarav Aayush Abhijit Akhil Aman Amar Anup Arnav Arun Dhiraj Gautam Hrithik Ishaan Jay Karan Kartik Kaushik Kiran Lakshman Naveen Neil
 Neeraj Omkar Pawan Pradeep Pratik Praveen Puneet Rajeev Rahman Ravi Rohan Sameer Satish Saurabh Sumit Vicky Aisha Jaya Gauri Gayatri Geeta Hema

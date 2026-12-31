@@ -63,6 +63,14 @@ def test_the_app_opens_with_one_thing_to_do():
     assert button(app, "Read the lips").disabled
 
 
+def test_dark_mode_is_a_switch():
+    app = AppTest.from_file(APP, default_timeout=60).run()
+    marks = lambda: [m for m in ("light-mode", "dark-mode") if any(f'class="{m}"' in str(h.proto).replace("\\", "") for h in app.get("html"))]      # noqa: E731
+    assert marks() == ["light-mode"]
+    next(t for t in app.toggle if t.label == "Dark mode").set_value(True).run()
+    assert not app.exception and marks() == ["dark-mode"]
+
+
 @needs_faces
 def test_permission_is_needed_and_a_damaged_video_is_explained():
     app = AppTest.from_file(APP, default_timeout=120).run()

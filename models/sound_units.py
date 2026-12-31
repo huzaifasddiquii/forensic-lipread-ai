@@ -64,14 +64,17 @@ def _bend(x):
 class SoundUnits:
     def __init__(self, path=None):
         saved = np.load(path or config.ASSETS / "sound_units.npz")
-        self.w = {k: saved[k].astype(np.float32) for k in saved.files}
-        self.known, self.made = {}, np.zeros((0, self.w["row"].shape[1] + 1), np.float32)       # rows that were made before
+        self.w = {k: saved[k].astype(np.float32) for k in saved.files}                          # two networks, one after the other
+        for k in ("a0", "b0", "row0", "start0"):
+            self.w[k] = self.w[k][:, None]
+        self.known, self.made = {}, np.zeros((0, self.w["row"].shape[2] + 1), np.float32)       # rows that were made before
 
     def rows(self, pieces):
         """New rows for the CTC layer, and their starting values. pieces: tuples of sounds.
 
         Lips do not show the voice (s or z, f or v), and a group such as "a" stands for several sounds. So every piece is made
         in several versions that look the same, once as the beginning of a word and once as its middle, and these are averaged.
+        So are the two networks: they make different mistakes.
         """
         new = [p for p in dict.fromkeys(pieces) if p not in self.known]
         if new:
@@ -79,7 +82,7 @@ class SoundUnits:
             for k, start in CHOICES:
                 x = describe([tuple(_version(s, k) for s in p) for p in new], start)
                 x = _bend(_bend(x @ w["a"] + w["a0"]) @ w["b"] + w["b0"])
-                total = total + np.hstack([x @ w["row"] + w["row0"], x @ w["start"] + w["start0"]])
+                total = total + np.concatenate([x @ w["row"] + w["row0"], x @ w["start"] + w["start0"]], 2).mean(0)
             self.known.update({p: len(self.known) + i for i, p in enumerate(new)})
             self.made = np.vstack([self.made, total / len(CHOICES)])
         return self.made[[self.known[p] for p in pieces]]

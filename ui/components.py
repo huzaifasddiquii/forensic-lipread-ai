@@ -5,15 +5,32 @@ import json
 from html import escape
 
 import cv2
-import numpy as np
 import plotly.graph_objects as go
 import streamlit as st
 from PIL import Image
 
 import config
-from utils.helpers import clock, size_text
+from utils.helpers import size_text
 
-INK, SOFT, LINE, PANEL, LIP = "#2b1218", "#6f4c55", "#ecd6da", "#ffffff", "#c8213f"
+LIP = "#c8213f"
+
+
+def look():
+    """The style sheet, the switch for dark mode, and the quiet moving background. Stays in place on every screen."""
+    st.html(f"<style>{(config.ROOT / 'ui' / 'theme.css').read_text(encoding='utf-8')}</style>")
+    with st.container(key="back"):
+        _embed("back.html", _hero_lips())
+    with st.container(key="top"):
+        dark = st.toggle("Dark mode", key="dark", bind="query-params")
+    st.html(f'<span class="{"dark" if dark else "light"}-mode"></span>')
+
+
+def is_dark():
+    return bool(st.session_state.get("dark"))
+
+
+def _hero_lips():
+    return json.loads((config.ASSETS / "hero_lips.json").read_text())
 
 
 def notice():
@@ -30,6 +47,13 @@ def facts(rows):
     st.html(f'<table class="facts">{cells}</table>')
 
 
+def table(rows):
+    """A list of dicts with the same keys as a table."""
+    head = "".join(f"<th>{escape(k)}</th>" for k in rows[0])
+    body = "".join("<tr>" + "".join(f"<td>{escape(str(v))}</td>" for v in r.values()) + "</tr>" for r in rows)
+    st.html(f'<div class="scroll"><table class="rows"><thead><tr>{head}</tr></thead><tbody>{body}</tbody></table></div>')
+
+
 def file_rows(f):
     return [("File name", f["name"]), ("Size", size_text(f["size_bytes"])), ("Length", f"{f['duration_seconds']:.1f} seconds"),
             ("Picture", f"{f['width']} x {f['height']} pixels"), ("Frame rate", f"{f['frames_per_second']:g} per second, {f['frames']} frames"),
@@ -44,11 +68,11 @@ def _embed(template, data):
 
 
 def hero():
-    _embed("hero.html", json.loads((config.ASSETS / "hero_lips.json").read_text()))
+    _embed("hero.html", {**_hero_lips(), "dark": is_dark()})
 
 
 def player(data):
-    _embed("player.html", data)
+    _embed("player.html", {**data, "dark": is_dark()})
 
 
 def mouth_film(lips):
@@ -67,11 +91,12 @@ def films(people):
 
 
 def _style(fig, height):
+    ink, soft, line, panel = ("#fbeff1", "#cdaab2", "#46303a", "#1c1115") if is_dark() else ("#2b1218", "#6f4c55", "#ecd6da", "#ffffff")
     fig.update_layout(height=height, margin=dict(l=8, r=16, t=8, b=8), paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)",
-                      font=dict(family="Figtree, sans-serif", size=15, color=INK), hoverlabel=dict(bgcolor=PANEL, font_color=INK, bordercolor=LINE),
-                      legend=dict(orientation="h", y=1.12, x=0, font_color=INK))
-    fig.update_xaxes(gridcolor=LINE, zeroline=False, tickfont_color=SOFT, title_font_color=SOFT)
-    fig.update_yaxes(gridcolor=LINE, zeroline=False, tickfont_color=SOFT, title_font_color=SOFT)
+                      font=dict(family="Figtree, sans-serif", size=15, color=ink), hoverlabel=dict(bgcolor=panel, font_color=ink, bordercolor=line))
+    fig.update_xaxes(gridcolor=line, zeroline=False, tickfont_color=soft, title_font_color=soft)
+    fig.update_yaxes(gridcolor=line, zeroline=False, tickfont_color=ink)
+    fig.update_traces(error_x_color=ink)
     return fig
 
 
@@ -80,9 +105,9 @@ def accuracy_chart(sets):
     sets = list(sets)[::-1]
     right = [100 * (1 - s["wer"]) for s in sets]
     fig = go.Figure(go.Bar(
-        x=right, y=[f"{s['title']}<br><span style='color:{SOFT};font-size:13px'>{s['clips']} clips, {s['words']} words</span>" for s in sets],
+        x=right, y=[f"{s['title']}<br><span style='font-size:13px'>{s['clips']} clips, {s['words']} words</span>" for s in sets],
         orientation="h", width=.46, marker=dict(color=LIP, cornerradius=4),
-        error_x=dict(type="data", symmetric=False, color=INK, thickness=1.4, width=5,
+        error_x=dict(type="data", symmetric=False, thickness=1.4, width=5,
                      array=[100 * (1 - s["wer_95_percent_range"][0]) - r for s, r in zip(sets, right)],
                      arrayminus=[r - 100 * (1 - s["wer_95_percent_range"][1]) for s, r in zip(sets, right)]),
         customdata=[[100 * (1 - s["wer_95_percent_range"][1]), 100 * (1 - s["wer_95_percent_range"][0]), 100 * s["cer"]] for s in sets],
@@ -92,5 +117,5 @@ def accuracy_chart(sets):
         fig.add_annotation(x=2, y=i, text=f"<b>{r:.0f}%</b>", showarrow=False, xanchor="left", font=dict(color="#fff", size=17))
     _style(fig, 74 * len(sets) + 60)
     fig.update_xaxes(range=[0, 101], ticksuffix="%", title="Words read correctly")
-    fig.update_yaxes(showgrid=False, tickfont_color=INK)
+    fig.update_yaxes(showgrid=False)
     return fig

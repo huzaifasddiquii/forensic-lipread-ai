@@ -102,19 +102,29 @@ def test_a_name_is_found_by_its_beats():
     beats = {30: ("HH", "u", "Z"), 40: ("Z", "ai", "F"), 50: ("F", "a", "S"), 60: ("S", "IH"), 66: ("D", "IH", "K", "IY")}
     before, after = decoder.avsr_ids("my name is"), decoder.avsr_ids("i love it")
     enc = quiet(100, beats, dict(zip([5, 12, 20], before)) | dict(zip([75, 82, 90], after)))
-    place = names.Place(enc, "my name is", [["joseph", "i", "love", "it"]])
+    place = names.Place(enc, "my name is", [["joseph", "i", "love", "it"]], "my name is joseph i love it")
     many = ["Huzaifa Siddiqui", "Yosef Siddiqui", "Huzaifa", "Priya Sharma", "Huzaifa Khan", "John Smith"]
     fit = place.fit(FakeUnits(beats), {n: names._sounds(n) for n in many})
     assert max(fit, key=lambda n: fit[n][0]) == "Huzaifa Siddiqui" and fit["Huzaifa Siddiqui"][1] == "i love it"
 
 
+def test_the_opening_is_seen_even_if_it_was_misread():
+    enc = quiet(100, [], dict(zip([5, 12, 20], decoder.avsr_ids("my name is"))))
+    assert names.openings(enc) == {"my name is": 0.9}
+    read = [{"text": "but it means to save us", "score": 0.0}]
+    before, rests, likely = names.places(read, names.openings(enc))[0]
+    assert (before, likely) == ("my name is", 0.9) and rests == [read[0]["text"].split()]
+    assert names.openings(quiet(100, [], {5: decoder.avsr_ids("maybe")[0]})) == {}
+    assert names.Place(enc, "my name is", rests, read[0]["text"]).instead_of("")[0] == read[0]["text"]          # all of it is replaced
+
+
 def test_a_long_beat_is_not_counted_several_times():
     enc = quiet(60, [], {})
     enc["ctc"][0][20:40, 0] = np.log(0.1)
-    fit = names.Place(enc, "", [[]]).fit(FakeUnits({20: ("HH", "u", "Z")}), {"Huz": [("HH", "u", "Z")]})["Huz"][0]
+    fit = names.Place(enc, "", [[]], "").fit(FakeUnits({20: ("HH", "u", "Z")}), {"Huz": [("HH", "u", "Z")]})["Huz"][0]
     for t in range(20, 40):
         enc["ctc"][0][t, 0] = np.log(0.1)
-    longer = names.Place(enc, "", [[]]).fit(FakeUnits({t: ("HH", "u", "Z") for t in range(20, 40)}), {"Huz": [("HH", "u", "Z")]})["Huz"][0]
+    longer = names.Place(enc, "", [[]], "").fit(FakeUnits({t: ("HH", "u", "Z") for t in range(20, 40)}), {"Huz": [("HH", "u", "Z")]})["Huz"][0]
     assert longer <= fit + 1e-6
 
 

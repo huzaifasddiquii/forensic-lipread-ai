@@ -89,11 +89,14 @@ his lips were read well. Beat by beat, the last layer of the network saw:
 
 So this version gives the network new pieces to write with:
 
-1. A small network was trained on the 5,049 pieces: it gets the *sounds* of a piece and has to produce the weights of that piece in the last layer.
-   Then it does the same for sounds that are no English word, such as "zaif" (`training/sound_units.py`).
+1. Two small networks were trained on the 5,049 pieces: each gets the *sounds* of a piece and has to produce the weights of that piece in the last layer.
+   Then it does the same for sounds that are no English word, such as "zaif". The two answers are averaged (`training/sound_units.py`).
 2. Every name is turned into sounds by rules for Indian, Arabic and Persian spellings, or by an English pronouncing dictionary.
-3. After words like "my name is", all names are laid over the lips beat by beat: about 4,200 first names and surnames, 4 million pairs.
-4. Both lip readers judge the best ones as whole sentences.
+3. The app looks for the places where names are said: after words like "my name is", and at openings such as "my name is", "I am", "I'm" or "myself".
+   Openings are searched for in the lips themselves, so they are found even when the sentence was misread.
+4. There, all names are laid over the lips beat by beat: about 4,200 first names and surnames, 4 million pairs. Very common names count a bit more.
+   A surname is never guessed from the first name.
+5. Both lip readers judge the best ones as whole sentences. A name is only used if it fits clearly better than the words read before.
 
 Names that look the same on the lips, such as Huzaifa, Huzefa and Hozefa, count as one. The usual spelling is shown, the others are listed.
 Names can also be typed in before reading. Those are preferred, and the report lists them. The lists hold names from all communities of India and many
@@ -101,13 +104,14 @@ other countries (`assets/first_names.txt`, `assets/surnames.txt`; add your own, 
 
 What was measured:
 
-- **A real name:** "my name is Huzaifa Siddiqui" in a phone video is now read correctly with nothing typed in (before: "Yosef Siddiqi").
-  "Huzaifa" wins clearly, "Siddiqui" only just before "Sathe". This is one video of one person, so expect mistakes with other names.
-- **Hidden words:** 45 long English words were hidden among the first names, and the app was told where to look. The right one came first for 8 of 17 words
-  that it had misread before, and for 20 of 28 that it had read correctly. The new pieces were trained without these words.
-- **No invented names:** none in the 73 normal-English clips. At 35 random places the app was told that a name is likely there although nobody said one: the
-  best false name stayed 3 points below the limit, the real one above is 3.5 points over it.
-- **Names typed in but never said:** three were typed for 85 passages, and none was put in.
+- **A real name:** "my name is Huzaifa Siddiqui" from a phone video, in 18 versions: smaller, compressed like WhatsApp does, darker, blurry, noisy, tilted,
+  faster, slower. With nothing typed in, the whole name is right in 16 of them, and the first name in 17 (version 1.3: 13 and 15).
+  This is one video of one person, and the settings were chosen with it. Expect more mistakes with other people and other names.
+- **Hidden words:** 118 times, a long English word was hidden among 3,000 first names, and the app was told where to look. By the sounds alone, the right one came first
+  for 51% and was among the best five for 67%. The networks in this test were trained without these words.
+- **No invented names:** none in 84 passages of normal English.
+- **Names typed in but never said:** three were typed for the same 84 passages, and none was put in. The closest one reached 10.4 points, the limit is 12.
+- **A name with nothing around it** ("Huzaifa Siddiqui." and no "my name is") is not found. The lips alone say too little. Type it in then.
 
 That is why a name is never marked as recognised. The two big networks themselves were not retrained: that would take thousands of videos of people
 saying names, and a strong GPU.
@@ -117,6 +121,7 @@ saying names, and a strong GPU.
 - **Conversations.** Follows up to four people, gives each one their own transcript line, and shows the talk in order. Works with people side
   by side, with camera cuts between them, and with a separate clip for each person.
 - **One screen, one button.** Upload, press *Read the lips*, see the words. Everything else is optional or folded away.
+- **Dark mode.** One switch at the top right. Behind everything, a quiet field of mouths speaks without a sound.
 - **Names over heads.** You type the names. The app never tries to recognise who somebody is.
 - **A player that shows its work.** Lips are outlined on the video, words light up in time, and any word can be clicked, slowed down and checked.
 - **Honest labels.** Uncertain words come with other candidates. Unintelligible words are blocked out instead of guessed.
@@ -227,7 +232,7 @@ These numbers come from clear, front-facing clips. On other video, trust them le
 python -m evaluation.evaluate labels.csv --out outputs/eval       # labels.csv: file,text,set,speaker,mode
 python -m evaluation.calibrate outputs/eval/clips.json            # refit the labels
 python -m evaluation.benchmark labels.csv                         # small, blurry, dark, slow and compressed versions
-python -m pytest                                                  # 65 automatic tests (pip install pytest)
+python -m pytest                                                  # 67 automatic tests (pip install pytest)
 ```
 
 LRW, LRS2 and LRS3 have their own access conditions. Check them before downloading, and never pass the data on.
