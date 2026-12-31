@@ -27,6 +27,10 @@ const smooth = D.lips.map((_, f) => D.lips[f].map((_, i) => {
   for (let d = -2; d <= 2; d++) { const g = D.lips[Math.min(D.lips.length - 1, Math.max(0, f + d))], w = 3 - Math.abs(d); sum += g[i] * w; all += w; }
   return sum / all;
 }));
+const end = smooth.length - 1;
+for (let j = 1; j <= 14; j++) {                                                                    // the mouth closes again
+  const m = (1 - Math.cos(Math.PI * j / 14)) / 2; smooth.push(smooth[end].map((v, i) => v + (smooth[0][i] - v) * m));
+}
 const last = smooth.length - 1;
 
 let W = 0, H = 0, k = 1;
@@ -57,10 +61,10 @@ function draw(f) {
   pen.restore();
   spans.forEach((s, i) => s.classList.toggle("on", f >= D.words[i][1]));
 }
-size(); addEventListener("resize", () => { size(); if (still) draw(last); });
-if (still) draw(last);
+size(); addEventListener("resize", () => { size(); if (still) draw(end); });
+if (still) draw(end);
 else {
-  const speech = last / D.fps, hold = 2.2, rest = .9, T = speech + hold + rest, t0 = performance.now();
+  const speech = last / D.fps, hold = 1.2, rest = .6, T = speech + hold + rest, t0 = performance.now();
   (function loop(now) {
     const t = Math.max(0, now - t0) / 1000 % T;
     line.classList.toggle("gone", t > speech + hold);
