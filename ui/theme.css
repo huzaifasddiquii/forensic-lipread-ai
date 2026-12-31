@@ -24,11 +24,14 @@ h3 { font-size: 1.25rem !important; font-weight: 700 !important; }
 [data-testid="stCaptionContainer"], [data-testid="stCaptionContainer"] p { color: var(--soft) !important; }
 [data-testid="stTooltipIcon"] svg { stroke: var(--soft) !important; }
 [data-testid="stCheckbox"]:not([data-selected]) label:has(input:not([role="switch"])) > div:first-of-type { background-color: var(--field); border-color: var(--soft); }
+:root:has(.dark-mode) [data-testid="stCheckbox"]:not([data-selected]) label:has(input[role="switch"]) > div:first-of-type { background-color: #64495a; }
+:root:has(.dark-mode) [data-testid="stAlertContainer"] { background: var(--hover); } :root:has(.dark-mode) [data-testid="stAlertContainer"] :is(p, svg) { color: var(--ink) !important; }
 .st-key-card { background: var(--panel); border-radius: 18px; padding: 1.4rem 1.4rem 1.2rem; transition: background-color .3s; }
 [data-testid="stTextInputRootElement"], [data-testid="stTextInputRootElement"] > div, [data-testid="stFileUploaderDropzone"] { background: var(--field) !important; border-color: var(--line) !important; }
 [data-testid="stTextInputRootElement"] input { background: var(--field) !important; color: var(--ink) !important; -webkit-text-fill-color: var(--ink); caret-color: var(--ink); }
 [data-testid="stTextInputRootElement"] input::placeholder { color: var(--soft) !important; -webkit-text-fill-color: var(--soft); opacity: .8; }
 [data-testid="stFileUploader"] :is(span, small, p, div) { color: var(--ink); }
+[data-testid="stFileChip"] { background: var(--panel) !important; } [data-testid="stFileChip"] > div:first-child:not([data-testid]) { background: var(--lip); color: #fff; }
 .stButton button, .stDownloadButton button, .stFormSubmitButton button, [data-testid="stFileUploaderDropzone"] button { background: var(--field); color: var(--ink); border-color: var(--line); }
 :is(.stButton, .stDownloadButton, .stFormSubmitButton) button:hover:not(:disabled) { border-color: var(--lip); color: var(--accent); background: var(--hover); }
 :is(.stButton, .stDownloadButton) button[kind="primary"] { background: var(--lip); border-color: var(--lip); color: #fff; min-height: 3rem; font-weight: 700; }
