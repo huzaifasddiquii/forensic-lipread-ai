@@ -3,7 +3,7 @@
 Reads the lips of people in silent English video and writes the conversation: who spoke, when, and what they said. Every word is
 marked as recognised, uncertain or unintelligible.
 
-**Try it live: [forensic-lipread-ai.streamlit.app](https://forensic-lipread-ai.streamlit.app)**. Open *Upload video* and press *Use the example conversation*.
+**Try it live: [forensic-lipread-ai.streamlit.app](https://forensic-lipread-ai.streamlit.app)**. Press *Try it with an example*.
 
 It uses only the picture. Sound is removed before any analysis, and no text generator corrects or completes the words.
 
@@ -77,28 +77,46 @@ A real room adds noise and blur, so film in 4K, with good light, and use the pho
 
 ## Names of people
 
-The networks learned from English talks and hardly know names like "Huzaifa Siddiqui". Left alone, they replace them by something common that
-looks similar, such as "Joseph". So after words like "my name is", the app scores every name of a list by the lips:
+The networks learned from English talks. They can only write 5,049 English word pieces, so "Huzaifa Siddiqui" used to come out as "Joseph". Yet
+his lips were read well. Beat by beat, the last layer of the network saw:
 
-    what the model says while looking at the lips  -  what the same model says without seeing anything
+| Moment | Best English pieces | What was said |
+|---|---|---|
+| 2.1 s | used, those | **Huz** |
+| 2.5 s | save, safe | **zaif** |
+| 2.9 s | vers, us | **fa** + S |
+| 3.6 s | thing, like | **Siddiqui** |
 
-The list has about 4,200 first names and surnames from all communities of India and many other countries (`assets/first_names.txt`,
-`assets/surnames.txt`; add your own, one word each). Names can also be typed in before reading. Those are preferred, and the report lists them.
+So this version gives the network new pieces to write with:
+
+1. A small network was trained on the 5,049 pieces: it gets the *sounds* of a piece and has to produce the weights of that piece in the last layer.
+   Then it does the same for sounds that are no English word, such as "zaif" (`training/sound_units.py`).
+2. Every name is turned into sounds by rules for Indian, Arabic and Persian spellings, or by an English pronouncing dictionary.
+3. After words like "my name is", all names are laid over the lips beat by beat: about 4,200 first names and surnames, 4 million pairs.
+4. Both lip readers judge the best ones as whole sentences.
+
+Names that look the same on the lips, such as Huzaifa, Huzefa and Hozefa, count as one. The usual spelling is shown, the others are listed.
+Names can also be typed in before reading. Those are preferred, and the report lists them. The lists hold names from all communities of India and many
+other countries (`assets/first_names.txt`, `assets/surnames.txt`; add your own, one word each).
 
 What was measured:
 
-- **No invented names:** none in the 73 clips, where hardly any names are spoken.
-- **Finding the right one:** long words were hidden among 2,279 first names, and the app was told where to look. The right one came first for 9 of 17
-  words that it had misread before, and for 17 of 20 that it had read correctly.
-- **Real names:** "John Lennon" in a TED talk came first out of 1.7 million combinations. The name "Huzaifa Siddiqui" came out as "Yosef Siddiqi",
-  and as "Huzaifa Siddiqui" once it had been typed in. Yosef and Huzaifa look nearly the same on the lips.
+- **A real name:** "my name is Huzaifa Siddiqui" in a phone video is now read correctly with nothing typed in (before: "Yosef Siddiqi").
+  "Huzaifa" wins clearly, "Siddiqui" only just before "Sathe". This is one video of one person, so expect mistakes with other names.
+- **Hidden words:** 45 long English words were hidden among the first names, and the app was told where to look. The right one came first for 8 of 17 words
+  that it had misread before, and for 20 of 28 that it had read correctly. The new pieces were trained without these words.
+- **No invented names:** none in the 73 normal-English clips. At 35 random places the app was told that a name is likely there although nobody said one: the
+  best false name stayed 3 points below the limit, the real one above is 3.5 points over it.
+- **Names typed in but never said:** three were typed for 85 passages, and none was put in.
 
-That is why a name is never marked as recognised. The networks themselves were not retrained: that would take thousands of videos of people saying names.
+That is why a name is never marked as recognised. The two big networks themselves were not retrained: that would take thousands of videos of people
+saying names, and a strong GPU.
 
 ## What it can do
 
 - **Conversations.** Follows up to four people, gives each one their own transcript line, and shows the talk in order. Works with people side
   by side, with camera cuts between them, and with a separate clip for each person.
+- **One screen, one button.** Upload, press *Read the lips*, see the words. Everything else is optional or folded away.
 - **Names over heads.** You type the names. The app never tries to recognise who somebody is.
 - **A player that shows its work.** Lips are outlined on the video, words light up in time, and any word can be clicked, slowed down and checked.
 - **Honest labels.** Uncertain words come with other candidates. Unintelligible words are blocked out instead of guessed.
@@ -125,7 +143,7 @@ The first analysis downloads the models (about 810 MB) into `weights/`. To get t
 python -c "from utils.downloads import path_of; import config; [path_of(k) for k in config.FILES]"
 ```
 
-Click **Upload a video**, then **Use the example conversation** for a first try.
+Press **Try it with an example** for a first look.
 
 ## Put it on Streamlit Community Cloud
 
@@ -163,9 +181,9 @@ when the server is busy. "Faster" needs about 2 seconds.
 | 3. Cut out the mouth | 478 face points, face turned upright and scaled to a standard face, 88 x 88 gray pictures at 25 per second | `models/mouth_extractor.py` |
 | 4. Who speaks when | Lip movement above a measured limit counts as talking | `forensic/quality_analysis.py`, `pipeline/inference.py` |
 | 5. Read | Two networks look at the clip and at its mirror image, and each judges the other's sentences | `models/visual_speech_model.py`, `pipeline/decoder.py` |
-| 6. Names | After words like "my name is", names from a list are scored by the lips | `pipeline/names.py` |
+| 6. Names | After words like "my name is", names from a list are compared with the lips, sound by sound | `pipeline/names.py`, `sounds.py`, `sound_match.py`, `models/sound_units.py` |
 | 7. Label | Agreement and lip evidence give an estimated chance for every word | `pipeline/transcript_generator.py` |
-| 8. Show and export | Pages, player and reports | `ui/`, `forensic/report_generator.py` |
+| 8. Show and export | The screen, the player and reports | `ui/`, `forensic/report_generator.py` |
 
 Long speech is cut at pauses into parts of at most 9 seconds, because the networks accept at most 20.
 
@@ -185,7 +203,7 @@ On our clips Auto-AVSR alone made 13% (TED) and 26% (BBC) word errors, FLARE alo
 English language model was tested as well. It did not lower the error rate, so it was left out.
 
 The models run with ONNX Runtime instead of PyTorch. The 8-bit files are about four times smaller, which is what makes free hosting possible.
-PyTorch is used in `training/`, where you can train a smaller lip reader yourself.
+PyTorch is used in `training/`: for the part that reads names (`sound_units.py`), and for a smaller lip reader that you can train yourself.
 
 ### What the labels mean
 
@@ -209,7 +227,7 @@ These numbers come from clear, front-facing clips. On other video, trust them le
 python -m evaluation.evaluate labels.csv --out outputs/eval       # labels.csv: file,text,set,speaker,mode
 python -m evaluation.calibrate outputs/eval/clips.json            # refit the labels
 python -m evaluation.benchmark labels.csv                         # small, blurry, dark, slow and compressed versions
-python -m pytest                                                  # 61 automatic tests (pip install pytest)
+python -m pytest                                                  # 65 automatic tests (pip install pytest)
 ```
 
 LRW, LRS2 and LRS3 have their own access conditions. Check them before downloading, and never pass the data on.

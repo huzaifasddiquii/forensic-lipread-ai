@@ -4,7 +4,7 @@ import io
 import json
 
 import pytest
-from conftest import ROOT, TALK, needs_faces
+from conftest import ROOT, TALK, needs_faces, needs_models
 from streamlit.testing.v1 import AppTest
 
 import config
@@ -49,35 +49,45 @@ def test_pdf(result):
     assert files["report.pdf"].startswith(b"%PDF") and len(files["report.pdf"]) > 20000 and set(files) == set(prints)
 
 
-def test_every_page_opens_without_a_video():
-    app = AppTest.from_file(str(ROOT / "app.py"), default_timeout=60).run()
-    assert not app.exception and any(config.DISCLAIMER in str(h.proto) for h in app.get("html"))
-    for page in ("upload", "faces", "read", "transcript", "report", "download"):
-        app = AppTest.from_string(f"import sys; sys.path.insert(0, {str(ROOT)!r})\nimport streamlit as st\nfrom ui import pages\n"
-                                  f"pages.PAGES.update({{k: None for k in ('upload','read','faces')}})\npages.{page}()", default_timeout=60).run()
-        assert not app.exception, page
-        assert app.title[0].value
+APP = str(ROOT / "app.py")
+
+
+def button(app, text):
+    return next(b for b in app.button if text in b.label)
+
+
+def test_the_app_opens_with_one_thing_to_do():
+    app = AppTest.from_file(APP, default_timeout=60).run()
+    assert not app.exception and app.title[0].value == "Read lips from a silent video"
+    assert any(config.DISCLAIMER in str(h.proto) for h in app.get("html"))
+    assert button(app, "Read the lips").disabled
 
 
 @needs_faces
-def test_upload_needs_permission_and_finds_faces():
-    script = (f"import sys; sys.path.insert(0, {str(ROOT)!r})\nfrom ui import pages\n"
-              "pages.PAGES.update({k: None for k in ('faces', 'read')})\npages.upload()")
-    app = AppTest.from_string(script, default_timeout=120).run()
-    app.file_uploader[0].set_value(("talk.mp4", TALK.read_bytes(), "video/mp4")).run()
-    button = next(b for b in app.button if "find faces" in b.label)
-    assert button.disabled
-    app.checkbox[0].check().run()
-    next(b for b in app.button if "find faces" in b.label).click().run()
-    assert not app.exception and len(app.session_state["clips"][0].scan.people) == 2
-    assert app.session_state["names"] == {"0:P1": "Person 1", "0:P2": "Person 2"}
-
-
-@needs_faces
-def test_damaged_upload_is_explained():
-    script = f"import sys; sys.path.insert(0, {str(ROOT)!r})\nfrom ui import pages\npages.upload()"
-    app = AppTest.from_string(script, default_timeout=60).run()
+def test_permission_is_needed_and_a_damaged_video_is_explained():
+    app = AppTest.from_file(APP, default_timeout=120).run()
     app.file_uploader[0].set_value(("bad.mp4", b"nonsense" * 100, "video/mp4")).run()
-    app.checkbox[0].check().run()
-    next(b for b in app.button if "find faces" in b.label).click().run()
-    assert "damaged" in app.error[0].value and not app.session_state["clips"]
+    button(app, "Read the lips").click().run()
+    assert "Tick the box" in app.warning[0].value and not app.session_state["clips"]
+    app.checkbox[0].check()
+    button(app, "Read the lips").click().run()
+    assert not app.exception and "damaged" in app.error[0].value and not app.session_state["clips"]
+    assert app.title[0].value == "Read lips from a silent video"                # ready for the next try
+
+
+@needs_models
+def test_from_upload_to_result():
+    app = AppTest.from_file(APP, default_timeout=400).run()
+    app.file_uploader[0].set_value(("talk.mp4", TALK.read_bytes(), "video/mp4")).run()
+    app.checkbox[0].check()
+    app.text_input[0].set_value("Huzaifa Siddiqui")
+    button(app, "Read the lips").click().run()
+    assert not app.exception and app.title[0].value == "What the lips say"
+    r = app.session_state["result"]
+    assert r["turns"] and app.session_state["names"] == {"0:P1": "Person 1", "0:P2": "Person 2"}
+    assert app.session_state["expected"] == "Huzaifa Siddiqui"
+    next(t for t in app.text_input if t.value == "Person 1").set_value("Asha").run()
+    assert not app.exception and app.session_state["result"]["names"]["0:P1"] == "Asha"
+    assert "Asha" in json.dumps(app.session_state["player"], default=str)
+    button(app, "New video").click().run()
+    assert app.title[0].value == "Read lips from a silent video" and not app.session_state["clips"]

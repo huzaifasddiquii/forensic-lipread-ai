@@ -8,7 +8,6 @@ from dataclasses import dataclass, field
 from datetime import datetime
 from pathlib import Path
 
-import numpy as np
 import streamlit as st
 
 import config
@@ -17,7 +16,7 @@ from pipeline import jobs
 from pipeline.preprocessing import Person
 from pipeline.transcript_generator import calibration, conversation
 
-COLORS = ["#d28e05", "#338ced", "#00a888", "#9887ef"]
+COLORS = ["#c8213f", "#0b7a86", "#9a6200", "#6a4fd0"]
 # 12 points around the lips and 8 around the opening are enough to draw the mouth over the video
 _OUTLINE = [0, 2, 3, 5, 7, 8, 10, 12, 13, 15, 17, 18] + [20, 22, 25, 28, 30, 32, 35, 38]
 
@@ -40,13 +39,14 @@ def state():
         s.saved = []
         s.workdir = tempfile.TemporaryDirectory(prefix="lipread_")
         s.mode, s.engine = "open", "best"
-        s.expected, s.find_names = "", True
+        s.expected, s.find_names, s.allowed, s.problem = "", True, False, None
+        s.people, s.was_read, s.prints = [], [], {}
     return s
 
 
 def reset():
     s = state()
-    s.clips, s.names, s.chosen, s.result, s.player = [], {}, {}, None, None
+    s.clips, s.names, s.chosen, s.result, s.player, s.people = [], {}, {}, None, None, []
     s.workdir.cleanup()
     s.workdir = tempfile.TemporaryDirectory(prefix="lipread_")
 
@@ -88,6 +88,10 @@ def _joined(i, clip):
             for ps in by_name.values()]
 
 
+def chosen_keys():
+    return [k for k, v in state().chosen.items() if v]
+
+
 def expected_names():
     """Names the user typed: the people in the video, except 'Person 1', and the names that may be spoken."""
     s = state()
@@ -118,8 +122,19 @@ def read(progress):
                                "quality": c.quality[p.id], "hidden": quality_analysis.hidden_parts(p, c.scan.frames)}
                               for p in c.scan.people]} for i, c in enumerate(s.clips)],
         "processing": metadata.processing_facts(s.engine, s.mode, out["device"], look, expected)}
+    s.people, s.was_read = chosen, chosen_keys()
     s.player = player_data(chosen)
-    return s.result
+    save()
+
+
+def rename(key, name):
+    """Another name for a person in the picture. The words stay as they are."""
+    s = state()
+    s.names[key] = s.result["names"][key] = name
+    i, pid = key.split(":")
+    next(p for p in s.result["clips"][int(i)]["people"] if p["id"] == pid)["name"] = name
+    s.player = player_data(s.people)
+    save()
 
 
 def player_data(chosen):
@@ -161,16 +176,6 @@ def player_data(chosen):
     return {"clips": clips, "turns": turns, "step": step, "odds": {k: v["right"] for k, v in fit.get("labels", {}).items() if v["words"] >= 10}}
 
 
-def activity(clip):
-    """Lip movement over time for the chart: {person id: (seconds, value, limit)}"""
-    out = {}
-    for p in clip.scan.people:
-        frames = quality_analysis.person_frames(p)
-        a = quality_analysis.lip_activity(frames, clip.scan.frames)
-        out[p.id] = (np.arange(clip.scan.frames) / config.FPS, a / quality_analysis.speech_threshold(frames))
-    return out
-
-
 # ---- saved sessions ------------------------------------------------------------------------------------------
 def _folder():
     return config.OUTPUTS / "sessions"
@@ -178,13 +183,13 @@ def _folder():
 
 def save():
     s = state()
-    entry = {"id": uuid.uuid4().hex[:8], "saved": datetime.now().strftime("%d %b %Y, %H:%M"),
+    entry = {"id": Path(s.workdir.name).name, "saved": datetime.now().strftime("%d %b %Y, %H:%M"),
              "title": ", ".join(c["file"]["name"] for c in s.result["clips"]), "result": s.result, "player": s.player}
     if config.SAVE_TO_DISK:
         _folder().mkdir(parents=True, exist_ok=True)
         (_folder() / f"{entry['id']}.json").write_text(json.dumps(entry))
     else:
-        s.saved.append(entry)
+        s.saved = [e for e in s.saved if e["id"] != entry["id"]][-2:] + [entry]
 
 
 def saved():

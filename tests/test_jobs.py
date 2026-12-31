@@ -97,6 +97,6 @@ def test_the_page_explains_a_full_server(monkeypatch):
     def full(*args, **values):
         raise MemoryError
     monkeypatch.setattr(jobs, "run", full)
-    app = AppTest.from_string(f"import sys; sys.path.insert(0, {str(ROOT)!r})\nfrom ui import pages\npages.upload()", default_timeout=60).run()
+    app = AppTest.from_file(str(ROOT / "app.py"), default_timeout=60).run()
     next(b for b in app.button if "example" in b.label).click().run()
     assert not app.exception and "more memory" in app.error[0].value and not app.session_state["clips"]

@@ -17,8 +17,8 @@ LIMITATIONS = [
     "by the person who used the app.",
     "Who is speaking is decided from lip movement alone. Chewing, laughing or silent mouthing can look like speech.",
     "Names of people are picked from a fixed list, and from the names typed in by the user, by how well they fit the lips. Typed "
-    "names are preferred. Many names look alike on the lips, such as Yosef and Huzaifa, so every name is marked as uncertain "
-    "and must be checked.",
+    "names are preferred. Some names look the same on the lips, such as Huzaifa and Hozefa, and then the usual spelling is shown. "
+    "Every name is marked as uncertain and must be checked.",
     "No sound was used at any step, and no text generator corrected or completed the words.",
 ]
 

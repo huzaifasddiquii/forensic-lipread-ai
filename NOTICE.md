@@ -11,8 +11,11 @@
 | FLARE 8-bit ONNX files | [sloemo01/thin-stt](https://github.com/sloemo01/thin-stt) | As above |
 | `assets/flare_dict.txt`, `flare_spm.model` | FLARE repository | MIT |
 | Part of `assets/first_names.txt` and `surnames.txt` (below "# More names") | [Faker](https://github.com/joke2k/faker) | MIT |
+| `assets/sound_units.npz` | Trained for this project from the last layer of Auto-AVSR, on clips of CREMA-D, GRID and public research demo pages, without any names of the people in them | Non-commercial, like the Auto-AVSR weights |
+| Western names in `assets/spoken.txt` | [CMU Pronouncing Dictionary](https://github.com/cmusphinx/cmudict) | BSD 2-Clause |
 | YuNet face detector | [OpenCV Zoo](https://github.com/opencv/opencv_zoo) | MIT |
 | MediaPipe Face Landmarker | [Google](https://ai.google.dev/edge/mediapipe) | Apache 2.0 |
-| `assets/example_conversation.mp4`, `assets/hero_lips.json`, `tests/data/grid_lrwp9a.mpg` | GRID corpus: Cooke, Barker, Cunningham and Shao, JASA 120(5), 2006 ([Zenodo](https://zenodo.org/records/3625687)) | CC BY 4.0. The conversation was put together from three clips; the lip data was measured from one clip |
+| `assets/hero_lips.json` | Measured from one clip of [CREMA-D](https://github.com/CheyneyComputerScience/CREMA-D): Cao and others, 2014 | Open Database License |
+| `assets/example_conversation.mp4`, `tests/data/grid_lrwp9a.mpg` | GRID corpus: Cooke, Barker, Cunningham and Shao, JASA 120(5), 2006 ([Zenodo](https://zenodo.org/records/3625687)) | CC BY 4.0. The conversation was put together from three clips |
 
 The weights are not in this repository. The app downloads them from the releases above and checks each file's SHA-256 fingerprint.

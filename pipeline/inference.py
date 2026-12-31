@@ -46,13 +46,13 @@ def _split(a, b, active):
     return [(a, cut)] + _split(cut, b, active)
 
 
-def read_part(models, seen, a, b, mode, blind=None, expected=()):
+def read_part(models, seen, a, b, mode, finder=None):
     """Turn what the networks saw in one stretch into words. Returns (words, detail)."""
     enc = models.prepare_decoder(seen)
     candidates, favorites = (decoder.read_commands if mode == "commands" else decoder.read)(models, enc)
     kind = "commands" if mode == "commands" else models.engine
     words = transcript_generator.words_of(candidates, favorites, enc, a, kind) if candidates else []
-    found = names.read_names(models, enc, blind, candidates, expected) if blind and words else None
+    found = names.read_names(finder, enc, candidates) if finder and words else None
     if found:
         words = names.put_in(words, found, enc, a)
     covered = seen["covered"]
@@ -98,9 +98,9 @@ def read_clip(models, scan, people, mode="open", clip=0, progress=lambda share, 
         for n, person, frames, a, b in each("look again", "second model,"):
             seen[n]["flare"] = models.look_flare(*cut_mouths(frames, range(a, b)))
         models.done_with("flare_encoder")
-    blind = names.Blind(models) if find_names and mode != "commands" and jobs else None
+    finder = names.Finder(models, expected) if find_names and mode != "commands" and jobs else None
     for n, person, frames, a, b in each("decide", "choosing the words,"):
-        words, detail = read_part(models, seen[n], a, b, mode, blind, expected)
+        words, detail = read_part(models, seen[n], a, b, mode, finder)
         pieces.append({"clip": clip, "person": person.id, "start": round(a / config.FPS, 2),
                        "end": round(b / config.FPS, 2), "words": words, "detail": detail})
         seen[n] = None
