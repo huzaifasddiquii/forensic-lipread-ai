@@ -1,53 +1,38 @@
-<!-- The quiet background: a field of mouths that speak without a sound. The same measured lips as in the opening animation;
-     one sentence runs through the field as a slow wave. It lies behind everything and never catches the mouse. -->
+<!-- The quiet background: long soft waves behind the page. The rhythm of one spoken sentence, measured from a silent clip, travels along them.
+     It lies behind everything and never catches the mouse. The coloured light around it comes from theme.css. -->
 <style>html, body { margin: 0; height: 100%; overflow: hidden; background: transparent; } canvas { display: block; width: 100vw; height: 100vh; }</style>
 <canvas id="c" aria-hidden="true"></canvas>
 <script>
 const D = __DATA__, still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-const c = document.getElementById("c"), pen = c.getContext("2d");
-const closed = D.lips[0], frames = D.lips.length, SPEECH = frames / D.fps, CLOSE = .5, ROUND = 9;   // seconds from one sentence to the next
-const STEP = 270, ROW = 190, DRIFT = 5, TEXT = 590;                                                 // pixels, pixels per second, half the width of the text column
-const own = (a, b, n) => { const v = Math.sin(a * 127.1 + b * 311.7 + n * 74.7) * 43758.5; return v - Math.floor(v); };     // a fixed "random" number per mouth
-
-let W = 0, H = 0;
+const c = document.getElementById("c"), pen = c.getContext("2d"), SPEECH = D.opening.length / D.fps, TRAVEL = 7, ROUND = 11, STRANDS = 18;     // seconds to cross the page, seconds per round
+let W = 0, H = 0, paint;
 function size() {
-  const r = Math.min(2, devicePixelRatio || 1); W = innerWidth; H = innerHeight;
-  c.width = W * r; c.height = H * r; pen.setTransform(r, 0, 0, r, 0, 0);
+  const r = Math.min(1.5, devicePixelRatio || 1); W = innerWidth; H = innerHeight; c.width = W * r; c.height = H * r; pen.setTransform(r, 0, 0, r, 0, 0);
+  paint = pen.createLinearGradient(0, 0, W, 0);                                                    // teal to warm, and quieter behind the text column
+  const text = Math.max(.02, .5 - 610 / W), quiet = W < 1300 ? .4 : 1;
+  [[0, `rgba(27,152,163,${quiet})`], [text, "rgba(48,150,155,.4)"], [.5, "rgba(143,167,154,.34)"], [1 - text, "rgba(216,136,80,.4)"], [1, `rgba(232,128,63,${quiet})`]].forEach(([at, color]) => paint.addColorStop(at, color));
 }
-function lips(t) {                                                                                  // the shape of a mouth t seconds after it began to speak
-  if (t < 0 || t >= SPEECH + CLOSE) return closed;
-  const f = Math.min(frames - 1, t * D.fps), a = Math.floor(f), b = Math.min(frames - 1, a + 1), m = f - a;
-  const back = t > SPEECH ? (1 - Math.cos(Math.PI * (t - SPEECH) / CLOSE)) / 2 : 0;
-  return closed.map((v, i) => { const now = D.lips[a][i] + (D.lips[b][i] - D.lips[a][i]) * m; return now + (v - now) * back; });
-}
-function outline(p, from, x, y, wide, tilt) {
-  const co = Math.cos(tilt) * wide / 1000, si = Math.sin(tilt) * wide / 1000;
-  const at = i => { const a = p[from + 2 * (i % 20)], b = p[from + 2 * (i % 20) + 1]; return [x + a * co - b * si, y + a * si + b * co]; };
-  for (let i = 0; i <= 20; i++) {
-    const [a, b] = at(i), [n, m] = at(i + 1);
-    i ? pen.quadraticCurveTo(a, b, (a + n) / 2, (b + m) / 2) : pen.moveTo((a + n) / 2, (b + m) / 2);
+const open = t => { const f = t * D.fps, a = Math.floor(f), v = i => D.opening[i] ?? 0; return v(a) + (v(a + 1) - v(a)) * (f - a); };
+function draw(now) {
+  pen.clearRect(0, 0, W, H); pen.strokeStyle = paint; pen.lineWidth = 1;
+  const steps = Math.ceil(W / 10), swell = [];                                                     // the sentence, stretched over a third of the page and rounded off
+  for (let i = 0; i <= steps; i++) { let sum = 0; for (let k = -6; k <= 6; k++) sum += (7 - Math.abs(k)) * open((now % ROUND) * 1.1 - i / steps * TRAVEL + k * .07); swell.push(sum / 49); }
+  for (let s = 0; s < STRANDS; s++) {
+    const q = s / (STRANDS - 1) * 2 - 1; pen.globalAlpha = .16 + .2 * (1 - q * q); pen.beginPath();
+    for (let i = 0; i <= steps; i++) {
+      const u = i / steps, high = H * .085 * (.55 + 1.3 * swell[i]);
+      const y = H * .82 + high * (Math.sin(u * 5 + now * .22 + q * 1.3) + .5 * Math.sin(u * 9 - now * .17 + q * 2.2)) + q * high * .7;
+      i ? pen.lineTo(i * W / steps, y) : pen.moveTo(0, y);
+    }
+    pen.stroke();
   }
 }
-function draw(t) {
-  pen.clearRect(0, 0, W, H); pen.lineWidth = 1.5; pen.lineJoin = "round";
-  const slide = t * DRIFT % STEP, cols = Math.ceil(W / STEP) + 2, rows = Math.ceil(H / ROW) + 1;
-  const begun = Math.floor(t * DRIFT / STEP);                                                       // so a mouth keeps its rhythm when the field wraps
-  for (let r = 0; r < rows; r++) for (let q = -1; q < cols; q++) {
-    const id = q - begun, wide = 78 + 84 * own(id, r, 1), tilt = (own(id, r, 2) - .5) * .5;
-    const x = (q + (r % 2) / 2) * STEP + slide - STEP / 2 + 60 * (own(id, r, 3) - .5), y = r * ROW + 40 + 70 * (own(id, r, 4) - .5), late = ((q - begun) * .55 + r * .8);
-    const mine = still ? .9 : ((t - late) % ROUND + ROUND) % ROUND, talks = mine < SPEECH + CLOSE;
-    const glow = talks ? Math.sin(Math.PI * mine / (SPEECH + CLOSE)) : 0, p = lips(mine);
-    const soft = Math.min(1, Math.max(.45, (Math.abs(x - W / 2) - TEXT) / 120));                     // quieter behind the text
-    pen.strokeStyle = `rgba(212, 40, 72, ${(.12 + .2 * glow) * soft})`;
-    pen.beginPath(); outline(p, 0, x, y, wide, tilt); outline(p, 40, x, y, wide, tilt); pen.stroke();
-  }
-}
-size(); addEventListener("resize", () => { size(); if (still) draw(0); });
-if (still) draw(0);
+size(); addEventListener("resize", () => { size(); if (still) draw(3); });
+if (still) draw(3);
 else {
   let last = 0;
-  (function loop(now) {                                                                             // 30 pictures per second are enough. Hidden tabs draw nothing
-    if (now - last > 30) { last = now; draw(now / 1000); }
+  (function loop(ms) {                                                                             // 30 pictures per second are enough. Hidden tabs draw nothing
+    if (ms - last > 30) { last = ms; draw(ms / 1000); }
     requestAnimationFrame(loop);
   })(0);
 }

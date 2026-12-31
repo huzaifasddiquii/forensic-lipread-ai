@@ -16,7 +16,7 @@ from pipeline import jobs
 from pipeline.preprocessing import Person
 from pipeline.transcript_generator import calibration, conversation
 
-COLORS = ["#c8213f", "#0b7a86", "#9a6200", "#6a4fd0"]
+COLORS = ["#bf4a17", "#007d8b", "#6a4fd0", "#5f7a12"]
 # 12 points around the lips and 8 around the opening are enough to draw the mouth over the video
 _OUTLINE = [0, 2, 3, 5, 7, 8, 10, 12, 13, 15, 17, 18] + [20, 22, 25, 28, 30, 32, 35, 38]
 

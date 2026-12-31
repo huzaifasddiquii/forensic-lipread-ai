@@ -4,7 +4,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 APP_NAME = "Forensic LipRead AI"
-VERSION = "1.4.0"
+VERSION = "1.5.0"
 ROOT = Path(__file__).resolve().parent
 ASSETS = ROOT / "assets"
 WEIGHTS = Path(os.environ.get("LIPREAD_WEIGHTS", ROOT / "weights"))         # env: where models are stored

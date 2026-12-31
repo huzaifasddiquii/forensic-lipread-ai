@@ -101,7 +101,7 @@ def work(videos=()):
     s = session.state()
     s.problem = None
     begin = FACES if videos else 0.0
-    st.html("<style>.st-key-top { opacity: 0; pointer-events: none; }</style>")               # a click on the switch would stop the reading
+    st.html("<style>.st-key-dark { opacity: 0; pointer-events: none; }</style>")               # a click on the switch would stop the reading
     st.title("Reading the lips")
     film, bar = st.empty(), st.progress(0.0, "Opening the video")
     try:
@@ -113,7 +113,7 @@ def work(videos=()):
         mouths = [(i, c, p) for i, c in enumerate(s.clips) for p in c.scan.people if s.chosen[f"{i}:{p.id}"]]
         if not mouths:
             raise VideoProblem("No face was found. Use a video where at least one face is clearly visible.")
-        film.html(ui.films([(_mouth(p), s.names[f"{i}:{p.id}"]) for i, c, p in mouths[:4]]))
+        film.html(ui.films([(_face(p), s.names[f"{i}:{p.id}"]) for i, c, p in mouths[:4]]))
         session.read(lambda share, text: bar.progress(min(1.0, begin + share * (1 - begin)), text))
     except VideoProblem as e:
         s.problem = str(e)
@@ -128,10 +128,10 @@ def work(videos=()):
         session.reset()
 
 
-def _mouth(person):
+def _face(person):
     frames = max((t.frames for t in person.tracks), key=len)
     first = min(frames)
-    return ui.mouth_film(cut_mouths(frames, range(first, min(max(frames) + 1, first + 75)))[0])
+    return ui.face_film(cut_mouths(frames, range(first, min(max(frames) + 1, first + 75)))[1])
 
 
 # ---- 3. what was said ----------------------------------------------------------------------------------------

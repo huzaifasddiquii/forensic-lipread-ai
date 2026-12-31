@@ -12,16 +12,17 @@ from PIL import Image
 import config
 from utils.helpers import size_text
 
-LIP = "#c8213f"
+BAR = "#007d8b"
 
 
 def look():
     """The style sheet, the switch for dark mode, and the quiet moving background. Stays in place on every screen."""
     st.html(f"<style>{(config.ROOT / 'ui' / 'theme.css').read_text(encoding='utf-8')}</style>")
     with st.container(key="back"):
-        _embed("back.html", _hero_lips())
-    with st.container(key="top"):
-        dark = st.toggle("Dark mode", key="dark", bind="query-params")
+        _embed("back.html", _sentence())
+    with st.container(key="top", horizontal=True, horizontal_alignment="distribute", vertical_alignment="center"):
+        st.html(f'<div class="brand">{escape(config.APP_NAME)}</div>', width="content")
+        dark = st.toggle("Dark mode", key="dark", bind="query-params", width="content")
     st.html(f'<span class="{"dark" if dark else "light"}-mode"></span>')
 
 
@@ -29,8 +30,9 @@ def is_dark():
     return bool(st.session_state.get("dark"))
 
 
-def _hero_lips():
-    return json.loads((config.ASSETS / "hero_lips.json").read_text())
+def _sentence():
+    """One spoken sentence: its words, and how far the mouth was open in each picture."""
+    return json.loads((config.ASSETS / "silent_sentence.json").read_text())
 
 
 def notice():
@@ -68,34 +70,34 @@ def _embed(template, data):
 
 
 def hero():
-    _embed("hero.html", {**_hero_lips(), "dark": is_dark()})
+    _embed("hero.html", _sentence())
 
 
 def player(data):
     _embed("player.html", {**data, "dark": is_dark()})
 
 
-def mouth_film(lips):
-    """The mouth pictures as a small moving image."""
-    pictures = [Image.fromarray(cv2.resize(f, (210, 210), interpolation=cv2.INTER_CUBIC)) for f in lips[:75]]
+def face_film(faces):
+    """The small face pictures as a moving image."""
+    pictures = [Image.fromarray(cv2.resize(f, (210, 210), interpolation=cv2.INTER_CUBIC)) for f in faces[:75]]
     out = io.BytesIO()
     pictures[0].save(out, "GIF", save_all=True, append_images=pictures[1:], duration=40, loop=0)
     return base64.b64encode(out.getvalue()).decode()
 
 
 def films(people):
-    """The moving mouths of everyone who is read. people: [(picture, name)]"""
-    figures = "".join(f'<figure><img alt="The mouth of {escape(name)}" src="data:image/gif;base64,{gif}"><figcaption>{escape(name)}</figcaption></figure>'
+    """The moving faces of everyone who is read. people: [(picture, name)]"""
+    figures = "".join(f'<figure><img alt="The face of {escape(name)}" src="data:image/gif;base64,{gif}"><figcaption>{escape(name)}</figcaption></figure>'
                       for gif, name in people)
-    return f'<div class="films">{figures}</div><p class="lede">This is all the models get to see. They never receive sound.</p>'
+    return f'<div class="films">{figures}</div><p class="lede">The models see only small grey pictures like these. They never receive sound.</p>'
 
 
 def _style(fig, height):
-    ink, soft, line, panel = ("#fbeff1", "#cdaab2", "#46303a", "#1c1115") if is_dark() else ("#2b1218", "#6f4c55", "#ecd6da", "#ffffff")
+    ink, soft, line, panel = ("#edf5f4", "#a2bbbd", "#294046", "#132226") if is_dark() else ("#0b2328", "#47636a", "#cfdedf", "#ffffff")
     fig.update_layout(height=height, margin=dict(l=8, r=16, t=8, b=8), paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)",
                       font=dict(family="Figtree, sans-serif", size=15, color=ink), hoverlabel=dict(bgcolor=panel, font_color=ink, bordercolor=line))
-    fig.update_xaxes(gridcolor=line, zeroline=False, tickfont_color=soft, title_font_color=soft)
-    fig.update_yaxes(gridcolor=line, zeroline=False, tickfont_color=ink)
+    fig.update_xaxes(automargin=True, gridcolor=line, zeroline=False, tickfont_color=soft, title_font_color=soft)
+    fig.update_yaxes(automargin=True, gridcolor=line, zeroline=False, tickfont_color=ink)
     fig.update_traces(error_x_color=ink)
     return fig
 
@@ -106,7 +108,7 @@ def accuracy_chart(sets):
     right = [100 * (1 - s["wer"]) for s in sets]
     fig = go.Figure(go.Bar(
         x=right, y=[f"{s['title']}<br><span style='font-size:13px'>{s['clips']} clips, {s['words']} words</span>" for s in sets],
-        orientation="h", width=.46, marker=dict(color=LIP, cornerradius=4),
+        orientation="h", width=.46, marker=dict(color=BAR, cornerradius=4),
         error_x=dict(type="data", symmetric=False, thickness=1.4, width=5,
                      array=[100 * (1 - s["wer_95_percent_range"][0]) - r for s, r in zip(sets, right)],
                      arrayminus=[r - 100 * (1 - s["wer_95_percent_range"][1]) for s, r in zip(sets, right)]),

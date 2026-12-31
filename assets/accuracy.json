@@ -45,5 +45,5 @@
    "cer": 0.0294
   }
  ],
- "note": "Measured on short clips with one clear face. The white lines show how uncertain each number still is, because the tests are small. Small, dark, blurry or turned faces give worse results. Nobody can promise a fixed accuracy for every video."
+ "note": "Measured on short clips with one clear face. The thin lines show how uncertain each number still is, because the tests are small. Small, dark, blurry or turned faces give worse results. Nobody can promise a fixed accuracy for every video."
 }

@@ -1,41 +1,51 @@
-/* Lipstick on white, or on black: one strong red, calm surroundings, one thing to do at a time.
+/* Graded like a film: teal in the shadows, warm lamp light in the highlights. Teal is the room, the warm colour marks what you can do.
    Streamlit itself stays in its light theme. Dark mode swaps the variables below, so switching keeps the page and its results. */
-:root { --page: #ffffff; --panel: #fdf1f3; --field: #ffffff; --line: #ecd6da; --ink: #2b1218; --soft: #6f4c55; --lip: #c8213f; --accent: #a81833; --hover: #fbe3e7; }
-:root:has(.dark-mode) { --page: #0d0709; --panel: #1c1115; --field: #261920; --line: #46303a; --ink: #fbeff1; --soft: #cdaab2; --lip: #d42c4c; --accent: #ff8ba1; --hover: #33222a; }
+:root { --page: #f3f7f7; --panel: #ffffffd9; --field: #ffffff; --line: #cfdedf; --ink: #0b2328; --soft: #47636a; --key: #bf4a17; --on-key: #ffffff; --accent: #a53e0f;
+  --hover: #fdeee4; --cool: #0b6e78; --track: #a9bdc0; --glow-a: #7fd0d1; --glow-b: #ffc497; --glow: .5; --shade: 0 18px 50px -28px #0b2328a6; }
+:root:has(.dark-mode) { --page: #04080a; --panel: #0d181bd1; --field: #132226; --line: #294046; --ink: #edf5f4; --soft: #a2bbbd; --key: #ff9a57; --on-key: #221004; --accent: #ffb482;
+  --hover: #1b3035; --cool: #63c5ca; --track: #41595f; --glow-a: #0d6670; --glow-b: #9c4a1c; --glow: .42; --shade: 0 24px 60px -30px #000; }
 
-.stApp { background: var(--page); color: var(--ink); transition: background-color .3s, color .3s; scrollbar-color: var(--line) transparent; }
+.stApp { background: var(--page); color: var(--ink); transition: background-color .4s, color .3s; scrollbar-color: var(--line) transparent; }
 [data-testid="stHeader"] { background: transparent; }
 [data-testid="stHeader"] button, [data-testid="stHeader"] span { color: var(--ink) !important; }
-.block-container { position: relative; z-index: 0; max-width: 1120px; padding-top: 2.6rem; padding-bottom: 4rem; }
+.block-container { position: relative; z-index: 0; max-width: 1180px; padding-top: 2.2rem; padding-bottom: 4rem; }
 h1, h2, h3 { color: var(--ink) !important; }
 h1 { font-size: clamp(2.1rem, 4.6vw, 3.3rem) !important; font-weight: 800 !important; line-height: 1.04 !important; letter-spacing: -.02em; text-wrap: balance; padding-bottom: .4rem !important; }
 h3 { font-size: 1.25rem !important; font-weight: 700 !important; }
 .lede { font-size: 1.12rem; color: var(--soft); max-width: 34rem; margin: 0 0 .6rem; line-height: 1.5; }
-.notice { color: var(--soft); font-size: .92rem; line-height: 1.5; margin: 10px 0 14px; padding-left: 14px; border-left: 3px solid var(--lip); }
+.notice { color: var(--soft); font-size: .92rem; line-height: 1.5; margin: 14px 0; padding-left: 14px; border-left: 3px solid var(--cool); }
 
-/* the moving background lies behind everything */
+/* behind everything: two slow lights, and the waves of back.html */
 .st-key-back { position: absolute; height: 0; }
 .st-key-back iframe { position: fixed; inset: 0; width: 100vw !important; height: 100vh !important; border: 0; z-index: -1; pointer-events: none; }
-.stApp:has(.dark-mode) .st-key-back iframe { filter: brightness(1.8); }
-.st-key-top { align-items: flex-end; margin-bottom: -1.4rem; }
+.st-key-back::before, .st-key-back::after { content: ""; position: fixed; z-index: -2; width: 80vmax; height: 80vmax; border-radius: 50%; opacity: var(--glow); pointer-events: none; animation: light 34s ease-in-out infinite alternate; }
+.st-key-back::before { left: -34vmax; top: -44vmax; background: radial-gradient(closest-side, var(--glow-a), transparent); }
+.st-key-back::after { right: -32vmax; bottom: -46vmax; background: radial-gradient(closest-side, var(--glow-b), transparent); animation-duration: 43s; }
+@keyframes light { to { transform: translate(7vmax, 5vmax) scale(1.14); } }
+
+/* name of the app and the switch */
+.brand { display: flex; align-items: center; gap: 10px; font: 700 1.05rem "Bricolage Grotesque", sans-serif; color: var(--ink); white-space: nowrap; }
+.brand::before { content: ""; width: 30px; height: 30px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Crect width='30' height='30' rx='8' fill='%230b2d34'/%3E%3Cg stroke-width='2.6' stroke-linecap='round'%3E%3Cpath d='M7 13v4' stroke='%235fd0cf'/%3E%3Cpath d='M12.3 9v12' stroke='%23b9e3d3'/%3E%3Cpath d='M17.7 11v8' stroke='%23ffd2a3'/%3E%3Cpath d='M23 13.5v3' stroke='%23ff9a57'/%3E%3C/g%3E%3C/svg%3E"); }
 
 /* Streamlit's own parts follow the variables */
 .stMarkdown, .stMarkdown p, .stMarkdown li, [data-testid="stWidgetLabel"] p, [data-testid="stCheckbox"] p, [data-testid="stText"], [data-testid="stProgress"] p { color: var(--ink) !important; }
 [data-testid="stCaptionContainer"], [data-testid="stCaptionContainer"] p { color: var(--soft) !important; }
 [data-testid="stTooltipIcon"] svg { stroke: var(--soft) !important; }
 [data-testid="stCheckbox"]:not([data-selected]) label:has(input:not([role="switch"])) > div:first-of-type { background-color: var(--field); border-color: var(--soft); }
-:root:has(.dark-mode) [data-testid="stCheckbox"]:not([data-selected]) label:has(input[role="switch"]) > div:first-of-type { background-color: #64495a; }
+[data-testid="stCheckbox"]:not([data-selected]) label:has(input[role="switch"]) > div:first-of-type { background-color: var(--track) !important; }
 :root:has(.dark-mode) [data-testid="stAlertContainer"] { background: var(--hover); } :root:has(.dark-mode) [data-testid="stAlertContainer"] :is(p, svg) { color: var(--ink) !important; }
-.st-key-card { background: var(--panel); border-radius: 18px; padding: 1.4rem 1.4rem 1.2rem; transition: background-color .3s; }
+.st-key-card { background: var(--panel); border: 1px solid var(--line); border-radius: 22px; padding: 1.5rem 1.5rem 1.3rem; box-shadow: var(--shade); transition: background-color .3s; }
 [data-testid="stTextInputRootElement"], [data-testid="stTextInputRootElement"] > div, [data-testid="stFileUploaderDropzone"] { background: var(--field) !important; border-color: var(--line) !important; }
 [data-testid="stTextInputRootElement"] input { background: var(--field) !important; color: var(--ink) !important; -webkit-text-fill-color: var(--ink); caret-color: var(--ink); }
 [data-testid="stTextInputRootElement"] input::placeholder { color: var(--soft) !important; -webkit-text-fill-color: var(--soft); opacity: .8; }
 [data-testid="stFileUploader"] :is(span, small, p, div) { color: var(--ink); }
-[data-testid="stFileChip"] { background: var(--panel) !important; } [data-testid="stFileChip"] > div:first-child:not([data-testid]) { background: var(--lip); color: #fff; }
+[data-testid="stFileChip"] { background: var(--panel) !important; } [data-testid="stFileChip"] > div:first-child:not([data-testid]) { background: var(--key); color: #fff; }
 .stButton button, .stDownloadButton button, .stFormSubmitButton button, [data-testid="stFileUploaderDropzone"] button { background: var(--field); color: var(--ink); border-color: var(--line); }
-:is(.stButton, .stDownloadButton, .stFormSubmitButton) button:hover:not(:disabled) { border-color: var(--lip); color: var(--accent); background: var(--hover); }
-:is(.stButton, .stDownloadButton) button[kind="primary"] { background: var(--lip); border-color: var(--lip); color: #fff; min-height: 3rem; font-weight: 700; }
-:is(.stButton, .stDownloadButton) button[kind="primary"]:hover:not(:disabled) { background: var(--lip); color: #fff; filter: brightness(1.1); }
+[data-testid="stFileUploaderDropzone"] button[data-testid="stBaseButton-secondary"] { background: var(--key); border-color: var(--key); color: var(--on-key); font-weight: 600; } [data-testid="stFileUploaderDropzone"] button[data-testid="stBaseButton-secondary"] :is(span, p, div) { color: inherit; }
+[data-testid="stFileUploaderDropzone"] { border: 1.5px dashed var(--line) !important; }
+:is(.stButton, .stDownloadButton, .stFormSubmitButton) button:hover:not(:disabled) { border-color: var(--key); color: var(--accent); background: var(--hover); }
+:is(.stButton, .stDownloadButton) button[kind="primary"] { background: var(--key); border-color: var(--key); color: var(--on-key); min-height: 3.1rem; font-weight: 700; }
+:is(.stButton, .stDownloadButton) button[kind="primary"]:hover:not(:disabled) { background: var(--key); color: var(--on-key); filter: brightness(1.08); }
 .stButton button:disabled, .stButton button[kind="primary"]:disabled { background: transparent; border-color: var(--line); color: var(--soft); }
 .stButton button[kind="tertiary"] { background: none; border-color: transparent; }
 [data-testid="stExpander"] details { background: var(--page); border-color: var(--line); }
@@ -44,7 +54,7 @@ h3 { font-size: 1.25rem !important; font-weight: 700 !important; }
 [data-testid="stExpander"] summary:hover, [data-testid="stExpander"] details[open] > summary { background: var(--panel); }
 .stTabs [role="tab"] p { color: var(--ink); } .stTabs [role="tab"][aria-selected="true"] p { color: var(--accent); }
 .stTabs [data-baseweb="tab-border"] { background: var(--line); }
-[data-testid="stProgressBarTrack"] { background-color: var(--line) !important; } [data-testid="stProgressBarTrack"] > div { background-color: var(--lip) !important; }
+[data-testid="stProgressBarTrack"] { background-color: var(--line) !important; } [data-testid="stProgressBarTrack"] > div { background-color: var(--key) !important; }
 
 .facts, .rows { width: 100%; border-collapse: collapse; margin: 2px 0 14px; color: var(--ink); }
 .facts td { padding: 7px 14px 7px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
@@ -54,11 +64,11 @@ h3 { font-size: 1.25rem !important; font-weight: 700 !important; }
 .rows th, .rows td { padding: 8px 14px 8px 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; font-size: .94rem; }
 .rows th { color: var(--soft); font-weight: 600; }
 
-/* the mouths while they are being read */
+/* the faces while they are being read */
 .films { display: flex; flex-wrap: wrap; gap: 18px; margin: 4px 0 10px; }
 .films figure { margin: 0; }
-.films img { width: 210px; max-width: 42vw; border-radius: 50% / 42%; display: block; }
+.films img { width: 190px; max-width: 42vw; border-radius: 16px; display: block; box-shadow: var(--shade); }
 .films figcaption { text-align: center; padding-top: 8px; font-weight: 600; }
 [data-testid="stImage"] img { border-radius: 50%; aspect-ratio: 1; object-fit: cover; object-view-box: inset(0 8% 16% 8%); }
 @media (max-width: 640px) { .facts td:first-child { width: 8rem; } }
-@media (prefers-reduced-motion: reduce) { .stApp, .st-key-card { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .stApp, .st-key-card { transition: none; } .st-key-back::before, .st-key-back::after { animation: none; } }

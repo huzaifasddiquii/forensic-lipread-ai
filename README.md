@@ -121,7 +121,7 @@ saying names, and a strong GPU.
 - **Conversations.** Follows up to four people, gives each one their own transcript line, and shows the talk in order. Works with people side
   by side, with camera cuts between them, and with a separate clip for each person.
 - **One screen, one button.** Upload, press *Read the lips*, see the words. Everything else is optional or folded away.
-- **Dark mode.** One switch at the top right. Behind everything, a quiet field of mouths speaks without a sound.
+- **Dark mode.** One switch at the top right. The colours are graded like a film, with teal shadows and warm highlights, and soft waves move behind the page.
 - **Names over heads.** You type the names. The app never tries to recognise who somebody is.
 - **A player that shows its work.** Lips are outlined on the video, words light up in time, and any word can be clicked, slowed down and checked.
 - **Honest labels.** Uncertain words come with other candidates. Unintelligible words are blocked out instead of guessed.
