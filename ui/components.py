@@ -19,7 +19,7 @@ def look():
     """The style sheet, the switch for dark mode, and the quiet moving background. Stays in place on every screen."""
     st.html(f"<style>{(config.ROOT / 'ui' / 'theme.css').read_text(encoding='utf-8')}</style>")
     with st.container(key="back"):
-        _embed("back.html", _sentence())
+        _embed("back.html")
     with st.container(key="top", horizontal=True, horizontal_alignment="distribute", vertical_alignment="center"):
         st.html(f'<div class="brand">{escape(config.APP_NAME)}</div>', width="content")
         dark = st.toggle("Dark mode", key="dark", bind="query-params", width="content")
@@ -31,7 +31,7 @@ def is_dark():
 
 
 def _sentence():
-    """One spoken sentence: its words, and how far the mouth was open in each picture."""
+    """One spoken sentence: its words, and how the points of a face moved while it was said."""
     return json.loads((config.ASSETS / "silent_sentence.json").read_text())
 
 
@@ -63,7 +63,7 @@ def file_rows(f):
             ("SHA-256", f["sha256"])]
 
 
-def _embed(template, data):
+def _embed(template, data=None):
     """Put data into one of our own HTML files. '<' is escaped, so no text from outside can become a tag."""
     page = (config.ROOT / "ui" / template).read_text(encoding="utf-8")
     st.iframe(page.replace("__DATA__", json.dumps(data, separators=(",", ":")).replace("<", "\\u003c")))

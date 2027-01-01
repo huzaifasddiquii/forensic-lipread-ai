@@ -3,6 +3,7 @@ aaron	EH R AH N
 abba	AE B AH
 abbie	AE B IY
 abbott	AE B AH T
+abel	EY B AH L
 abigail	AE B AH G EY L
 abraham	EY B R AH HH AE M
 ada	EY D AH
@@ -23,6 +24,7 @@ aimee	EY M IY
 alan	AE L AH N
 albert	AE L B ER T
 albuquerque	AE L B AH K ER K IY
+aldrin	AO L D R IH N
 alec	AE L IH K
 alejandro	AA L EY Y AA N D R OW	AA L EY HH AA N D R OW
 alex	AE L AH K S
@@ -52,9 +54,11 @@ amanda	AH M AE N D AH
 amara	AA M AA R AH
 amber	AE M B ER
 amble	AE M B AH L
+ambrose	AE M B R OW Z
 amelia	AH M IY L Y AH
 amy	EY M IY
 ana	AA N AH	AE N AH
+anand	AE N AH N D
 anaya	AA N AA Y AH
 anderson	AE N D ER S AH N
 andre	AA N D R EY
@@ -82,10 +86,12 @@ april	EY P R AH L
 archer	AA R CH ER
 ariana	AA R IY AE N AH
 ariel	EH R IY AH L
+arlene	AA R L IY N
 armstrong	AA R M S T R AA NG	AA R M S T R AO NG
 arnold	AA R N AH L D
 arthur	AA R TH ER
 ashley	AE SH L IY
+astrid	AE S T R IH D
 ati	EY T IY AY
 audrey	AO D R IY
 augustine	AA G AH S T IY N	AO G AH S T IY N
@@ -124,6 +130,7 @@ barretto	B AA R EH T OW
 barry	B AE R IY	B EH R IY
 basil	B AE Z AH L
 bassi	B AE S IY
+bastian	B AE S CH IH N
 bates	B EY T S
 bath	B AE TH
 bava	B AA V AH
@@ -166,6 +173,7 @@ bishop	B IH SH AH P
 black	B L AE K
 blaise	B L EY Z
 blake	B L EY K
+blossom	B L AA S AH M
 boase	B OW Z
 bob	B AA B
 bobby	B AA B IY
@@ -229,6 +237,7 @@ carl	K AA R L
 carla	K AA R L AA
 carlos	K AA R L OW S
 carlson	K AA R L S AH N
+carlton	K AA R L T AH N
 carly	K AA R L IY
 carmen	K AA R M AH N
 carol	K AE R AH L	K EH R AH L
@@ -251,6 +260,7 @@ catherine	K AE TH ER AH N	K AE TH ER IH N	K AE TH R IH N
 cathy	K AE TH IY
 cecilia	S IH S IY L Y AH
 cedric	S EH D R IH K	S IY D R IH K
+celestine	CH EH L EH S T IY N IY
 celine	S AH L IY N
 cesar	S IY Z ER
 chacko	CH AE K OW
@@ -268,6 +278,7 @@ charlene	SH AA R L IY N
 charles	CH AA R L Z	CH AA R AH L Z
 charlie	CH AA R L IY
 charlotte	SH AA R L AH T
+charmaine	SH AA R M EY N
 chase	CH EY S
 chavez	SH AA V EH Z	CH AE V EH Z	SH AH V EH Z
 chelsea	CH EH L S IY
@@ -300,6 +311,7 @@ clyde	K L AY D
 cody	K OW D IY
 coelho	K OW EH L OW
 cohen	K OW AH N
+colaco	K AH L AA S OW
 cole	K OW L
 coleman	K OW L M AH N
 colin	K OW L IH N
@@ -369,9 +381,11 @@ debbie	D EH B IY
 deborah	D EH B ER AH	D EH B R AH
 debra	D EH B R AH
 deep	D IY P
+deepak	D IY P AE K
 delgado	D EH L G AA D OW
 delilah	D AH L AY L AH	D IH L AY L AH
 della	D EH L AH
+delphine	D EH L F IY N
 denis	D EH N IH S
 denise	D IH N IY S
 dennis	D EH N IH S
@@ -393,10 +407,12 @@ dias	D AY AH Z
 diaz	D IY AE Z	D IY AA Z
 dillon	D IH L AH N
 din	D IH N
+dinesh	D IH N EH SH
 divan	D IH V AE N
 dixon	D IH K S AH N
 dobson	D AA B S AH N
 doctor	D AA K T ER	D AO K T ER
+dolly	D AA L IY
 dolores	D AH L AO R IH S
 dominguez	D AH M IH NG IH Z
 dominic	D AA M AH N IH K
@@ -424,6 +440,8 @@ dyal	D AY AH L
 dyer	D AY ER
 dylan	D IH L AH N
 earl	ER L
+easter	IY S T ER
+ebenezer	EH B IH N IY Z ER
 ebony	EH B AH N IY
 eddie	EH D IY
 eden	IY D AH N
@@ -479,7 +497,9 @@ evans	EH V AH N Z
 eve	IY V
 evelyn	EH V AH L AH N	EH V AH L IH N
 ezra	EH Z R AH
+fabian	F EY B IY AH N
 faith	F EY TH
+faleiro	F AH L EH R OW
 faria	F AA R IY AH
 faris	F EH R IH S
 farmer	F AA R M ER
@@ -583,6 +603,7 @@ gordon	G AO R D AH N
 gould	G UW L D
 grace	G R EY S
 gracias	G R AA S IY AH Z
+gracy	G R EY S IY
 graeme	G R EY M	G R AE M
 graham	G R EY AH M	G R AE M
 grant	G R AE N T
@@ -673,6 +694,7 @@ iain	IY EY N
 ian	IY AH N
 ida	AY D AH
 ignatius	IH G N EY SH AH S
+immanuel	IH M AH N UH L
 ira	AY R AH	AY AA R EY
 irani	IH R AA N IY
 irene	AY R IY N
@@ -685,6 +707,7 @@ israel	IH Z R IY AH L	IH Z R EY L
 issac	IH S AH K	AY Z IH K
 ivan	AY V AH N
 ivy	AY V IY
+jacinta	JH AH S IH N T AH
 jack	JH AE K
 jackie	JH AE K IY
 jackson	JH AE K S AH N
@@ -704,7 +727,9 @@ janice	JH AE N AH S	JH AE N IH S
 jared	JH EH R IH D
 jarvis	JH AA R V AH S	JH AA R V IH S
 jason	JH EY S AH N
+jasper	JH AE S P ER
 javier	HH AA V IY EH R
+jaya	JH AY AH
 jayne	JH EY N
 jean	JH IY N
 jeanette	JH AH N EH T
@@ -727,6 +752,7 @@ jerry	JH EH R IY
 jesse	JH EH S IY
 jessica	JH EH S IH K AH
 jessie	JH EH S IY
+jessy	JH EH S IY
 jesus	JH IY Z AH S
 jill	JH IH L
 jillian	JH IH L IY AH N	JH IH L Y AH N
@@ -750,6 +776,7 @@ johnathan	JH AA N AH TH AH N
 johnny	JH AA N IY
 johnson	JH AA N S AH N
 johnston	JH AA N S T AH N
+jolly	JH AA L IY
 jon	JH AA N
 jonah	JH OW N AH
 jonathan	JH AA N AH TH AH N
@@ -823,6 +850,7 @@ kim	K IH M
 kimberley	K IH M B ER L IY
 kimberly	K IH M B ER L IY
 king	K IH NG
+kingsley	K IH NG Z L IY
 kirby	K ER B IY
 kirk	K ER K
 kirsten	K ER S T AH N
@@ -853,6 +881,7 @@ lance	L AE N S
 lancelot	L AE N S AH L AA T
 lane	L EY N
 lanka	L AE NG K AH
+larissa	L AA R IY S AH
 larry	L EH R IY
 larson	L AA R S AH N
 lata	L AA T AH
@@ -865,6 +894,7 @@ lawrence	L AO R AH N S
 lawson	L AO S AH N
 lazarus	L AE Z ER AH S
 leah	L IY AH
+leander	L IY AE N D ER
 lee	L IY
 leena	L IY N AH
 lees	L IY Z
@@ -877,6 +907,7 @@ leonard	L EH N ER D
 leroy	L IY R OY
 lesley	L EH S L IY
 leslie	L EH S L IY
+lester	L EH S T ER
 leticia	L AH T IH SH AH
 levi	L IY V AY
 levy	L EH V IY	L IY V IY
@@ -884,13 +915,17 @@ lewis	L UW IH S
 liam	L IY AH M
 lila	L IY L AH
 lilian	L IH L IY AH N	L IH L Y AH N
+lilly	L IH L IY
 lily	L IH L IY
 lincoln	L IH NG K AH N
 linda	L IH N D AH
 lindsay	L IH N D Z IY
 lindsey	L IH N D Z IY
+lionel	L AY AH N AH L
 lisa	L IY S AH
+lissy	L IH S IY
 little	L IH T AH L
+lizzy	L IH Z IY
 lloyd	L OY D
 lobo	L OW B OW
 logan	L OW G AH N
@@ -908,10 +943,12 @@ louis	L UW IH S	L UW IY
 louisa	L UW IY Z AH
 louise	L UW IY Z
 lourdes	L AO R D Z
+lovely	L AH V L IY
 lowe	L OW
 loyal	L OY AH L
 luca	L UW K AH
 lucas	L UW K AH S
+lucia	L UW SH AH
 lucky	L AH K IY
 lucy	L UW S IY
 luis	L UW IY S
@@ -925,6 +962,7 @@ lynn	L IH N
 lynne	L IH N
 lyons	L AY AH N Z
 mabel	M EY B AH L
+mable	M EY B AH L
 macdonald	M AH K D AA N AH L D
 machado	M AH CH AA D OW
 mackenzie	M AH K EH N Z IY
@@ -967,6 +1005,7 @@ marisa	M AH R IH S AH
 marissa	M AH R IH S AH
 mark	M AA R K
 marlene	M AA R L IY N
+marlon	M AA R L AH N
 marsden	M AA R S D AH N
 marshall	M AA R SH AH L
 martha	M AA R TH AH
@@ -976,6 +1015,7 @@ martins	M AA R T IH N Z
 martyn	M AA R T IH N
 marvin	M AA R V IH N
 mary	M EH R IY
+mascarenhas	M AA S K AH R EY N Y AH S	M AA S K AH R EH N AH S
 mason	M EY S AH N
 master	M AE S T ER
 mathew	M AE TH Y UW
@@ -1067,6 +1107,7 @@ nancy	N AE N S IY
 naomi	N EY OW M IY
 narasimhan	N AA R AH S IH M HH AA N
 nash	N AE SH
+natalia	N AH T AA L Y AH
 natalie	N AE T AH L IY
 natasha	N AH T AA SH AH	N AH T AE SH AH
 nath	N AE TH
@@ -1077,6 +1118,7 @@ neal	N IY L
 neil	N IY L
 nelson	N EH L S AH N
 netto	N EH T OW
+neville	N EH V IH L
 newman	N UW M AH N
 nguyen	N UW Y EH N
 nicholas	N IH K AH L AH S	N IH K L AH S
@@ -1096,6 +1138,7 @@ noel	N OW EH L
 nora	N AO R AH
 norma	N AO R M AH
 norman	N AO R M AH N
+noronha	N AO R OW N Y AH
 norris	N AO R IH S
 nunes	N UW N Z
 nunez	N UW N EH Z
@@ -1117,6 +1160,7 @@ osha	OW SH AH
 oswald	AO Z W AO L D
 owen	OW AH N
 owens	OW AH N Z
+pacheco	P AH CH EH K OW	P AH SH EH K OW
 padilla	P AH D IH L AH
 paige	P EY JH
 pall	P AA L	P AO L
@@ -1137,6 +1181,7 @@ patty	P AE T IY
 paul	P AO L
 paula	P AO L AH
 pauline	P AO L IY N
+paulson	P AO L S AH N
 payne	P EY N
 pearl	P ER L
 pearson	P IH R S AH N
@@ -1177,6 +1222,7 @@ prince	P R IH N S
 priscilla	P R IH S IH L AH
 pritchard	P R IH CH ER D
 prudence	P R UW D AH N S
+quadros	K W AA D R OW S
 quincy	K W IH N S IY
 quinn	K W IH N
 rachael	R EY CH AH L
@@ -1207,11 +1253,13 @@ reginald	R EH JH AH N AH L D
 rego	R EH G OW
 reid	R IY D
 renee	R AH N EY
+renita	R EH N IY T AH
 reuben	R UW B AH N
 reva	R EY V AH
 rex	R EH K S
 reyes	R EY IH S
 reynolds	R EH N AH L D Z
+rhea	R IY AH
 rhoda	R OW D AH
 rhodes	R OW D Z
 rhonda	R AA N D AH
@@ -1259,9 +1307,11 @@ rosenberg	R OW Z AH N B ER G
 rosie	R OW Z IY
 roslyn	R AA Z L IH N
 ross	R AA S	R AO S
+rosy	R OW Z IY
 rout	R AW T
 roy	R OY
 royston	R OY S T AH N
+rozario	R OW Z AA R IY OW
 ruben	R UW B AH N
 ruby	R UW B IY
 ruiz	R UW IY Z
@@ -1272,7 +1322,9 @@ sabrina	S AH B R IY N AH
 sachi	S AE CH IY
 sagar	S AA G AA R
 salazar	S AE L AH Z AA R
+saldanha	S AA L D AA N Y AH
 sally	S AE L IY
+salomi	S AA L OW M IY
 sam	S AE M
 sama	S AA M AH
 samantha	S AH M AE N TH AH
@@ -1287,9 +1339,12 @@ sandoval	S AE N D OW V AH L
 sandra	S AE N D R AH
 sandy	S AE N D IY
 sani	S AE N IY	S AE N IH
+sanjay	S AE N JH EY
 sant	S AE N T
 santiago	S AE N T IY AA G OW
 santos	S AE N T OW S
+santosh	S AA N T AA SH
+sara	S EH R AH
 sarah	S EH R AH
 saran	S ER AE N
 sarin	S AA R IH N
@@ -1307,6 +1362,7 @@ schwartz	SH W AO R T S
 scott	S K AA T
 sean	SH AO N
 sebastian	S AH B AE S CH AH N
+seema	S IY M AA
 selena	S AH L IY N AH
 selina	S AH L IY N AH
 selwyn	S EH L W IH N
@@ -1335,20 +1391,24 @@ shawna	SH AO N AH
 sheena	SH IY N AH
 sheila	SH IY L AH
 shelby	SH EH L B IY
+sheldon	SH EH L D AH N
 shelia	SH IH L Y AH
 shelley	SH EH L IY
 shelly	SH EH L IY
 shelton	SH EH L T AH N
 shere	SH IH R
 sheri	SH EH R IY
+sherin	SH EH R IH N
 sherri	SH EH R IY
 sherry	SH EH R IY
 sheryl	SH EH R AH L
 sheth	SH EH TH
 shimon	SH IY M OW N	SH IY M AH N
+shine	SH AY N
 shirley	SH ER L IY
 short	SH AO R T
 sian	S IY AA N
+siddique	S IH D IH K IY	S IH D IY K
 sierra	S IY EH R AH
 silas	S AY L AH S
 silva	S IH L V AH	S EH L V AH
@@ -1413,6 +1473,7 @@ tami	T AE M IY
 tammie	T AE M IY
 tammy	T AE M IY
 taneja	T AH N EY HH AH
+tania	T AA N Y AH
 tank	T AE NG K
 tanner	T AE N ER
 tara	T EH R AH	T AA R AH
@@ -1549,7 +1610,9 @@ wood	W UH D
 woods	W UH D Z
 wright	R AY T
 wyatt	W AY AH T
+xalxo	K AA L K OW
 xavier	Z EY V Y ER
+xaxa	K AA K AA
 yitzhak	Y IH T S AA K	Y IH T S AE K
 yogi	Y OW G IY
 yolanda	Y OW L AA N D AH
@@ -1564,4 +1627,3 @@ zelda	Z EH L D AH
 zimmerman	Z IH M ER M AH N
 zoe	Z OW IY
 zubin	Z UW B IH N
-siddique	S IH D IH K IY	S IH D IY K

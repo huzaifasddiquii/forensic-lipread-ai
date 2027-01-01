@@ -19,6 +19,8 @@ LIMITATIONS = [
     "Names of people are picked from a fixed list, and from the names typed in by the user, by how well they fit the lips. Typed "
     "names are preferred. Some names look the same on the lips, such as Huzaifa and Hozefa, and then the usual spelling is shown. "
     "Every name is marked as uncertain and must be checked.",
+    "Fast speech is read in slow motion. The pictures in between are calculated from the real ones, so words from such parts need an "
+    "extra check. The details say which parts were slowed down.",
     "No sound was used at any step, and no text generator corrected or completed the words.",
 ]
 
@@ -42,6 +44,7 @@ def processing_facts(engine, mode, device, find_names=False, expected=()):
         "settings": {"frames_per_second": config.FPS, "mouth_picture": "88 x 88 gray, aligned to a standard face",
                      "mirrored_second_look": engine == "best", "beam": 12 if mode == "commands" else 8,
                      "ctc_weight": config.CTC_WEIGHT, "language_model": "none",
+                     **({"slow_motion": "fast or unclear speech is also read slowed down, and the more certain reading is used"} if mode != "commands" else {}),
                      "name_search": f"{len(set().union(*names_lists())):,} first names and surnames" if find_names else "off",
                      **({"names_typed_by_the_user": ", ".join(expected) or "none"} if find_names else {}),
                      **({"flare_weight": config.FLARE_WEIGHT} if engine == "best" and mode == "open" else {})},

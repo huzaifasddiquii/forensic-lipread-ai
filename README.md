@@ -68,6 +68,20 @@ The TED clips again, spoiled on purpose, with the faster single-model setting:
 | 12 pictures per second instead of 25 | 64% |
 | Strong compression | 21% |
 
+### How fast may people speak?
+
+The networks learned from talks with about 4.6 syllables per second. When speech is fast, or a sentence is hard to read, the app stretches the
+video, calculates the pictures in between from the movement of the mouth, and reads again. It keeps the reading of which the networks are surer.
+The TED and BBC clips, sped up on purpose:
+
+| Speed | Words right without slow motion | With slow motion |
+|---|---|---|
+| Normal | 85% | 85% |
+| 1.5 times | 64% | 70% |
+| 2 times | 37% | 59% |
+
+Slow motion cannot bring back movements that the camera missed. Film fast speakers in good light, so that the pictures are sharp.
+
 ### How far away can people stand?
 
 What counts is how many pixels the mouth has. 30 are fine, below 20 it gets hard. With a small face the app takes the pixels straight from the
@@ -94,22 +108,26 @@ So this version gives the network new pieces to write with:
 2. Every name is turned into sounds by rules for Indian, Arabic and Persian spellings, or by an English pronouncing dictionary.
 3. The app looks for the places where names are said: after words like "my name is", and at openings such as "my name is", "I am", "I'm" or "myself".
    Openings are searched for in the lips themselves, so they are found even when the sentence was misread.
-4. There, all names are laid over the lips beat by beat: about 4,200 first names and surnames, 4 million pairs. Very common names count a bit more.
+4. There, all names are laid over the lips beat by beat: about 8,300 first names and 8,300 surnames. Very common names count a bit more, rare ones less.
    A surname is never guessed from the first name.
 5. Both lip readers judge the best ones as whole sentences. A name is only used if it fits clearly better than the words read before.
 
 Names that look the same on the lips, such as Huzaifa, Huzefa and Hozefa, count as one. The usual spelling is shown, the others are listed.
-Names can also be typed in before reading. Those are preferred, and the report lists them. The lists hold names from all communities of India and many
-other countries (`assets/first_names.txt`, `assets/surnames.txt`; add your own, one word each).
+If the wrong one is shown, tap the right one below the result and the video is read again with it. Names can also be typed in before reading. Those are
+preferred, and the report lists them.
+
+The lists (`assets/first_names.txt`, `assets/surnames.txt`; add your own, one word each) hold names from all regions and communities of India, from
+Maharashtra to Mizoram, and from many other countries. Which surnames are common was counted in the electoral rolls of India, 737 million people.
 
 What was measured:
 
 - **A real name:** "my name is Huzaifa Siddiqui" from a phone video, in 18 versions: smaller, compressed like WhatsApp does, darker, blurry, noisy, tilted,
-  faster, slower. With nothing typed in, the whole name is right in 16 of them, and the first name in 17 (version 1.3: 13 and 15).
-  This is one video of one person, and the settings were chosen with it. Expect more mistakes with other people and other names.
-- **Hidden words:** 118 times, a long English word was hidden among 3,000 first names, and the app was told where to look. By the sounds alone, the right one came first
-  for 51% and was among the best five for 67%. The networks in this test were trained without these words.
-- **No invented names:** none in 84 passages of normal English.
+  faster, slower. With nothing typed in, the first name is right in 17 of them and the whole name in 13. In version 1.5 it was 16, with a quarter of the
+  names in the list: more names also means more that look alike. This is one video of one person, and the settings were chosen with it.
+- **Hidden words:** 78 times, a long English word was hidden among 8,300 first names, and the app was told where to look. By the sounds alone, the right one
+  came first for 40% and was among the best five for 58%. The networks in this test were trained without these words.
+- **No invented names:** none in 84 passages of normal English. Two came up while the clips above were sped up, both after a misread "I'm". Since then, a name
+  after "I am" or "I'm" must fit as clearly as anywhere else, which would have stopped both.
 - **Names typed in but never said:** three were typed for the same 84 passages, and none was put in. The closest one reached 10.4 points, the limit is 12.
 - **A name with nothing around it** ("Huzaifa Siddiqui." and no "my name is") is not found. The lips alone say too little. Type it in then.
 
@@ -121,7 +139,7 @@ saying names, and a strong GPU.
 - **Conversations.** Follows up to four people, gives each one their own transcript line, and shows the talk in order. Works with people side
   by side, with camera cuts between them, and with a separate clip for each person.
 - **One screen, one button.** Upload, press *Read the lips*, see the words. Everything else is optional or folded away.
-- **Dark mode.** One switch at the top right. The colours are graded like a film, with teal shadows and warm highlights, and soft waves move behind the page.
+- **Dark mode.** One switch at the top right. The colours are graded like a film, with teal shadows and warm highlights. Folds of light move behind the page, and a face made of light says a sentence without a sound.
 - **Names over heads.** You type the names. The app never tries to recognise who somebody is.
 - **A player that shows its work.** Lips are outlined on the video, words light up in time, and any word can be clicked, slowed down and checked.
 - **Honest labels.** Uncertain words come with other candidates. Unintelligible words are blocked out instead of guessed.
@@ -232,7 +250,7 @@ These numbers come from clear, front-facing clips. On other video, trust them le
 python -m evaluation.evaluate labels.csv --out outputs/eval       # labels.csv: file,text,set,speaker,mode
 python -m evaluation.calibrate outputs/eval/clips.json            # refit the labels
 python -m evaluation.benchmark labels.csv                         # small, blurry, dark, slow and compressed versions
-python -m pytest                                                  # 67 automatic tests (pip install pytest)
+python -m pytest                                                  # 73 automatic tests (pip install pytest)
 ```
 
 LRW, LRS2 and LRS3 have their own access conditions. Check them before downloading, and never pass the data on.

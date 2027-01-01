@@ -136,6 +136,14 @@ def test_names_are_expected_only_after_certain_words():
     assert names.disputed(said) == [3]
 
 
+def test_after_i_am_a_name_must_fit_much_better(monkeypatch):
+    monkeypatch.setattr(names, "compare", lambda *a: {"gain": 9.4, "name": "Satyanarayana Gomes"})
+    enc = lambda words: quiet(100, [], dict(zip(range(5, 90, 8), decoder.avsr_ids(words))))                  # noqa: E731
+    said = lambda words: [{"text": words + " starting up", "score": 0.0}]                                     # noqa: E731
+    assert names.read_names(finder(), enc("i'm"), said("i'm")) is None
+    assert names.read_names(finder(), enc("my name is"), said("my name is"))["gain"] == 9.4
+
+
 def test_a_name_goes_into_the_sentence_and_is_marked():
     x = np.random.default_rng(0).normal(size=(80, len(AVSR_TOKENS)))
     old = [{"text": t, "start": i, "end": i + .5, "label": "Recognised", "chance": .9, "alternatives": [], "features": []}
@@ -177,3 +185,18 @@ def test_a_person_far_away_is_read_from_the_original_pixels(tmp_path):
     assert view.side == 3840
     scan = scan_clip(far, view=view)
     assert len(scan.people) == 2 and min(m["width"] for m in scan.people[0].tracks[0].frames.values()) > 25
+
+
+def test_rows_of_a_long_list_are_kept_on_disk(tmp_path, monkeypatch):
+    """The second reading gets the same numbers from the disk, and a damaged file is simply made again."""
+    from models import sound_units
+    monkeypatch.setattr(sound_units.config, "WEIGHTS", tmp_path)
+    monkeypatch.setattr(sound_units, "LONG", 2)
+    pieces = [("HH", "UW"), ("Z", "EY"), ("F", "AA"), ("S", "IH", "D")]
+    first = sound_units.SoundUnits().rows(pieces)
+    file, = tmp_path.iterdir()
+    assert np.array_equal(sound_units.SoundUnits().rows(pieces), first)
+    file.write_bytes(b"broken")
+    units = sound_units.SoundUnits()
+    assert np.array_equal(units.rows(pieces), first)
+    assert np.allclose(units.rows([pieces[2], ("M", "AA")])[0], first[2])       # old and new pieces together

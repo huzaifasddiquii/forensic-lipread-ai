@@ -6,7 +6,7 @@ import numpy as np
 import config
 from forensic import quality_analysis as quality
 from models.mouth_extractor import cut_mouths
-from pipeline import decoder, names, transcript_generator
+from pipeline import decoder, names, slow_motion, transcript_generator
 from utils.helpers import runs
 from utils.logging_config import get_logger
 
@@ -46,22 +46,21 @@ def _split(a, b, active):
     return [(a, cut)] + _split(cut, b, active)
 
 
-def read_part(models, seen, a, b, mode, finder=None):
-    """Turn what the networks saw in one stretch into words. Returns (words, detail)."""
-    enc = models.prepare_decoder(seen)
-    candidates, favorites = (decoder.read_commands if mode == "commands" else decoder.read)(models, enc)
+def finish(models, seen, enc, candidates, favorites, a, b, mode, finder=None, slower=1.0):
+    """From the candidates of one stretch to labeled words in real time. Returns (words, detail)."""
     kind = "commands" if mode == "commands" else models.engine
-    words = transcript_generator.words_of(candidates, favorites, enc, a, kind) if candidates else []
+    words = transcript_generator.words_of(candidates, favorites, enc, 0, kind) if candidates else []
     found = names.read_names(finder, enc, candidates) if finder and words else None
     if found:
-        words = names.put_in(words, found, enc, a)
+        words = names.put_in(words, found, enc, 0)
     covered = seen["covered"]
-    if covered.any():                                   # never trust words read while the mouth is covered
-        for w in words:
-            i, j = int(w["start"] * config.FPS) - a, int(np.ceil(w["end"] * config.FPS)) - a
+    for w in words:
+        if covered.any():                               # never trust words read while the mouth is covered
+            i, j = int(w["start"] * config.FPS), int(np.ceil(w["end"] * config.FPS))
             if covered[max(0, i):j].mean() > 0.3 and w["label"] == "Recognised":
                 w["label"] = "Uncertain"
-    detail = {"start": round(a / config.FPS, 2), "end": round(b / config.FPS, 2),
+        w["start"], w["end"] = (round(a / config.FPS + w[k] / slower, 2) for k in ("start", "end"))
+    detail = {"start": round(a / config.FPS, 2), "end": round(b / config.FPS, 2), "slow_motion": slower,
               "candidates": [{"text": c["text"], "raw_score": round(c["score"], 3)} for c in candidates[:5]],
               "name": found and {k: found[k] for k in ("name", "others", "replaced", "gain", "typed")},
               "each_model": favorites, "mouth_covered": round(float(covered.mean()), 3)}
@@ -76,35 +75,69 @@ def read_clip(models, scan, people, mode="open", clip=0, progress=lambda share, 
     jobs = [(p, track.frames, a, b) for p in people for track in p.tracks
             for a, b in speech_parts(track.frames, scan.frames)]
     jobs.sort(key=lambda j: j[2])
-    pieces, seen, started = [], [], time.time()
-    total = sum(b - a for *_, a, b in jobs) or 1
+    pieces, started = {}, time.time()
     flare = models.engine == "best" and mode != "commands"              # command mode uses only Auto-AVSR
-    rounds = {"look": (0.0, 0.35), "look again": (0.35, 0.35), "decide": (0.7, 0.3)} if flare else {"look": (0.0, 0.6), "decide": (0.6, 0.4)}
 
-    def each(name, what):
-        """Goes through all stretches and reports how far it is."""
-        (start, size), done = rounds[name], 0
-        for n, (person, frames, a, b) in enumerate(jobs):
+    def each(numbers, what, start, size):
+        """Goes through some of the stretches and reports how far it is."""
+        total, done = sum(jobs[n][3] - jobs[n][2] for n in numbers) or 1, 0
+        for n in numbers:
+            person, frames, a, b = jobs[n]
             progress(start + size * done / total, f"{person.id}: {what} {a / config.FPS:.1f} to {b / config.FPS:.1f} seconds")
-            yield n, person, frames, a, b
+            yield n, frames, a, b
             done += b - a
 
-    # One network after the other instead of one stretch after the other, so they never have to be in memory together.
-    for n, person, frames, a, b in each("look", "watching the lips,"):
-        lips, _ = cut_mouths(frames, range(a, b))
-        seen.append({**models.look_avsr(lips), "covered": quality.covered_frames(lips)})
-    models.done_with("avsr_encoder")
-    if flare:
-        for n, person, frames, a, b in each("look again", "second model,"):
-            seen[n]["flare"] = models.look_flare(*cut_mouths(frames, range(a, b)))
-        models.done_with("flare_encoder")
+    def watch(numbers, slower, start, size):
+        """What the networks see. One network after the other instead of one stretch after the other, so they never have to be in memory together."""
+        seen, slow = {}, " in slow motion," if slower else ","
+        share = size / 2 if flare else size
+        for n, frames, a, b in each(numbers, "watching the lips" + slow, start, share):
+            lips, _ = _pictures(frames, a, b, slower.get(n, 1.0))
+            seen[n] = {**models.look_avsr(lips), "covered": quality.covered_frames(lips)}
+        models.done_with("avsr_encoder")
+        if flare:
+            for n, frames, a, b in each(numbers, "second model" + slow, start + share, share):
+                seen[n]["flare"] = models.look_flare(*_pictures(frames, a, b, slower.get(n, 1.0)))
+            models.done_with("flare_encoder")
+        return seen
+
+    def write(numbers, seen, slower, start, size):
+        """Chooses the words. Returns {number: how many times slower to try next} for stretches that need slow motion."""
+        again = {}
+        for n, frames, a, b in each(numbers, "choosing the words,", start, size):
+            now, enc = slower.get(n, 1.0), models.prepare_decoder(seen[n])
+            candidates, favorites = (decoder.read_commands if mode == "commands" else decoder.read)(models, enc)
+            certain = slow_motion.certainty(candidates, enc["ctc"])
+            step = slow_motion.next_step(now, candidates, certain, len(enc["ctc"][0])) if mode != "commands" else None
+            if n not in best or certain > best[n][0]:
+                best[n] = certain, seen[n], candidates, favorites, now
+            if step:
+                again[n] = step
+                continue
+            _, chosen, candidates, favorites, now_best = best.pop(n)
+            enc = enc if chosen is seen[n] else models.prepare_decoder(chosen)
+            words, detail = finish(models, chosen, enc, candidates, favorites, a, b, mode, finder, now_best)
+            pieces[n] = {"clip": clip, "person": jobs[n][0].id, "start": round(a / config.FPS, 2), "end": round(b / config.FPS, 2), "words": words, "detail": detail}
+            seen[n] = None
+        models.done_with("avsr_prepare", "avsr_step", "flare_decoder")
+        return again
+
+    everything, best = list(range(len(jobs))), {}
+    seen = watch(everything, {}, 0.0, 0.5)
     finder = names.Finder(models, expected) if find_names and mode != "commands" and jobs else None
-    for n, person, frames, a, b in each("decide", "choosing the words,"):
-        words, detail = read_part(models, seen[n], a, b, mode, finder)
-        pieces.append({"clip": clip, "person": person.id, "start": round(a / config.FPS, 2),
-                       "end": round(b / config.FPS, 2), "words": words, "detail": detail})
-        seen[n] = None
-    models.done_with("avsr_prepare", "avsr_step", "flare_decoder")
+    slower, slow = write(everything, seen, {}, 0.5, 0.2), 0
+    for start, size in ((0.7, 0.2), (0.9, 0.1)):
+        slow = max(slow, len(slower))
+        if slower:
+            numbers = list(slower)
+            slower = write(numbers, watch(numbers, slower, start, size * 0.7), slower, start + size * 0.7, size * 0.3)
     progress(1.0, "Done")
-    log.info("read %.1f seconds of speech in %.1f seconds", total / config.FPS, time.time() - started)
-    return pieces
+    log.info("read %.1f seconds of speech in %.1f seconds, %d of %d stretches also in slow motion",
+             sum(b - a for *_, a, b in jobs) / config.FPS, time.time() - started, slow, len(jobs))
+    return [pieces[n] for n in everything]
+
+
+def _pictures(frames, a, b, slower):
+    """(lips, faces) of one stretch, stretched if it is read in slow motion"""
+    pictures = cut_mouths(frames, range(a, b))
+    return pictures if slower == 1 else tuple(slow_motion.slowed(p, slower) for p in pictures)

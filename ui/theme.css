@@ -1,9 +1,9 @@
 /* Graded like a film: teal in the shadows, warm lamp light in the highlights. Teal is the room, the warm colour marks what you can do.
    Streamlit itself stays in its light theme. Dark mode swaps the variables below, so switching keeps the page and its results. */
 :root { --page: #f3f7f7; --panel: #ffffffd9; --field: #ffffff; --line: #cfdedf; --ink: #0b2328; --soft: #47636a; --key: #bf4a17; --on-key: #ffffff; --accent: #a53e0f;
-  --hover: #fdeee4; --cool: #0b6e78; --track: #a9bdc0; --glow-a: #7fd0d1; --glow-b: #ffc497; --glow: .5; --shade: 0 18px 50px -28px #0b2328a6; }
+  --hover: #fdeee4; --cool: #0b6e78; --track: #a9bdc0; --shade: 0 18px 50px -28px #0b2328a6; }
 :root:has(.dark-mode) { --page: #04080a; --panel: #0d181bd1; --field: #132226; --line: #294046; --ink: #edf5f4; --soft: #a2bbbd; --key: #ff9a57; --on-key: #221004; --accent: #ffb482;
-  --hover: #1b3035; --cool: #63c5ca; --track: #41595f; --glow-a: #0d6670; --glow-b: #9c4a1c; --glow: .42; --shade: 0 24px 60px -30px #000; }
+  --hover: #1b3035; --cool: #63c5ca; --track: #41595f; --shade: 0 24px 60px -30px #000; }
 
 .stApp { background: var(--page); color: var(--ink); transition: background-color .4s, color .3s; scrollbar-color: var(--line) transparent; }
 [data-testid="stHeader"] { background: transparent; }
@@ -15,13 +15,14 @@ h3 { font-size: 1.25rem !important; font-weight: 700 !important; }
 .lede { font-size: 1.12rem; color: var(--soft); max-width: 34rem; margin: 0 0 .6rem; line-height: 1.5; }
 .notice { color: var(--soft); font-size: .92rem; line-height: 1.5; margin: 14px 0; padding-left: 14px; border-left: 3px solid var(--cool); }
 
-/* behind everything: two slow lights, and the waves of back.html */
+/* behind everything: the folds of light of back.html */
 .st-key-back { position: absolute; height: 0; }
 .st-key-back iframe { position: fixed; inset: 0; width: 100vw !important; height: 100vh !important; border: 0; z-index: -1; pointer-events: none; }
-.st-key-back::before, .st-key-back::after { content: ""; position: fixed; z-index: -2; width: 80vmax; height: 80vmax; border-radius: 50%; opacity: var(--glow); pointer-events: none; animation: light 34s ease-in-out infinite alternate; }
-.st-key-back::before { left: -34vmax; top: -44vmax; background: radial-gradient(closest-side, var(--glow-a), transparent); }
-.st-key-back::after { right: -32vmax; bottom: -46vmax; background: radial-gradient(closest-side, var(--glow-b), transparent); animation-duration: 43s; }
-@keyframes light { to { transform: translate(7vmax, 5vmax) scale(1.14); } }
+
+/* names to tap */
+[data-testid="stButtonGroup"] button { background: var(--field); border-color: var(--line); color: var(--ink); } [data-testid="stButtonGroup"] button :is(p, span) { color: inherit; }
+[data-testid="stButtonGroup"] button:hover { background: var(--hover); border-color: var(--key); color: var(--accent); }
+[data-testid="stButtonGroup"] :has(> button) { flex-wrap: wrap; overflow: visible; }
 
 /* name of the app and the switch */
 .brand { display: flex; align-items: center; gap: 10px; font: 700 1.05rem "Bricolage Grotesque", sans-serif; color: var(--ink); white-space: nowrap; }
@@ -71,4 +72,4 @@ h3 { font-size: 1.25rem !important; font-weight: 700 !important; }
 .films figcaption { text-align: center; padding-top: 8px; font-weight: 600; }
 [data-testid="stImage"] img { border-radius: 50%; aspect-ratio: 1; object-fit: cover; object-view-box: inset(0 8% 16% 8%); }
 @media (max-width: 640px) { .facts td:first-child { width: 8rem; } }
-@media (prefers-reduced-motion: reduce) { .stApp, .st-key-card { transition: none; } .st-key-back::before, .st-key-back::after { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .stApp, .st-key-card { transition: none; } }

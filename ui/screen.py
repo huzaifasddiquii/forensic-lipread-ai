@@ -169,7 +169,9 @@ def correct():
             st.subheader("A spoken name is wrong?")
             found = next((seg["name"] for t in r["turns"] for seg in t["segments"] if seg.get("name")), None)
             if found and found["others"]:
-                st.write(f"Other names that fit the lips: {', '.join(found['others'][:4])}.")
+                right_one = st.pills("Tap the right one, and the video is read again with it", found["others"][:6], key=f"right_{found['name']}")
+                if right_one and right_one not in s.expected:
+                    s.expected, s.find_names, again = ", ".join(dict.fromkeys([right_one, *(x.strip() for x in s.expected.split(",") if x.strip())])), True, True
             with st.form("spoken_names", border=False):
                 typed = st.text_input("Names they may say", s.expected, max_chars=300, placeholder="Huzaifa Siddiqui, Priya",
                                       help="The lips still decide. A name that does not fit is not used.")
@@ -231,7 +233,8 @@ def details(r):
         st.write("The raw score is a log-score. Higher is better, but it is not a probability.")
         for t in r["turns"]:
             for seg in t["segments"]:
-                st.markdown(f"**{ui.escape(report_generator.name_of(r, t['person'], t['clip']))}**, {clock(seg['start'])} to {clock(seg['end'])}")
+                slow = f", read in slow motion ({seg['slow_motion']:g} times slower)" if seg.get("slow_motion", 1) > 1 else ""
+                st.markdown(f"**{ui.escape(report_generator.name_of(r, t['person'], t['clip']))}**, {clock(seg['start'])} to {clock(seg['end'])}{slow}")
                 ui.table([{"Sentence": x["text"], "Raw score": x["raw_score"]} for x in seg["candidates"]])
     with method:
         p = r["processing"]

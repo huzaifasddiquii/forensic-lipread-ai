@@ -10,6 +10,7 @@ The difference is the part that really comes from the picture. A name can only w
 and it always stays marked as uncertain, because many names look the same on the lips.
 """
 import re
+from collections import Counter
 from functools import lru_cache
 
 import numpy as np
@@ -24,12 +25,14 @@ from pipeline.sounds import looks, spoken
 
 BEAM = 48               # name beginnings that are followed at the same time while spelling
 KEEP, SPELLED = 12, 6   # names that the spelling search returns, and the best of them that are always judged
-FAMILIES, JUDGED = 8, 5 # different first names that get the full search, and those that both decoders judge, each alone and with three surnames
-FIRSTS, SHORT, PAIRS = 50, 20, 250      # first names tried with every surname, single names kept, whole names kept
+FIRSTS, FAMILIES, LASTS = 60, 16, 500   # best first names, those of them that differ on the lips, and surnames that are tried after these
+SHORT, PAIRS, JUDGED = 20, 250, 5       # single names kept, whole names kept, and families that both decoders judge, each alone and with three surnames
 HOPELESS = -3.0         # when even the best name sounds this much worse than the words read, the decoders are not asked
 TAIL = 4                # words after a name that the decoders look at
 MODELS = 0.4            # weight of the two decoders. The sounds have weight 1, because the decoders know English spelling but hardly any names
-MARGIN, MARGIN_SURE, SURE = 12.0, 3.0, 0.3
+# How much better a name must fit than the words read before: where a name is SURE to come, such as after "my name is", and elsewhere.
+# "I am" and "I'm" mostly go on with other words.
+MARGIN, MARGIN_SURE, SURE = 12.0, 3.0, 0.6
 # After these words a name is likely. The number is how likely, as a share of all sentences that go on from here.
 CUES = {"name is": 0.9, "name's": 0.9, "names": 0.3, "i am": 0.05, "i'm": 0.05, "this is": 0.05, "mister": 0.8, "mr": 0.8, "mrs": 0.8, "miss": 0.4,
         "doctor": 0.4, "dr": 0.8, "hello": 0.3, "hi": 0.3, "hey": 0.2, "dear": 0.3, "called": 0.1, "named": 0.7, "meet": 0.1,
@@ -45,15 +48,13 @@ def clean(name):
     return " ".join(re.sub(r"[^A-Za-z' ]", " ", name).split())
 
 
-WEIGHTS = {"Very common": 4.0, "Usual": 1.5, "More": 0.25}
+# How much a name counts before looking at the lips, by the heading it stands below in the lists
+WEIGHTS = {"Very common": 4.0, "Usual": 1.5, "Known": 1.0, "Less common": 0.25, "Rare": 0.03}
 
 
 @lru_cache
 def lists():
-    """(first names, surnames) of all regions and communities, from the two text files in assets/: {name: share of 1}
-
-    Names below "# Very common" count four times, usual spellings below "# Usual" a bit more, and rarer names below "# More" a quarter.
-    """
+    """(first names, surnames) of all regions and communities, from the two text files in assets/: {name: share of 1}"""
     out = []
     for file in ("first_names.txt", "surnames.txt"):
         weight, found = 1.0, {}
@@ -149,20 +150,19 @@ class Finder:
 
     def by_sound(self, place):
         """The names whose sounds fit best at a place: single names, and first names with surnames. {name: pronunciations}"""
-        tables, rest = (self.first, self.last), place.rest.max(0)
-        fits = [table.look(self.units, place.enc) for table in tables]
-        ends = [table.ends(fit, place.blank, place.start) for table, fit in zip(tables, fits)]
-        names = {table.names[i]: spoken(table.names[i]) for table, end, often in zip(tables, ends, self.often)
-                 for i in np.argsort(-(end + rest).max(1) - often)[:SHORT]}
-        pairs = {i: (self.last.ends(fits[1], place.blank, ends[0][i]) + rest).max(1) + self.often[0][i] + self.often[1]
-                 for i in np.argsort(-ends[0].max(1) - self.often[0])[:FIRSTS]}
+        rest, tables = place.rest.max(0), (self.first, self.last)
+        ends = [place.ends(table, self.units) for table in tables]
+        out = {table.names[i]: spoken(table.names[i]) for table, e, often in zip(tables, ends, self.often) for i in np.argsort(-(e + rest).max(1) - often)[:SHORT]}
         first = {}                                              # the best first names that differ on the lips
-        for i in sorted(pairs, key=lambda i: -pairs[i].max()):
-            first.setdefault(looks(spoken(self.first.names[i])[0]), self.first.names[i])
-        # a beat may reach from the first name into the surname, so these are tried again with every surname, as one word
-        whole = {f"{a} {b}": _sounds(f"{a} {b}")[:2] for a in list(first.values())[:FAMILIES] for b in self.last.names}
+        for i in np.argsort(-ends[0].max(1) - self.often[0])[:FIRSTS]:
+            first.setdefault(looks(spoken(self.first.names[i])[0]), i)
+        first = list(first.values())[:FAMILIES]
+        # surnames that fit after any of them. A beat may reach from the first name into the surname, so each pair is then tried as one word
+        after = place.ends(self.last, self.units, (ends[0][first] + self.often[0][first, None]).max(0))
+        last = np.argsort(-(after + rest).max(1) - self.often[1])[:LASTS]
+        whole = {n: _sounds(n)[:2] for n in (f"{self.first.names[i]} {self.last.names[j]}" for i in first for j in last)}
         value = {n: f + cost(n) for n, (f, _) in place.fit(self.units, whole).items()}
-        return names | {n: whole[n] for n in sorted(value, key=lambda n: -value[n])[:PAIRS]}
+        return out | {n: whole[n] for n in sorted(value, key=lambda n: -value[n])[:PAIRS]}
 
     def show(self, name):
         """The usual spelling of a name. Typed names stay as they are."""
@@ -230,10 +230,14 @@ class Place:
         self.after = list(dict.fromkeys(" ".join(r[k:]) for r in rests[:4] for k in range(min(8, len(r) + 1))))
         self.rest = np.array([backward(self.ctc, decoder.avsr_ids(a)) for a in self.after])
 
+    def ends(self, table, units, start=None):
+        """When each name of a table can be finished, (names, pictures + 1). start: when it can begin, if not right after the words before."""
+        return table.ends(table.look(units, self.enc), self.blank, self.start if start is None else start)
+
     def fit(self, units, names):
         """{name: (evidence of the lips, the words after it)} for a few names with their pronunciations."""
         table = NameTable(names)
-        found = (table.ends(table.look(units, self.enc), self.blank, self.start)[:, None] + self.rest[None]).max(2)
+        found = (self.ends(table, units)[:, None] + self.rest[None]).max(2)
         return {n: (float(f.max()), self.after[int(f.argmax())]) for n, f in zip(table.names, found)}
 
     def instead_of(self, after):
@@ -361,9 +365,14 @@ def compare(finder, enc, before, rests, likely, only_typed, text):
     replaced, was = place.instead_of(after[top])
     was += np.log(1 - likely) + MODELS * old
     name, others = finder.show(names[top]), [finder.show(names[i]) for i in order[1:]]
-    others = [n for n in dict.fromkeys(chosen[top][1][:3] + others) if n != name]
+    picked, per_first = [], Counter()                           # two other spellings, then other names, so that one first name does not fill the list
+    for n in dict.fromkeys(chosen[top][1][:3] + others):
+        first = looks(spoken(n.split()[0])[0])
+        if n != name and per_first[first] < 3 and not (len(picked) == 2 and n in chosen[top][1]):
+            picked.append(n)
+            per_first[first] += 1
     return {"before": before, "name": name, "after": after[top], "gain": round(float(np.logaddexp.reduce(score) - was), 2),
-            "others": others[:6], "typed": any(p.lower() in " ".join(finder.expected).lower().split() for p in name.split()),
+            "others": picked[:6], "typed": any(p.lower() in " ".join(finder.expected).lower().split() for p in name.split()),
             "replaced": replaced, "scores": [round(float(score[i] - score[top]), 2) for i in order[1:6]]}
 
 

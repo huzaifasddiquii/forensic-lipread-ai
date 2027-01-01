@@ -4,6 +4,9 @@ The network can only write 5,049 English word pieces. Each piece is one row of w
 network, trained on these rows (training/sound_units.py), learned how the sounds of a piece decide its weights. So it
 can make a new row for sounds that are no English piece, such as "huzaif", and the lips can be compared with it.
 """
+import hashlib
+import os
+
 import numpy as np
 
 import config
@@ -12,6 +15,8 @@ from pipeline.sounds import GROUPS, PHONES
 _VOICE = dict(zip("S Z F V T D K G CH JH SH ZH P B".split(), "Z S V F D T G K JH CH ZH SH B P".split()))
 CHOICES = [(k, start) for k in range(3) for start in (0, 1)]
 FIRST, LAST = 6, 5              # so many sounds from the start and from the end are described by their place
+BATCH = 1024                    # pieces that are made at once. Small enough for the fast memory of the processor
+LONG = 5000                     # longer lists of pieces are kept on the disk
 _ID = {p: i + 1 for i, p in enumerate(PHONES)}
 _ALIKE = np.zeros(len(PHONES) + 1, int)                 # sounds that look alike on the lips share a second number
 for _n, _group in enumerate(("P B M", "F V", "TH DH", "T D N L S Z", "CH JH SH ZH", "K G NG HH Y", "R", "W", "IY IH", "EH EY AE", "AA AH AY",
@@ -63,29 +68,55 @@ def _bend(x):
 
 class SoundUnits:
     def __init__(self, path=None):
-        saved = np.load(path or config.ASSETS / "sound_units.npz")
+        self.source = path or config.ASSETS / "sound_units.npz"
+        saved = np.load(self.source)
         self.w = {k: saved[k].astype(np.float32) for k in saved.files}                          # two networks, one after the other
         for k in ("a0", "b0", "row0", "start0"):
             self.w[k] = self.w[k][:, None]
-        self.known, self.made = {}, np.zeros((0, self.w["row"].shape[2] + 1), np.float32)       # rows that were made before
+        self.known, self.made = {}, []          # {sounds: (number of the array, row)}, and the arrays of rows that were made
 
-    def rows(self, pieces):
+    def make(self, pieces):
         """New rows for the CTC layer, and their starting values. pieces: tuples of sounds.
 
         Lips do not show the voice (s or z, f or v), and a group such as "a" stands for several sounds. So every piece is made
         in several versions that look the same, once as the beginning of a word and once as its middle, and these are averaged.
         So are the two networks: they make different mistakes.
         """
+        w, out = self.w, np.empty((len(pieces), self.w["row"].shape[2] + 1), np.float32)
+        for at in range(0, len(pieces), BATCH):
+            some, seen = pieces[at:at + BATCH], 0
+            for k, start in CHOICES:
+                x = describe([tuple(_version(s, k) for s in p) for p in some], start)
+                seen = seen + _bend(_bend(x @ w["a"] + w["a0"]) @ w["b"] + w["b0"]) / len(CHOICES)
+            # the last layer has no bend, so the versions are averaged before it. That gives the same numbers in less time
+            out[at:at + BATCH] = np.concatenate([seen @ w["row"] + w["row0"], seen @ w["start"] + w["start0"]], 2).mean(0)
+        return out
+
+    def saved(self, pieces):
+        """The rows of a long name list take many seconds. They are always the same, so they are made once and kept next to the models."""
+        key = hashlib.sha256(self.source.read_bytes() + repr((pieces, CHOICES)).encode()).hexdigest()[:16]
+        path = config.WEIGHTS / f"name_rows_{key}.npy"
+        try:
+            return np.load(path, mmap_mode="r")
+        except (OSError, ValueError):           # not made yet, or only half written
+            made, part = self.make(pieces), path.with_suffix(f".{os.getpid()}.npy")
+        try:
+            np.save(part, made)
+            part.replace(path)
+        except OSError:                         # a full or write-protected disk only costs time
+            part.unlink(missing_ok=True)
+        return made
+
+    def rows(self, pieces):
         new = [p for p in dict.fromkeys(pieces) if p not in self.known]
         if new:
-            w, total = self.w, 0
-            for k, start in CHOICES:
-                x = describe([tuple(_version(s, k) for s in p) for p in new], start)
-                x = _bend(_bend(x @ w["a"] + w["a0"]) @ w["b"] + w["b0"])
-                total = total + np.concatenate([x @ w["row"] + w["row0"], x @ w["start"] + w["start0"]], 2).mean(0)
-            self.known.update({p: len(self.known) + i for i, p in enumerate(new)})
-            self.made = np.vstack([self.made, total / len(CHOICES)])
-        return self.made[[self.known[p] for p in pieces]]
+            self.known.update({p: (len(self.made), i) for i, p in enumerate(new)})
+            self.made.append(self.saved(new) if len(new) > LONG else self.make(new))
+        which, row = np.array([self.known[p] for p in pieces]).T
+        out = np.empty((len(pieces), self.made[0].shape[1]), np.float32)
+        for i in np.unique(which):
+            out[which == i] = self.made[i][row[which == i]]
+        return out
 
     def look(self, seen, rows):
         """Log-probability of every new unit in every picture, (units, pictures), averaged over both views."""

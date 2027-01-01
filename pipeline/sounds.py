@@ -17,13 +17,13 @@ SOUNDS = PHONES + list(GROUPS)          # everything a pronunciation can be made
 
 # Longest match first.
 RULES = [
-    ("tch", "CH"), ("chh", "CH"), ("sch", "SH"), ("sh", "SH"), ("ch", "CH"), ("zh", "ZH"), ("kh", "K"), ("gh", "G"), ("jh", "JH"),
+    ("tch", "CH"), ("chh", "CH"), ("sch", "SH"), ("sh", "SH"), ("ch", "CH"), ("ksh", "K SH"), ("^zh", "ZH"), ("zh", "L"), ("kh", "K"), ("gh", "G"), ("jh", "JH"),
     ("bh", "B"), ("dh", "D"), ("th", "th"), ("ph", "F"), ("ck", "K"), ("ks", "K S"), ("x", "K S"), ("ng$", "NG"), ("ngh$", "NG"),
-    ("ique$", "IY K"), ("qu(?=[aeio])", "K"), ("q", "K"), ("a[ai][iy]", "ai"), ("a[iy]", "ai"), ("ei", "ai"), ("ey$", "IY"), ("ey", "ai"),
+    ("ique$", "IY K"), ("ose$", "OW S"), ("qu(?=[aeio])", "K"), ("q", "K"), ("a[ai][iy]", "ai"), ("a[iy]", "ai"), ("ei", "ai"), ("ey$", "IY"), ("ey", "ai"),
     ("a[uw](?![aeiou])", "au"), ("ow(?![aeiou])", "au"), ("ou", "u"), ("oo", "UW"), ("ee", "IY"), ("ie$", "IY"), ("ii", "IY"), ("uu", "UW"),
     ("aa", "AA"), ("oh$", "OW"), ("ah$", "a"), ("eh$", "EY"), ("ia", "IY a"), ("iy", "IY Y"), ("a$", "a"), ("a", "a"), ("e$", "e"), ("e", "e"),
     ("i$", "IY"), ("i", "IH"), ("o", "OW"), ("u$", "UW"), ("u", "u"), ("y$", "IY"), ("y(?=[aeiou])", "Y"), ("y", "IY"), ("[vw]", "v"),
-    ("c(?=[ei])", "S"), ("c", "K"), ("j", "JH"), ("b", "B"), ("d", "D"), ("f", "F"), ("g", "G"), ("h", "HH"), ("k", "K"), ("l", "L"),
+    ("c(?=[eiy])", "S"), ("c", "K"), ("j", "JH"), ("b", "B"), ("d", "D"), ("f", "F"), ("g", "G"), ("h", "HH"), ("k", "K"), ("l", "L"),
     ("m", "M"), ("n", "N"), ("p", "P"), ("r", "R"), ("s", "S"), ("t", "T"), ("z", "Z"),
 ]
 _RULES = [(re.compile(a), tuple(b.split())) for a, b in RULES]
@@ -55,7 +55,11 @@ def by_rule(word):
 @lru_cache(maxsize=20000)
 def spoken(word):
     """Pronunciations of one word as tuples of sounds."""
-    return _known().get(word.lower()) or [by_rule(word)]
+    known = _known().get(word.lower())
+    if known:
+        return known
+    ways = [by_rule(word)]                                          # Phule with an f or a p, Chougle like "shoe" or like "how"
+    return ways + [by_rule(word.lower().replace(a, b)) for a, b in (("ph", "p"), ("ou", "au")) if a in word.lower()]
 
 
 def pieces(name):

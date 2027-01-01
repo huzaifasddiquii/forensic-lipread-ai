@@ -1,23 +1,24 @@
-<!-- Opening animation: a silent film, and the subtitles that this app is about. The waves follow real movement, how far a mouth was open
-     in each picture, measured by this app on a clip of CREMA-D (Open Database License). Each word appears when it was said. -->
+<!-- Opening scene: a silent film, and the subtitles that this app is about. A face made of light says one sentence without a sound.
+     Its shape is the average of 26 people, so it is nobody. Its movement is real, measured by this app on a clip of CREMA-D
+     (Open Database License), and each word appears when it was said. -->
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <style>
   @import url("https://fonts.googleapis.com/css2?family=Figtree:wght@600&display=swap");
   html, body { margin: 0; background: transparent; }
-  .film { position: relative; height: 540px; border-radius: 22px; overflow: hidden; isolation: isolate;
-    background: radial-gradient(85% 70% at 92% 92%, #ffb066 0%, #f0793ab8 30%, #c24a1f59 56%, transparent 78%), radial-gradient(85% 70% at 6% 0%, #27a9b0 0%, #14808aa6 38%, transparent 74%),
-      linear-gradient(in oklab 155deg, #07343c, #0a2b35 45%, #3b2b30 74%, #7c3b22); }
+  .film { position: relative; height: 560px; border-radius: 22px; overflow: hidden; isolation: isolate; background:
+    radial-gradient(75% 60% at 100% 78%, #ff9d55cc 0%, #d2592a80 38%, transparent 74%), radial-gradient(75% 65% at 0% 12%, #1fa3ab 0%, #117884a6 40%, transparent 76%),
+    linear-gradient(in oklab 150deg, #06323a, #06212a 46%, #2a2029 78%, #6b3420); }
   canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
-  .film::after { content: ""; position: absolute; inset: 0; background: radial-gradient(120% 100% at 50% 42%, transparent 60%, #02090b80 100%), linear-gradient(transparent 58%, #02090b66); }
+  .film::after { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent 62%, #02090bb3 96%); }
   .mute { position: absolute; z-index: 2; left: 20px; top: 18px; display: flex; align-items: center; gap: 8px; color: #ffffffd9; font: 600 14px Figtree, system-ui, sans-serif; }
-  .sub { position: absolute; z-index: 2; left: 20px; right: 20px; bottom: 40px; margin: 0; text-align: center; text-wrap: balance; color: #fff;
-    font: 600 clamp(22px, 5.6vw, 30px)/1.3 Figtree, system-ui, sans-serif; text-shadow: 0 1px 2px #000a, 0 2px 18px #0008; transition: opacity .6s; }
+  .sub { position: absolute; z-index: 2; left: 20px; right: 20px; bottom: 30px; margin: 0; text-align: center; text-wrap: balance; color: #fff;
+    font: 600 clamp(21px, 5.4vw, 29px)/1.3 Figtree, system-ui, sans-serif; text-shadow: 0 1px 2px #000a, 0 2px 18px #0008; transition: opacity .6s; }
   .sub.gone { opacity: 0; }
   .sub span { display: inline-block; margin: 0 .14em; opacity: 0; filter: blur(7px); transition: opacity .3s ease-out, filter .3s ease-out; }
   .sub span.on { opacity: 1; filter: none; }
-  @media (max-width: 420px) { .film { height: 300px; border-radius: 18px; } .sub { bottom: 24px; } }
+  @media (max-width: 420px) { .film { height: 420px; border-radius: 18px; } .sub { bottom: 22px; } }
 </style>
-<div class="film" role="img" aria-label="A silent film scene. Waves follow the movement of a mouth, and subtitles appear word by word">
+<div class="film" role="img" aria-label="A silent film scene. A face made of light speaks, and subtitles appear word by word">
   <canvas id="c"></canvas>
   <div class="mute"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4zM22 9l-6 6M16 9l6 6"/></svg>No sound</div>
   <p class="sub" id="words"></p>
@@ -26,14 +27,19 @@
 const D = __DATA__, still = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const c = document.getElementById("c"), pen = c.getContext("2d"), line = document.getElementById("words");
 const spans = D.words.map(([w]) => { const s = document.createElement("span"); s.textContent = w; line.append(s, " "); return s; });
-const SPEECH = D.opening.length / D.fps, HOLD = 1.5, REST = 1.1, ROUND = SPEECH + HOLD + REST, STRANDS = 34, SPREAD = .5;      // seconds; SPREAD: from the middle to the edge
+const SPEECH = D.opening.length / D.fps, HOLD = 1.6, REST = 1.2, ROUND = SPEECH + HOLD + REST, BEGIN = .7, STRANDS = 26;       // seconds
+
+// the face: points at rest, a few movements that are added to them, and the triangles between the points
+const bytes = s => Uint8Array.from(atob(s), x => x.charCodeAt(0)).buffer;
+const unpack = (s, size) => Float32Array.from(new Int16Array(bytes(s)), v => v / 32767 * size);
+const REST_AT = unpack(D.rest, D.scale[0]), SHAPES = unpack(D.shapes, D.scale[1]), MOVES = unpack(D.moves, D.scale[2]), MESH = new Uint16Array(bytes(D.mesh)), N = REST_AT.length;
+const at = new Float32Array(N), seen = new Float32Array(N), normal = new Float32Array(N);
 
 // lights out of focus: x, y, size, warmth, speed
-const LIGHTS = [[.12, .3, .16, 0, .7], [.26, .16, .09, 0, 1.1], [.2, .66, .11, .15, .8], [.4, .24, .13, .3, .9], [.52, .7, .08, .6, 1.2], [.63, .2, .07, .7, 1],
-  [.72, .42, .15, .85, .6], [.86, .24, .1, .9, 1.1], [.9, .62, .19, 1, .7], [.78, .78, .1, 1, .9], [.36, .52, .06, .3, 1.3], [.06, .86, .13, .05, .8]];
-const mix = (a, b, m) => a.map((v, i) => Math.round(v + (b[i] - v) * m));
+const LIGHTS = [[.1, .3, .17, 0, .7], [.27, .1, .09, 0, 1.1], [.12, .66, .11, .15, .8], [.86, .12, .08, .8, .9], [.72, .06, .06, .6, 1.2], [.93, .4, .16, .9, .6], [.84, .72, .12, 1, .9], [.05, .88, .13, .05, .8], [.97, .9, .15, 1, .7]];
+const mix = (a, b, m) => a.map((v, i) => v + (b[i] - v) * m);
 const discs = LIGHTS.map(([, , , warm]) => {                                                       // each light is painted once and then only moved
-  const d = document.createElement("canvas"), p = d.getContext("2d"), rgb = mix([92, 214, 214], [255, 174, 104], warm).join(); d.width = d.height = 200;
+  const d = document.createElement("canvas"), p = d.getContext("2d"), rgb = mix([92, 214, 214], [255, 174, 104], warm).map(Math.round).join(); d.width = d.height = 200;
   const g = p.createRadialGradient(100, 100, 0, 100, 100, 100);
   g.addColorStop(0, `rgba(${rgb},.5)`); g.addColorStop(.82, `rgba(${rgb},.62)`); g.addColorStop(.93, `rgba(${rgb},.9)`); g.addColorStop(1, `rgba(${rgb},0)`);
   p.fillStyle = g; p.fillRect(0, 0, 200, 200); return d;
@@ -43,13 +49,59 @@ let W = 0, H = 0, paint;
 function size() {
   const r = Math.min(2, devicePixelRatio || 1); W = c.clientWidth; H = c.clientHeight; c.width = W * r; c.height = H * r; pen.setTransform(r, 0, 0, r, 0, 0);
   paint = pen.createLinearGradient(0, 0, W, 0);
-  [[0, "#6fe3e0"], [.35, "#c9efe2"], [.6, "#ffe6c4"], [1, "#ffad66"]].forEach(([at, color]) => paint.addColorStop(at, color));
+  [[0, "#6fe3e0"], [.35, "#c9efe2"], [.65, "#ffe6c4"], [1, "#ffad66"]].forEach(([x, color]) => paint.addColorStop(x, color));
 }
-function open(t) {                                                                                 // how far the mouth is open, 0 to 1
-  const f = t * D.fps, a = Math.floor(f), get = i => D.opening[i] ?? 0;
-  if (t < 0) return 0;
-  if (t > SPEECH) return D.opening.at(-1) * Math.max(0, 1 - (t - SPEECH) / .5);
-  return get(a) + ((get(a + 1) || get(a)) - get(a)) * (f - a);
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v)), ease = v => v * v * (3 - 2 * v);
+function moment(t) {                                                                               // [picture, share of the movement]: the mouth closes softly before and after
+  return [clamp(t * D.fps, 0, D.opening.length - 1.001), ease(clamp(t / .25 + 1, 0, 1)) * ease(clamp(1 - (t - SPEECH) / .4, 0, 1))];
+}
+function open(t) { const [f, share] = moment(t), a = Math.floor(f); return (D.opening[a] + (D.opening[a + 1] - D.opening[a]) * (f - a)) * share; }
+
+function face(now, t) {
+  const [f, share] = moment(t), a = Math.floor(f), m = f - a, k = D.parts;
+  at.set(REST_AT);
+  for (let j = 0; j < k; j++) {
+    const w = (MOVES[a * k + j] * (1 - m) + MOVES[(a + 1) * k + j] * m) * share, from = j * N;
+    for (let i = 0; i < N; i++) at[i] += SHAPES[from + i] * w;
+  }
+  const yaw = Math.sin(now * .37) * .42, tip = Math.sin(now * .29 + 1) * .07 + .03, cy = Math.cos(yaw), sy = Math.sin(yaw), cx = Math.cos(tip), sx = Math.sin(tip);
+  const big = Math.min(H * .66, W * .98), X = W / 2, Y = H * .4;
+  for (let i = 0; i < N; i += 3) {
+    const x = at[i], y = at[i + 1] - .13, z = at[i + 2] + .12, x1 = x * cy + z * sy, z1 = z * cy - x * sy, y1 = y * cx - z1 * sx, z2 = z1 * cx + y * sx, far = 2.6 / (2.6 + z2);
+    seen[i] = X + x1 * big * far; seen[i + 1] = Y + y1 * big * far; seen[i + 2] = z2;
+  }
+  normal.fill(0);
+  const tris = [];
+  for (let q = 0; q < MESH.length; q += 3) {
+    const [i, j, l] = [MESH[q] * 3, MESH[q + 1] * 3, MESH[q + 2] * 3];
+    const ux = seen[j] - seen[i], uy = seen[j + 1] - seen[i + 1], uz = (seen[j + 2] - seen[i + 2]) * big, vx = seen[l] - seen[i], vy = seen[l + 1] - seen[i + 1], vz = (seen[l + 2] - seen[i + 2]) * big;
+    let nx = uy * vz - uz * vy, ny = uz * vx - ux * vz, nz = ux * vy - uy * vx; const long = Math.hypot(nx, ny, nz) || 1, turn = nz > 0 ? -1 : 1;
+    nx *= turn / long; ny *= turn / long; nz *= turn / long;                                       // towards the viewer
+    tris.push([(seen[i + 2] + seen[j + 2] + seen[l + 2]) / 3, i, j, l, nx, ny, nz]);
+  }
+  pen.globalCompositeOperation = "source-over"; pen.globalAlpha = 1;
+  tris.sort((p, q) => q[0] - p[0]);
+  for (const [, i, j, l, nx, ny, nz] of tris) {                                                    // teal light from the left, warm light from the right, a little from above
+    const cool = Math.max(0, -nx * .9 - ny * .15 - nz * .2) ** 1.7, warm = 1.15 * Math.max(0, nx * .95 - nz * .24) ** 1.5, top = .26 + Math.max(0, -ny * .5 - nz * .62) ** 2,
+      front = clamp(-nz * 1.7, 0, 1) * clamp((Math.min(at[i + 1], at[j + 1], at[l + 1]) + .36) * 9, .12, 1);                             // the forehead fades out
+    const color = `${70 * cool + 255 * warm + 120 * top | 0},${226 * cool + 158 * warm + 178 * top | 0},${226 * cool + 88 * warm + 186 * top | 0}`, light = Math.min(1, cool + warm + .55 * top);
+    pen.beginPath(); pen.moveTo(seen[i], seen[i + 1]); pen.lineTo(seen[j], seen[j + 1]); pen.lineTo(seen[l], seen[l + 1]); pen.closePath();
+    pen.fillStyle = `rgba(6,24,31,${.42 * front})`; pen.fill();
+    pen.fillStyle = `rgba(${color},${.42 * light * front})`; pen.fill();
+    pen.strokeStyle = `rgba(${color},${(.1 + .5 * light) * front})`; pen.lineWidth = .8; pen.stroke();
+  }
+  pen.globalCompositeOperation = "lighter";
+  [[33, 133, 159, 145, "120,240,236"], [362, 263, 386, 374, "255,206,150"]].forEach(([p, q, up, low, color]) => {                       // a glow for each eye
+    const x = (seen[p * 3] + seen[q * 3]) / 2, y = (seen[up * 3 + 1] + seen[low * 3 + 1]) / 2, r = big * .03, g = pen.createRadialGradient(x, y, 0, x, y, r);
+    g.addColorStop(0, "rgba(255,255,255,.95)"); g.addColorStop(.22, `rgba(${color},.85)`); g.addColorStop(.5, `rgba(${color},.22)`); g.addColorStop(1, `rgba(${color},0)`);
+    pen.fillStyle = g; pen.beginPath(); pen.arc(x, y, r, 0, 7); pen.fill();
+  });
+  for (let i = 0; i < N; i += 3) {                                                                 // a spark on every measured point, brighter where the face moves
+    const moved = Math.min(1, Math.hypot(at[i] - REST_AT[i], at[i + 1] - REST_AT[i + 1]) * 34), side = clamp((seen[i] - X) / (big * .42), -1, 1), near = clamp(.5 - seen[i + 2] * 1.6, .15, 1);
+    pen.globalAlpha = near * (.42 + .58 * moved); pen.fillStyle = side < 0 ? "#a8fbf6" : "#ffd9a8";
+    const r = .8 + .5 * near + 1.1 * moved; pen.beginPath(); pen.arc(seen[i], seen[i + 1], r, 0, 7); pen.fill();
+  }
+  pen.globalAlpha = 1;
 }
 function draw(now, t) {
   pen.clearRect(0, 0, W, H); pen.globalCompositeOperation = "screen";
@@ -58,26 +110,25 @@ function draw(now, t) {
     pen.drawImage(discs[i], x * W + Math.sin(now * .11 * v + i) * 22 - r, y * H + Math.cos(now * .09 * v + i * 1.7) * 16 - r, 2 * r, 2 * r);
   });
   pen.strokeStyle = paint; pen.lineWidth = 1.1;
-  for (let s = 0; s < STRANDS; s++) {
-    const q = s / (STRANDS - 1) * 2 - 1; pen.globalAlpha = .16 + .34 * (1 - q * q); pen.beginPath();
+  for (let s = 0; s < STRANDS; s++) {                                                              // what is said travels outwards as a wave of light
+    const q = s / (STRANDS - 1) * 2 - 1; pen.globalAlpha = .12 + .3 * (1 - q * q); pen.beginPath();
     for (let x = 0; x <= W + 6; x += 6) {
-      const u = x / W, away = Math.sqrt((u - .5) ** 2 * 4 + .02), edge = Math.sin(Math.PI * Math.min(1, Math.max(0, u))) ** .8;
-      const swell = open(t - away * SPREAD) * (1 - .45 * away), tall = H * (.035 + .2 * swell) * edge;
-      const y = H * .45 + tall * (Math.sin(u * 7 + now * .8 + q * 1.5) * .62 + Math.sin(u * 13 - now * .6 + q * 2.6) * .38) + q * tall * .55 + Math.sin(u * 3 + now * .35) * H * .02;
+      const u = x / W, away = Math.sqrt((u - .5) ** 2 * 4 + .02), swell = open(t - away * .45), tall = H * (.02 + .13 * swell) * (.35 + .65 * Math.min(1, away * 1.3));
+      const y = H * .6 + tall * (Math.sin(u * 7 + now * .8 + q * 1.5) * .62 + Math.sin(u * 13 - now * .6 + q * 2.6) * .38) + q * tall * .55 + Math.sin(u * 3 + now * .35) * H * .015;
       x ? pen.lineTo(x, y) : pen.moveTo(x, y);
     }
     pen.stroke();
   }
-  pen.globalAlpha = 1;
+  face(now, t);
 }
-size(); addEventListener("resize", () => { size(); if (still) draw(2, .84); });
-if (still) { draw(2, .84); spans.forEach(s => s.classList.add("on")); }
+size(); addEventListener("resize", () => { size(); if (still) draw(1.6, .84); });
+if (still) { draw(1.6, .84); spans.forEach(s => s.classList.add("on")); }
 else {
   const begin = performance.now();
   (function loop(ms) {
-    const now = Math.max(0, ms - begin) / 1000, t = now % ROUND - .3;
-    draw(now, t); line.classList.toggle("gone", t > SPEECH + HOLD - .3);
-    const over = t < 0 || t > SPEECH + HOLD + .4; spans.forEach((s, i) => s.classList.toggle("on", !over && t * D.fps >= D.words[i][1]));
+    const now = Math.max(0, ms - begin) / 1000, t = now % ROUND - BEGIN;
+    draw(now, t); line.classList.toggle("gone", t > SPEECH + HOLD - .5);
+    const over = t < 0 || t > SPEECH + HOLD + .3; spans.forEach((s, i) => s.classList.toggle("on", !over && t * D.fps >= D.words[i][1]));
     requestAnimationFrame(loop);
   })(begin);
 }

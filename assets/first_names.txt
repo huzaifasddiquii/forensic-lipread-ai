@@ -1,73 +1,388 @@
-# First names of people, all regions and communities. The app never says anything about where a name comes from.
-# Very common names, chosen from general knowledge
-Amit Rahul Rohit Raj Ravi Sanjay Vijay Ajay Anil Sunil Suresh Ramesh Rajesh Mahesh Mukesh Dinesh Ganesh Manoj Deepak Vikas Vikram Ashok
-Arjun Aditya Karan Nikhil Akash Abhishek Ankit Gaurav Harsh Sachin Santosh Prakash Vishal Vivek Varun Yash Aryan Krishna Kiran Rohan Priya Pooja
-Neha Anjali Kavita Sunita Anita Rekha Geeta Seema Sneha Shreya Riya Divya Nisha Ritu Swati Jyoti Lakshmi Aarti Asha Meena Sarita Kajal
-Komal Shweta Pallavi Ananya Mohammed Muhammad Ahmed Ali Imran Salman Irfan Faisal Arif Asif Aamir Bilal Hamza Hasan Hussain Ibrahim Yusuf Omar
-Umar Zaid Danish Farhan Faizan Sameer Shahid Aisha Fatima Zainab Sana Saba Shabana Rukhsar Nazia Ayesha John James David Michael Robert William
-Joseph Thomas Daniel Paul Mark George Kevin Brian Peter Mary Maria Jennifer Sarah Jessica Elizabeth Emily Emma Olivia Anna Lisa Linda Susan
-Laura Harpreet Gurpreet Manpreet Simran Jaspreet
-# Usual spellings. Where several spellings or names look the same on the lips, these are shown first
-Aakash Aarav Aayush Abhijit Akhil Aman Amar Anup Arnav Arun Dhiraj Gautam Hrithik Ishaan Jay Karan Kartik Kaushik Kiran Lakshman Naveen Neil
-Neeraj Omkar Pawan Pradeep Pratik Praveen Puneet Rajeev Rahman Ravi Rohan Sameer Satish Saurabh Sumit Vicky Aisha Jaya Gauri Gayatri Geeta Hema
-Isha Karina Kavita Khushi Lakshmi Leela Megha Neeta Preeti Rakhi Rani Sara Sheetal Sonia Tanya Uma Usha Vidya Abid Adil Aamir Haris
-Asim Atif Ahmad Hasan Ali Anis Arman Asad Faisal Farooq Hadi Hafiz Huzaifa Hussain Iqbal Jafar Jamil Junaid Kaleem Mahmood Mohammed Muhammad
-Mohsin Nabil Nasir Numan Umar Umer Osama Rahil Rehan Reza Sadiq Saeed Salim Shoaib Sohail Zohaib Suleman Tauseef Yasin Yunus Yusuf Zaid
-Zayan Ziya Aliya Amina Farida Hana Hina Inaya Khadija Muskan Ruqaiya Saira Yasmin Zeba Alan Anthony Benny Brandon Brian Kevin Carl Christopher
-Christy Daryl Dennis Derek Dylan Eric Evan Fred Jeffrey Glenn Greg Jack Jesse Joe John Jonathan Leslie Louis Mark Matthew Michael Nicholas
-Barry Sean Steven Stuart Terrence Terry Tony Taylor Ada Alicia Amy Anne Anna Eva Betty Carol Chelsea Christina Christine Claire Crystal Helena
-Erica Gabriela Irene Jane Jean Joan Judy Kathleen Kathy Kelly Kimberly Lena Lydia Linda Lynn Megan Michelle Nicole Rachel Selina Shelly Sophia
-Stacy Stephanie Tammy Teresa Tracy Manjit Rupinder Gary Dave Hailey Laurie Lee Lindsay Ricky Sherry
-# Hindu, Jain, Buddhist and regional Indian names, men
-Aakash Aarav Aarush Aayush Abhay Abhijeet Abhijit Abhilash Abhinav Abhishek Adarsh Aditya Advait Agastya Ajay Ajinkya Ajit Akash Akhil Akshat Akshay Alok Aman Amar Ambarish Amey Amit Amitabh Amol Amrit Anand Anant Aniket Anil Anirudh Aniruddha Anish Ankit Ankur Ankush Anoop Anshul Anshuman Anuj Anup Anupam Anurag Arav Arjun Arnav Arun Arvind Aryan Ashish Ashok Ashutosh Ashwin Atharva Atul Avinash Ayaan Ayush Badal Bala Balaji Balram Bhairav Bharat Bhargav Bhaskar Bhavesh Bhavin Bhavya Bhupendra Bhushan Bipin Brijesh Chaitanya Chandan Chandra Chandrakant Chandrashekhar Chetan Chinmay Chirag Daksh Darshan Dattatray Deepak Deven Devansh Devendra Devesh Dhananjay Dhanush Dharmendra Dharmesh Dhaval Dheeraj Dhiraj Dhruv Digvijay Dilip Dinesh Divyansh Durgesh Eknath Eshan Gagan Gajanan Ganesh Gaurav Gautam Gautham Girish Gokul Gopal Gopinath Govind Gulshan Hardik Hari Harish Harsh Harsha Harshad Harshal Harshit Harshvardhan Hemant Hiren Hitesh Hrithik Indrajit Ishaan Ishan Jagdish Jatin Jay Jayant Jayesh Jignesh Jitendra Jitesh Kailash Kalpesh Kamal Kamlesh Kanhaiya Kapil Karan Karthik Kartik Kaushal Kaushik Keshav Ketan Keyur Kiran Kishan Kishore Krish Krishna Krunal Kshitij Kuldeep Kunal Kush Lakshman Lakshya Lalit Laxman Lokesh Madan Madhav Madhukar Mahadev Mahendra Mahesh Makarand Manan Mandar Mangesh Manish Manohar Manoj Manu Mayank Mayur Mihir Milind Mitesh Mithun Mohan Mohit Mukesh Mukul Murali Nachiket Nagesh Nakul Naman Nandan Narayan Narendra Naresh Navin Neel Neeraj Nihal Nihar Nikhil Nikunj Nilesh Nimesh Niraj Niranjan Nishant Nitesh Nitin Omkar Onkar Pankaj Parag Paras Parth Pavan Pawan Piyush Prabhakar Prabhu Pradeep Pradip Pradyumna Praful Prakash Pramod Pranav Pranay Prasad Prasanna Prashant Prateek Pratham Pratik Pravin Praveen Prem Prithvi Pritam Priyansh Pruthvi Punit Puneet Purushottam Pushkar Raghav Raghu Raghunath Rahul Raj Rajan Rajat Rajeev Rajendra Rajesh Rajiv Rajkumar Raju Rakesh Rakshit Ram Raman Ramakant Ramakrishna Ramesh Ranbir Ranjan Ranjit Ranveer Ravi Ravindra Reyansh Ritesh Ritik Rishabh Rishi Rohan Rohit Ronak Rudra Rupesh Rushikesh Rutvik Sachin Sagar Sahil Sai Saket Samar Sameer Samir Samarth Sandeep Sandesh Sanjay Sanjeev Sanket Santosh Sarang Sarthak Satish Satyajit Satyam Saurabh Shailendra Shailesh Shankar Shantanu Sharad Shashank Shashi Shaunak Shekhar Shiva Shivam Shivansh Shiv Shravan Shreyas Shridhar Shrikant Shubham Shubhankar Shyam Siddharth Siddhesh Siddhant Soham Somnath Sonu Sourabh Sourav Sri Sridhar Srikanth Srinivas Subhash Subodh Sudarshan Sudhakar Sudhir Suhas Sujay Sujit Sumeet Sumit Sundar Sunil Suraj Suresh Surendra Surya Sushant Sushil Swapnil Tanay Tanmay Tarun Tejas Tushar Uday Ujjwal Umesh Utkarsh Vaibhav Varad Varun Vasant Ved Vedant Venkat Venkatesh Vibhav Vicky Vidyut Vignesh Vihaan Vijay Vikas Vikram Vikrant Vinay Vineet Vinod Vipin Vipul Viraj Virat Virendra Vishal Vishnu Vishwajeet Vishwas Vivaan Vivek Yash Yashwant Yogesh Yug Yuvraj
-# women
-Aaradhya Aarohi Aarti Aashi Aditi Aishwarya Akanksha Akshata Akshita Alia Alka Amisha Amrita Amruta Anagha Anamika Ananya Anika Anisha Anita Anjali Anju Ankita Anushka Anuradha Anvi Apeksha Aparna Apoorva Archana Arohi Arpita Aruna Arushi Asha Ashwini Avni Bhagyashree Bharati Bhavana Bhavna Bhumika Bindu Chandni Charu Chhaya Chitra Daksha Damini Darshana Deepa Deepali Deepika Devika Diksha Dimple Dipti Divya Diya Durga Ekta Esha Falguni Gargi Gauri Gayatri Geeta Geetanjali Gita Hansa Harini Harshada Hema Hemangi Hemlata Hetal Indira Indu Isha Ishita Ishwari Jagruti Janhavi Jaya Jayashree Jhanvi Jyoti Jyotsna Kajal Kalpana Kalyani Kamala Kamini Kanchan Kareena Karishma Karuna Kashish Katrina Kavita Kavya Keerthi Ketaki Khushboo Khushi Kiara Kinjal Kirti Komal Kriti Kritika Kumari Kusum Lakshmi Lalita Lata Lavanya Laxmi Leela Madhavi Madhu Madhura Madhuri Mahima Maitri Malati Malini Mamta Manali Manasi Manisha Manjiri Manju Manjula Mansi Maya Mayuri Medha Meena Meenakshi Meera Megha Meghana Minal Mitali Mohini Monika Mrunal Mukta Namrata Nanda Nandini Nandita Neelam Neeta Neha Nidhi Nikita Nilima Nirmala Nisha Nishi Nita Nitya Niyati Pallavi Parul Parvati Pavitra Payal Pooja Poonam Prachi Pragati Pragya Prajakta Pranali Pranita Pranjal Pratibha Pratiksha Preeti Prerna Priti Priya Priyanka Purnima Purva Pushpa Radha Radhika Ragini Rajani Rajeshwari Rajshree Rakhi Rama Ranjana Rani Rashmi Rekha Renu Renuka Reshma Revati Riddhi Rina Rinku Rishika Ritu Riya Roopa Ruchi Ruchika Ruhi Rupali Rutuja Sadhana Sai Saanvi Sakshi Saloni Samiksha Samruddhi Sandhya Sangeeta Sanika Sanjana Sanskruti Sapna Sara Sarika Sarita Saroj Sarojini Saraswati Savita Seema Shalini Shanti Sharda Sharmila Sheela Sheetal Shilpa Shital Shivani Shobha Shraddha Shreya Shrishti Shruti Shubhangi Shweta Siddhi Simran Sita Smita Smriti Sneha Snehal Sonal Sonali Sonam Sonia Srishti Sridevi Sucheta Sudha Sujata Suman Sumitra Sunanda Sunita Supriya Surabhi Surekha Sushma Swara Swapna Swati Tanaya Tanisha Tanuja Tanvi Tanya Tara Tejal Tejaswini Trisha Trupti Tulsi Uma Unnati Urmila Urvashi Usha Vaidehi Vaishali Vaishnavi Vandana Vani Varsha Vasudha Vedika Veena Vidhya Vidya Vimala Vinita Vrinda Vrushali Yamini Yashoda Yogita Zara
-# Muslim names
-Aabid Aadil Aamir Aaqib Aariz Aasim Aatif Abbas Abdul Abdullah Abdur Abid Abrar Absar Abu Abubakar Adeel Adil Adnan Afaan Afaq Afjal Aftab Afzal Ahad Ahmad Ahmed Ahsan Aijaz Ajmal Akbar Akhtar Akram Alam Ali Altaf Amaan Amin Amir Ammar Anas Anees Anis Ansar Anwar Aqeel Arbaaz Arfaat Arham Arif Armaan Arman Arsalan Arshad Asad Asghar Ashfaq Ashraf Asif Asim Aslam Atif Atiq Aurangzeb Awais Ayaan Ayaz Ayub Azaan Azad Azam Azeem Azhar Aziz Babar Badar Bakhtiyar Bashir Basit Bilal Burhan Danish Daniyal Danyal Dawood Dilawar Dilshad Ehsan Ehtesham Fahad Fahim Faisal Faiz Faizal Faizan Fakhruddin Farhan Farid Farooq Farrukh Fardeen Fawad Fayaz Fazal Feroz Firoz Furqan Ghalib Ghazi Ghulam Gulzar Habib Hadi Haider Hafeez Hafiz Hakim Hamid Hammad Hamza Hanif Haris Haroon Hasan Hashim Hassan Hassaan Hidayat Hilal Hisham Hozefa Humayun Husain Hussain Huzaif Huzaifa Huzefa Ibad Ibrahim Idris Iftikhar Ihsan Ikram Ilyas Imad Imran Imtiyaz Inam Inayat Inzamam Iqbal Irfan Irshad Ishaq Ishtiyaq Ismail Izhaan Jabbar Jaffar Jafar Jalal Jamal Jameel Jamil Jamshed Jasim Javed Jawad Jibran Juned Junaid Kabir Kaif Kaleem Kalim Kamran Karim Kashan Kashif Khalid Khalil Khizar Khurram Khurshid Laiq Latif Liaquat Luqman Maaz Mahboob Mahdi Mahmood Majid Mansoor Maqbool Maqsood Maroof Masood Mateen Maulana Mazhar Mehboob Mehdi Mehmood Mikail Minhaj Mirza Mohammad Mohammed Mohd Mohsin Moin Moinuddin Mubarak Mubeen Mudassir Muhammad Muhsin Mujahid Mujeeb Mukhtar Munawar Muneeb Munir Murtaza Musa Mushtaq Mustafa Mustaqeem Muzammil Nabeel Nabil Nadeem Naeem Najeeb Nasir Naseer Nauman Naushad Naved Naveed Nawaz Nazim Nihal Nizam Nizamuddin Noman Noor Numan Obaid Omar Omer Osama Owais Parvez Qadir Qasim Qutub Rafi Rafiq Raheel Rahil Rahim Rahman Raees Rais Rashid Rauf Raza Razi Rehan Rehman Reza Rizwan Riyaz Rumaan Saad Saadiq Sabir Sadiq Saeed Safdar Safwan Saif Saifuddin Saifullah Sajid Sajjad Salahuddin Saleem Salim Salman Sameer Saqib Sarfaraz Sarfraz Sarim Sayed Shaan Shabbir Shadab Shafiq Shahbaz Shahid Shahnawaz Shahrukh Shahzad Shaikh Shakeel Shakir Shamim Shams Shariq Sharif Shaukat Shayan Shehzad Shoaib Shuaib Siddique Siraj Sohail Sohaib Subhan Sufiyan Suhail Sulaiman Suleman Sultan Taha Tahir Talha Tanveer Tariq Taufiq Tauseef Tayyab Tousif Umair Umar Umer Usama Usman Uzair Wahab Wahid Wajid Wakeel Waleed Waqar Waqas Wasim Yahya Yaqoob Yaseen Yasin Yasir Younus Yousuf Yunus Yusuf Zaeem Zafar Zahid Zaid Zain Zakaria Zakir Zaheer Zameer Zayan Zayd Zeeshan Zohaib Zubair Zuhair Zulfiqar Ziyad Ziyaad Ziya
-Aafiya Aaisha Aaliya Aaliyah Abida Adeeba Afreen Afroz Afsana Afsha Afsheen Aiman Aisha Alfiya Aliya Aleena Ameena Amina Amira Ammara Anam Anjum Aqsa Areeba Arfa Arisha Arshiya Asfiya Asma Asiya Atiya Ayat Ayesha Azra Bareera Bushra Chandbi Dania Dilnaz Dua Erum Falak Farah Fareeda Farhana Farheen Farida Farzana Fatema Fatima Faiza Fauzia Firdaus Gulnaz Habiba Hafsa Hajra Haleema Hamida Hana Haniya Hasina Heena Hiba Hina Huma Humaira Husna Iffat Inaaya Inaya Insha Iqra Iram Irum Ishrat Jannat Jasmin Jasmine Jaweria Kainat Kaneez Kausar Khadija Khatija Khushnuma Kulsum Laiba Lubna Madiha Maheen Mahek Mahira Mahnoor Maimuna Malika Mannat Mariyam Maryam Masuma Mehak Mehnaz Mehreen Mehrunnisa Memoona Mumtaz Munira Muskaan Muskan Nabila Nadia Nafisa Naghma Nahid Naila Naima Najma Nargis Nasreen Naz Nazia Nazima Nazneen Nida Nikhat Nilofar Nimra Nishat Noorjahan Nusrat Parveen Qamar Rabia Raheela Rahila Raisa Rashida Raziya Rehana Reshma Rida Rizwana Rubina Rukhsana Rukhsar Rukaiya Ruqaiya Saba Sabiha Sabina Sabrina Sadaf Sadia Safa Safiya Saima Saira Sajida Sakina Salma Samina Samira Samreen Sana Sania Sara Sehar Shabana Shabnam Shagufta Shaheen Shaheena Shahnaz Shaista Shama Shameem Shazia Sheeba Shehnaz Shifa Shirin Sidra Suhana Sultana Sumaiya Tabassum Tahira Tanzeela Tasneem Tooba Uzma Wajiha Warda Yasmeen Yasmin Yusra Zahra Zaiba Zainab Zakia Zara Zareen Zeba Zeenat Zehra Zoha Zohra Zoya Zubaida Zulekha
-# Christian names, Goa, Kerala, the North-East and everywhere else
-Aaron Abraham Adam Adrian Agnel Aidan Alan Albert Alex Alexander Alfred Allan Allwyn Aloysius Alwyn Andre Andrew Anthony Antony Ansel Arnold Arthur Augustine Austin Basil Ben Benedict Benjamin Benny Bernard Blaise Bosco Brandon Brian Bruno Bryan Caleb Calvin Carl Cedric Charles Chris Christopher Christy Clarence Clement Clifford Clive Clyde Colin Conrad Cyril Damian Daniel Darren Darryl David Dean Denis Dennis Denzil Derek Derrick Desmond Dominic Donald Douglas Dylan Eden Edgar Edmund Edward Edwin Eli Elias Elijah Elroy Elton Elvis Emmanuel Enoch Eric Ernest Ethan Eugene Evan Felix Fernando Francis Frank Franklin Fred Frederick Gabriel Gavin Geoffrey George Gerald Gerard Gilbert Glen Glenn Godfrey Godwin Graham Greg Gregory Harold Harry Henry Herbert Howard Hubert Ian Ignatius Isaac Isaiah Israel Ivan Jack Jackson Jacob Jaden James Jamie Jared Jason Jeff Jeffrey Jeremiah Jeremy Jerome Jerry Jesse Jesus Jim Jimmy Jobin Joe Joel John Johnny Johnson Jojo Jonah Jonathan Jordan Jose Joseph Josh Joshua Joy Judah Jude Julian Julius Justin Keith Kelvin Ken Kenneth Kenny Kevin Lancelot Larry Lawrence Lazarus Lennon Leo Leon Leonard Leroy Leslie Levi Lewis Liam Lincoln Lloyd Logan Louis Luca Lucas Luis Luke Luther Malcolm Manuel Marcus Mario Mark Marshall Martin Marvin Mathew Matthew Matt Maurice Max Maxwell Melvin Melwyn Michael Micah Mike Miles Milton Moses Nathan Nathaniel Neil Nelson Nicholas Nick Nigel Noah Noel Norman Oliver Oscar Oswald Owen Pascal Patrick Paul Percy Perry Peter Philip Phillip Prince Ralph Ravi Ray Raymond Reagan Reuben Rex Richard Rick Rob Robert Robin Rocky Rodney Roger Roland Ronald Ronnie Rony Roshan Ross Roy Royston Russell Ryan Sam Samson Samuel Savio Saul Scott Sean Sebastian Selwyn Seth Shane Shaun Shawn Shelton Silas Simon Solomon Stanley Stephen Steve Steven Stuart Sunny Sylvester Ted Terence Terrence Terry Theodore Thomas Tim Timothy Titus Tobias Tom Tony Trevor Tyler Valerian Valentine Vernon Victor Vincent Vivian Walter Wayne Wesley Wilfred William Willie Wilson Winston Xavier Zachary
-Abigail Ada Adele Agatha Agnes Alice Alicia Alison Amanda Amber Amelia Amy Andrea Angel Angela Angelica Angelina Anita Ann Anna Annabelle Anne Annette Annie April Ashley Audrey Ava Barbara Beatrice Bella Bernadette Bertha Bethany Betty Beverly Blessy Brenda Bridget Brittany Camila Candice Carmen Carol Caroline Catherine Cecilia Celine Charlotte Chelsea Cherish Cheryl Chloe Christina Christine Cindy Claire Clara Claudia Clementina Colleen Courtney Crystal Cynthia Daisy Danielle Daphne Dawn Deborah Delilah Della Denise Diana Diane Dolores Donna Dora Doreen Doris Dorothy Edith Edna Eileen Elaine Eleanor Elena Eliza Elizabeth Ella Ellen Elsa Elsie Emily Emma Erica Erika Esther Ethel Eunice Eva Evangeline Eve Evelyn Faith Felicia Fiona Flavia Flora Florence Frances Freda Gabriella Gail Gemma Georgia Geraldine Gertrude Gina Giselle Gladys Glenda Gloria Grace Greta Hannah Harriet Hazel Heather Heidi Helen Helena Hilda Hope Ida Irene Iris Isabel Isabella Ivy Jackie Jacqueline Jane Janet Janice Jean Jemima Jenna Jennifer Jenny Jessica Jessie Jill Jincy Joan Joanna Jocelyn Josephine Joyce Judith Judy Julia Juliana Julie Juliet June Karen Kate Katherine Kathleen Kathy Katie Kelly Kimberly Kristen Laura Lauren Leah Lena Leticia Lidia Lilian Lily Linda Lisa Lois Lorna Lorraine Louisa Louise Lourdes Lucy Lydia Lynette Lynn Mabel Madeline Magdalene Maggie Marcia Margaret Maria Marian Marie Marilyn Marina Marlene Martha Mary Matilda Maureen Megan Melanie Melissa Mercy Merlin Michelle Mildred Miriam Molly Monica Muriel Myra Nancy Naomi Natalie Natasha Nicole Nina Noella Nora Norma Olga Olive Olivia Pamela Patricia Paula Pauline Pearl Peggy Penelope Petra Philomena Phoebe Phyllis Precilla Priscilla Prudence Rachel Rebecca Regina Rhoda Rita Roberta Rosa Rosalind Rose Rosemary Rosie Roslyn Ruby Ruth Sabrina Sally Samantha Sandra Sarah Selina Serena Sharon Sheila Shelly Shirley Sofia Sonia Sophia Sophie Stacy Stella Stephanie Susan Susanna Suzanne Sylvia Tabitha Tamara Tammy Teresa Theresa Tiffany Tina Tracy Treesa Ursula Valerie Vanessa Vera Verna Veronica Victoria Viola Violet Virginia Vivian Wendy Wilma Yvonne Zelda Zoe
-# Sikh names
-Amandeep Amanpreet Amarjeet Amarjit Amrik Amritpal Angad Anmol Arshdeep Avtar Baldev Balbir Baljeet Balwinder Bhagat Bhupinder Charanjit Daljit Daljeet Davinder Dharminder Didar Diljit Fateh Gagandeep Gurbaksh Gurcharan Gurdeep Gurjeet Gurleen Gurmeet Gurnoor Gurpreet Gursharan Gurvinder Harbhajan Hardeep Hargobind Harinder Harjeet Harjinder Harjot Harkirat Harleen Harman Harmanpreet Harmeet Harnaaz Harpreet Harsimran Harvinder Inderjeet Iqbal Jagjit Jagmeet Jasbir Jasdeep Jasjit Jasleen Jasmeet Jaspal Jaspreet Jaswant Jaswinder Jatinder Jeet Jora Kamaljeet Karamjit Karanveer Khushwant Kirandeep Kirpal Kulwant Kulwinder Lakhbir Lakhwinder Lovepreet Mandeep Maninder Manjeet Manjit Manmeet Manmohan Manpreet Manvir Mehar Milkha Mohinder Navdeep Navjot Navneet Navpreet Nihal Nimrat Onkar Parminder Paramjit Pritam Prabhjot Prabhleen Rajinder Rajvir Ramandeep Randeep Ranjodh Ravinder Roopinder Rupinder Sahib Sandeep Sarabjit Satinder Satnam Satwinder Simranjeet Sukhbir Sukhdev Sukhdeep Sukhjinder Sukhwinder Surinder Surjit Tajinder Taranjit Tejinder Upinder Varinder Vikramjit Yadwinder Yuvraj
-# Parsi and Jewish names
-Adi Ardeshir Aspi Behram Boman Burzin Cyrus Darius Dinshaw Farokh Firdaus Freddy Freny Homi Hormazd Hutoxi Jamsetji Jehangir Jehan Kaizad Kayomard Keki Kersi Khorshed Maneck Meher Navroz Nariman Nergis Nusli Percy Perin Pheroze Pirojsha Rohinton Roshan Rustom Rustam Sam Shapoor Sharmin Shernaz Sohrab Soli Tehmina Zal Zarine Zubin
-Aviv Avraham Chaim Chaya Dov Eitan Ezra Gideon Hadassah Itai Levi Menachem Miriam Mordecai Moshe Noam Rivka Shimon Shlomo Shmuel Shoshana Tamar Uri Yael Yair Yitzhak Yonatan Yosef Ze'ev
-# South Indian, Bengali, Odia, Assamese, North-East and Nepali names that are missing above
-Abirami Adhavan Akshara Amudha Anbu Aravind Arumugam Arunachalam Ashwin Bhuvana Boopathi Chandrika Chidambaram Damodaran Devaki Dhanalakshmi Ezhil Ganapathi Gomathi Gowri Gowtham Hariharan Ilango Indumathi Jagadeesh Janaki Jayalalitha Kamakshi Kannan Karthika Karunanidhi Kasturi Kavitha Kumaran Kumaresan Lokesh Mahalakshmi Mani Manikandan Mariappan Mohanraj Murugan Muthu Nagarjuna Nalini Nandhini Naveen Nithya Padma Padmavathi Palani Parthiban Prabhakaran Raghavan Rajalakshmi Rajinikanth Ramachandran Ramya Ranganathan Revathi Sabarinathan Saravanan Sarath Sathish Selvam Selvi Senthil Shanmugam Sivakumar Sowmya Subramaniam Sundaram Suriya Swaminathan Tamilselvan Thirumal Thulasi Udhayan Vaishnav Vasanthi Velu Vetri Vijayakumar Vijayalakshmi Vinoth Yamuna
-Aniket Anirban Arindam Arijit Avik Bidisha Biswajit Debashish Debjani Dipankar Gourab Indrani Jagannath Joydeep Kakoli Kaustav Koushik Madhumita Mamata Mithun Moumita Niladri Parama Partha Paromita Piyali Prosenjit Rabindranath Rituparna Riya Rupam Saikat Sanchita Satyajit Sharmistha Shubhasree Snehasish Souvik Subhas Subrata Sudipta Sukanta Swapan Swarnali Tanmoy Tapas Tithi Uttam
-Bhaichung Bhupen Biren Bishnu Chhiring Conrad Dawa Dipen Dorjee Gita Hima Jharana Kabita Karma Lalthanhawla Lhamo Mary Kom Nabam Neiphiu Pema Phurba Pasang Pem Prajwal Rongmei Sangay Sanjog Suman Tashi Tenzin Thinley Tshering Ugyen Wangchuk Zoramthanga
-# More names from India, the USA and Britain. Source: the open lists of the Faker project, MIT licence
-Aachal Aadhya Aadi Aahana Aarini Aarna Aarnav Abba Abbie Abeer Abha Abhimanyu Abhiram Adriana Adrienne Advaith Advay Advik Advika Adweta Adya Aimee
-Aishani Aizah Alec Alejandra Alejandro Alexa Alexandra Alexandria Alexis Alisha Allen Allison Alvin Alyssa Amaira Amara Ammi Ana Anay Anaya Andres
-Angie Ansh Antonio Anusha Anya Aradhana Ariana Ariel Arin Arunima Arya Ashlee Ashleigh Atharv Ati Autumn Avi Ayaana Ayushman Baba Bachittar Baghyawati
-Bahadurjit Bailey Bakhshi Balendra Balhaar Baljiwan Balvan Balveer Banjeet Barkha Barry Becky Belinda Beth Bethan Beverley Bhanumati Bhavani Bhavika
-Bhavini Bianca Bill Billy Bimala Bina Bishakha Blake Bob Bobby Bonnie Brad Bradley Brady Brandi Brandy Breanna Brendan Brent Brett Briana Brianna
-Brinda Brittney Brooke Bruce Bryce Caitlin Caitlyn Callum Cameron Candace Carla Carlos Carly Carole Carolyn Carrie Casey Cassandra Cassidy Cassie
-Cathy Cesar Chaaya Chad Chaitaly Chakradev Chakradhar Chakrika Chaman Chameli Champak Chanakya Chanchal Chandani Chandran Chandresh Charan Charita
-Charlene Charlie Charvi Chase Chasmum Chatresh Chatura Chavvi Chelsey Cheyenne Christian Christie Clare Clayton Clinton Cody Cole Collin Colton Connie
-Connor Conor Corey Cory Craig Cristian Cristina Curtis Dakota Dakshesh Dalaja Dalbir Dale Dalton Damien Damon Damyanti Dan Dana Danny Darika Darin
-Darlene Darpan Darrell Darsh Daryl Dave Dayamai Dayita Deanna Debbie Debra Declan Desiree Destiny Dev Devin Devon Dhriti Diamond Dillon Dipta
-Dominique Don Drew Duane Duncan Dustin Dwayne Earl Ebony Eddie Edhitha Eduardo Eesha Eiravati Ekaja Ekalinga Ekani Ekansh Ekanta Ekantika Ekapad
-Ekaraj Ekavir Ekbal Ekiya Ellie Elliot Elliott Erik Erin Eshana Eta Falan Faqid Faraj Faras Fariq Faris Finn Fitan Fiyaz Forum Frado Francesca
-Francisco Gabriela Gabrielle Ganga Gareth Garima Garrett Garry Gary Gaurang Gaurangi Gaurika Gautami Gayathri Geetika Gene Georgina Ghazanfar Gillian
-Girik Girindra Gordon Graeme Grant Gregg Gunbir Guneet Guy Gwendolyn Hailey Haley Hamsini Harinakshi Harita Harrison Harshil Hayden Hayley Hector
-Hemal Hemang Hemangini Hemani Hilary Hiral Hollie Holly Hooriya Hredhaan Hritik Hugh Hunter Huriya Iain Idika Ijaya Ikbal Ikshita Imaran Indali Ira
-Irya Ishani Ishanvi Ishwar Jaclyn Jade Jagat Jagrati Jagvi Jai Jaime Jairaj Jake Jalil Jalsa Janani Januja Janya Jasmit Javier Jayne Jeanette Jeanne
-Jeevika Jeffery Jemma Jermaine Jhalak Jillian Jo Joann Joanne Jodi Jodie Jody Johnathan Jon Jonathon Jorge Juan Kai Kaitlin Kaitlyn Kala Kalpit Kamya
-Kara Kari Karina Karl Karla Kashvi Katelyn Kathryn Katy Kayla Kaylee Kayleigh Kelli Kellie Kelsey Kendra Kent Kerri Kerry Keya Khadeeja Kiaan Kieran
-Kim Kimberley Kirk Kirsten Kirsty Krisha Krista Kristi Kristie Kristin Kristina Kristine Kristopher Kristy Krystal Kurt Kyle Kylie Laban Lacey Ladli
-Lajita Laksh Lakshit Lance Latasha Latoya Laurie Leanne Lee Leena Leigh Lekha Lesley Libni Lila Lindsay Lindsey Lipika Lohit Lonnie Lopa Loretta Lori
-Lucky Lynda Lynne Maanas Maanav Mackenzie Madison Mahika Mahmoud Makayla Malik Mallory Manbir Mandy Manthan Manya Marc Marco Mariah Marion Marisa
-Marissa Martyn Mason Mckenzie Meagan Meghan Mekhala Melinda Melody Mercedes Meredith Mia Michaela Micheal Michele Miguel Mikayla Mindy Miranda Misty
-Mitchell Mohamed Mohammedi Monique Morgan Mugdha Muhammed Naksh Neelima Netra Nichole Nicola Nicolas Nidra Niharika Nirja Nitara Odika Oeshi Ojas
-Ojasvi Om Omair Omaja Omisha Omkaar Omya Oni Onveer Orinder Osha Oviya Pahal Paige Pam Panini Parker Patty Pavani Pedro Penny Praneel Pranit Pratyush
-Preston Prisha Pushti Qabil Qadim Qarin Quincy Qushi Raagini Rachael Rachana Rachit Rachita Rajata Rajeshri Raksha Randall Randy Raven Rayaan Rayan
-Rebekah Reece Reginald Rehaan Renee Reva Rhonda Rhys Ria Ricardo Rickey Ricky Ridhi Riley Roberto Robyn Rohaan Ronith Ruben Rushil Sachi Saksham
-Samaksh Samesh Sanaya Sandy Sanya Sathvik Saumya Savannah Sayyid Selena Sergio Shannon Shari Shaurya Shawna Sheena Shelby Shelia Shelley Sheri Sherri
-Sherry Sheryl Shravya Sian Sierra Siya Sonya Spencer Stacey Stacie Stefanie Stewart Sudiksha Sue Suhani Summer Sydney Syed Talib Tamanna Tami Tammie
-Tanish Tanmayi Tanner Tarak Tasha Taylor Teerth Terrance Terri Toby Todd Tommy Toni Tonya Tracey Traci Tracie Travis Tricia Tripti Tristan Triveni
-Triya Troy Turvi Tyrone Ubika Ucchal Udant Udarsh Udyati Umang Unni Upadhriti Upasna Upkaar Upma Urishilla Urmi Urvi Vamakshi Vansha Vanya Varenya
-Vasana Vasatika Veda Vedhika Veer Vicki Vickie Vidhi Vinaya Vrishti Vritti Vyanjana Waida Wakeeta Wanda Warhi Warinder Warjas Warren Watika Wazir
-Whitney Widisha Wishi Wriddhish Wridesh Wyatt Xalak Xiti Yachana Yadavi Yagnesh Yahvi Yashasvi Yashawini Yashica Yashodhara Yashvi Yasti Yatan Yatin
-Yauvani Yesenia Yochana Yolanda Yoshita Yutika Yvette Zaitra Zansi Zarar Zarna Zashil Zayyan Zehaan Zilmil Zinal
+# First names of people from all communities. The app never says anything about where a name comes from. Sources: NOTICE.md
+# Very common: chosen from general knowledge
+Aamir Aarti Abhishek Aditya Ahmed Aisha Ajay Akash Ali Amit Ananya Anil Anita Anjali Ankit Anna Arif Arjun Aryan Asha Ashok Asif
+Ayesha Bilal Brian Daniel Danish David Deepak Dinesh Divya Elizabeth Emily Emma Faisal Faizan Farhan Fatima Ganesh Gaurav Geeta George Gurpreet Hamza
+Harpreet Harsh Hasan Hussain Ibrahim Imran Irfan James Jaspreet Jennifer Jessica John Joseph Jyoti Kajal Karan Kavita Kevin Kiran Komal Krishna Lakshmi
+Laura Linda Lisa Mahesh Manoj Manpreet Maria Mark Mary Meena Michael Mohammed Muhammad Mukesh Nazia Neha Nikhil Nisha Olivia Omar Pallavi Paul
+Peter Pooja Prakash Priya Rahul Raj Rajesh Ramesh Ravi Rekha Ritu Riya Robert Rohan Rohit Rukhsar Saba Sachin Salman Sameer Sana Sanjay
+Santosh Sarah Sarita Seema Shabana Shahid Shreya Shweta Simran Sneha Sunil Sunita Suresh Susan Swati Thomas Umar Varun Vijay Vikas Vikram Vishal
+Vivek William Yash Yusuf Zaid Zainab
+# Usual: usual spellings. Where several names look the same on the lips, these are shown first
+Aakash Aarav Aayush Abhijit Abid Ada Adil Ahmad Akhil Alan Alicia Aliya Aman Amar Amina Amy Anis Anne Anthony Anup Arman Arnav
+Arun Asad Asim Atif Barry Benny Betty Brandon Carl Carol Chelsea Christina Christine Christopher Christy Claire Crystal Daryl Dave Dennis Derek Dhiraj
+Dylan Eric Erica Eva Evan Farida Farooq Fred Gabriela Gary Gauri Gautam Gayatri Glenn Greg Hadi Hafiz Hailey Hana Haris Helena Hema
+Hina Hrithik Huzaifa Inaya Iqbal Irene Isha Ishaan Jack Jafar Jamil Jane Jay Jaya Jean Jeffrey Jesse Joan Joe Jonathan Judy Junaid
+Kaleem Karina Kartik Kathleen Kathy Kaushik Kelly Khadija Khushi Kimberly Lakshman Laurie Lee Leela Lena Leslie Lindsay Louis Lydia Lynn Mahmood Manjit
+Matthew Megan Megha Michelle Mohsin Muskan Nabil Nasir Naveen Neeraj Neeta Neil Nicholas Nicole Numan Omkar Osama Pawan Pradeep Pratik Praveen Preeti
+Puneet Rachel Rahil Rahman Rajeev Rakhi Rani Rehan Reza Ricky Rupinder Ruqaiya Sadiq Saeed Saira Salim Sara Satish Saurabh Sean Selina Sheetal
+Shelly Sherry Shoaib Sohail Sonia Sophia Stacy Stephanie Steven Stuart Suleman Sumit Tammy Tanya Tauseef Taylor Teresa Terrence Terry Tony Tracy Uma
+Umer Usha Vicky Vidya Yasin Yasmin Yunus Zayan Zeba Ziya Zohaib
+# Known: names of people from many countries, and surnames that at least 1 in 5,000 people in India have
+Aabid Aadil Aafiya Aaisha Aaliya Aaliyah Aaqib Aaradhya Aariz Aarohi Aaron Aarush Aashi Aasim Aatif Abbas Abdul Abdullah Abdur Abhay Abhijeet Abhilash
+Abhinav Abida Abigail Abirami Abraham Abrar Absar Abu Abubakar Adam Adarsh Adeeba Adeel Adele Adhavan Adi Aditi Adnan Adrian Advait Afaan Afaq
+Afjal Afreen Afroz Afsana Afsha Afsheen Aftab Afzal Agastya Agatha Agnel Agnes Ahad Ahsan Aidan Aijaz Aiman Aishwarya Ajinkya Ajit Ajmal Akanksha
+Akbar Akhtar Akram Akshara Akshat Akshata Akshay Akshita Alam Albert Aleena Alex Alexander Alfiya Alfred Alia Alice Alison Alka Allan Allwyn Alok
+Aloysius Altaf Alwyn Amaan Amanda Amandeep Amanpreet Amarjeet Amarjit Ambarish Amber Ameena Amelia Amey Amin Amir Amira Amisha Amitabh Ammar Ammara Amol
+Amrik Amrit Amrita Amritpal Amruta Amudha Anagha Anam Anamika Anand Anant Anas Anbu Andre Andrea Andrew Anees Angad Angel Angela Angelica Angelina
+Anika Aniket Anirban Aniruddha Anirudh Anish Anisha Anju Anjum Ankita Ankur Ankush Anmol Ann Annabelle Annette Annie Anoop Ansar Ansel Anshul Anshuman
+Antony Anuj Anupam Anuradha Anurag Anushka Anvi Anwar Aparna Apeksha Apoorva April Aqeel Aqsa Arav Aravind Arbaaz Archana Ardeshir Areeba Arfa Arfaat
+Arham Arijit Arindam Arisha Armaan Arnold Arohi Arpita Arsalan Arshad Arshdeep Arshiya Arthur Arumugam Aruna Arunachalam Arushi Arvind Asfiya Asghar Ashfaq Ashish
+Ashley Ashraf Ashutosh Ashwin Ashwini Asiya Aslam Asma Aspi Atharva Atiq Atiya Atul Audrey Augustine Aurangzeb Austin Ava Avik Avinash Aviv Avni
+Avraham Avtar Awais Ayaan Ayat Ayaz Ayub Ayush Azaan Azad Azam Azeem Azhar Aziz Azra Babar Badal Badar Bakhtiyar Bala Balaji Balbir
+Baldev Baljeet Balram Balwinder Barbara Bareera Bashir Basil Basit Beatrice Behram Bella Ben Benedict Benjamin Bernadette Bernard Bertha Bethany Beverly Bhagat Bhagyashree
+Bhaichung Bhairav Bharat Bharati Bhargav Bhaskar Bhavana Bhavesh Bhavin Bhavna Bhavya Bhumika Bhupen Bhupendra Bhupinder Bhushan Bhuvana Bidisha Bindu Bipin Biren Bishnu
+Biswajit Blaise Blessy Boman Boopathi Bosco Brenda Bridget Brijesh Brittany Bruno Bryan Burhan Burzin Bushra Caleb Calvin Camila Candice Carmen Caroline Catherine
+Cecilia Cedric Celine Chaim Chaitanya Chandan Chandbi Chandni Chandra Chandrakant Chandrashekhar Chandrika Charanjit Charles Charlotte Charu Chaya Cherish Cheryl Chetan Chhaya Chhiring
+Chidambaram Chinmay Chirag Chitra Chloe Chris Cindy Clara Clarence Claudia Clement Clementina Clifford Clive Clyde Colin Colleen Conrad Courtney Cynthia Cyril Cyrus
+Daisy Daksh Daksha Daljeet Daljit Damian Damini Damodaran Dania Danielle Daniyal Danyal Daphne Darius Darren Darryl Darshan Darshana Dattatray Davinder Dawa Dawn
+Dawood Dean Debashish Debjani Deborah Deepa Deepali Deepika Delilah Della Denis Denise Denzil Derrick Desmond Devaki Devansh Deven Devendra Devesh Devika Dhanalakshmi
+Dhananjay Dhanush Dharmendra Dharmesh Dharminder Dhaval Dheeraj Dhruv Diana Diane Didar Digvijay Diksha Dilawar Dilip Diljit Dilnaz Dilshad Dimple Dinshaw Dipankar Dipen
+Dipti Divyansh Diya Dolores Dominic Donald Donna Dora Doreen Doris Dorjee Dorothy Douglas Dov Dua Durga Durgesh Eden Edgar Edith Edmund Edna
+Edward Edwin Ehsan Ehtesham Eileen Eitan Eknath Ekta Elaine Eleanor Elena Eli Elias Elijah Eliza Ella Ellen Elroy Elsa Elsie Elton Elvis
+Emmanuel Enoch Erika Ernest Erum Esha Eshan Esther Ethan Ethel Eugene Eunice Evangeline Eve Evelyn Ezhil Ezra Fahad Fahim Faith Faiz Faiza
+Faizal Fakhruddin Falak Falguni Farah Fardeen Fareeda Farhana Farheen Farid Farokh Farrukh Farzana Fateh Fatema Fauzia Fawad Fayaz Fazal Felicia Felix Fernando
+Feroz Fiona Firdaus Firoz Flavia Flora Florence Frances Francis Frank Franklin Freda Freddy Frederick Freny Furqan Gabriel Gabriella Gagan Gagandeep Gail Gajanan
+Ganapathi Gargi Gautham Gavin Geetanjali Gemma Geoffrey Georgia Gerald Geraldine Gerard Gertrude Ghalib Ghazi Ghulam Gideon Gilbert Gina Girish Giselle Gita Gladys
+Glen Glenda Gloria Godfrey Godwin Gokul Gomathi Gopal Gopinath Gourab Govind Gowri Gowtham Grace Graham Gregory Greta Gulnaz Gulshan Gulzar Gurbaksh Gurcharan
+Gurdeep Gurjeet Gurleen Gurmeet Gurnoor Gursharan Gurvinder Habib Habiba Hadassah Hafeez Hafsa Haider Hajra Hakim Haleema Hamid Hamida Hammad Hanif Haniya Hannah
+Hansa Harbhajan Hardeep Hardik Hargobind Hari Hariharan Harinder Harini Harish Harjeet Harjinder Harjot Harkirat Harleen Harman Harmanpreet Harmeet Harnaaz Harold Haroon Harriet
+Harry Harsha Harshad Harshada Harshal Harshit Harshvardhan Harsimran Harvinder Hashim Hasina Hassaan Hassan Hazel Heather Heena Heidi Helen Hemangi Hemant Hemlata Henry
+Herbert Hetal Hiba Hidayat Hilal Hilda Hima Hiren Hisham Hitesh Homi Hope Hormazd Howard Hozefa Hubert Huma Humaira Humayun Husain Husna Hutoxi
+Huzaif Huzefa Ian Ibad Ida Idris Iffat Iftikhar Ignatius Ihsan Ikram Ilango Ilyas Imad Imtiyaz Inaaya Inam Inayat Inderjeet Indira Indrajit Indrani
+Indu Indumathi Insha Inzamam Iqra Iram Iris Irshad Irum Isaac Isabel Isabella Isaiah Ishan Ishaq Ishita Ishrat Ishtiyaq Ishwari Ismail Israel Itai
+Ivan Ivy Izhaan Jabbar Jackie Jackson Jacob Jacqueline Jaden Jaffar Jagadeesh Jagannath Jagdish Jagjit Jagmeet Jagruti Jalal Jamal Jameel Jamie Jamsetji Jamshed
+Janaki Janet Janhavi Janice Jannat Jared Jasbir Jasdeep Jasim Jasjit Jasleen Jasmeet Jasmin Jasmine Jason Jaspal Jaswant Jaswinder Jatin Jatinder Javed Jawad
+Jaweria Jayalalitha Jayant Jayashree Jayesh Jeet Jeff Jehan Jehangir Jemima Jenna Jenny Jeremiah Jeremy Jerome Jerry Jessie Jesus Jhanvi Jharana Jibran Jignesh
+Jill Jim Jimmy Jincy Jitendra Jitesh Joanna Jobin Jocelyn Joel Johnny Johnson Jojo Jonah Jora Jordan Jose Josephine Josh Joshua Joy Joyce
+Joydeep Judah Jude Judith Julia Julian Juliana Julie Juliet Julius June Juned Justin Jyotsna Kabir Kabita Kaif Kailash Kainat Kaizad Kakoli Kalim
+Kalpana Kalpesh Kalyani Kamakshi Kamal Kamala Kamaljeet Kamini Kamlesh Kamran Kanchan Kaneez Kanhaiya Kannan Kapil Karamjit Karanveer Kareena Karen Karim Karishma Karma
+Karthik Karthika Karuna Karunanidhi Kashan Kashif Kashish Kasturi Kate Katherine Katie Katrina Kausar Kaushal Kaustav Kavitha Kavya Kayomard Keerthi Keith Keki Kelvin
+Ken Kenneth Kenny Kersi Keshav Ketaki Ketan Keyur Khalid Khalil Khatija Khizar Khorshed Khurram Khurshid Khushboo Khushnuma Khushwant Kiara Kinjal Kirandeep Kirpal
+Kirti Kishan Kishore Kom Koushik Krish Kristen Kriti Kritika Krunal Kshitij Kuldeep Kulsum Kulwant Kulwinder Kumaran Kumaresan Kumari Kunal Kush Kusum Laiba
+Laiq Lakhbir Lakhwinder Lakshya Lalit Lalita Lalthanhawla Lancelot Larry Lata Latif Lauren Lavanya Lawrence Laxman Laxmi Lazarus Leah Lennon Leo Leon Leonard
+Leroy Leticia Levi Lewis Lhamo Liam Liaquat Lidia Lilian Lily Lincoln Lloyd Logan Lois Lokesh Lorna Lorraine Louisa Louise Lourdes Lovepreet Lubna
+Luca Lucas Lucy Luis Luke Luqman Luther Lynette Maaz Mabel Madan Madeline Madhav Madhavi Madhu Madhukar Madhumita Madhura Madhuri Madiha Magdalene Maggie
+Mahadev Mahalakshmi Mahboob Mahdi Maheen Mahek Mahendra Mahima Mahira Mahnoor Maimuna Maitri Majid Makarand Malati Malcolm Malika Malini Mamata Mamta Manali Manan
+Manasi Mandar Mandeep Maneck Mangesh Mani Manikandan Maninder Manish Manisha Manjeet Manjiri Manju Manjula Manmeet Manmohan Mannat Manohar Mansi Mansoor Manu Manuel
+Manvir Maqbool Maqsood Marcia Marcus Margaret Marian Mariappan Marie Marilyn Marina Mario Mariyam Marlene Maroof Marshall Martha Martin Marvin Maryam Masood Masuma
+Mateen Mathew Matilda Matt Maulana Maureen Maurice Max Maxwell Maya Mayank Mayur Mayuri Mazhar Medha Meenakshi Meera Meghana Mehak Mehar Mehboob Mehdi
+Meher Mehmood Mehnaz Mehreen Mehrunnisa Melanie Melissa Melvin Melwyn Memoona Menachem Mercy Merlin Micah Mihir Mikail Mike Mildred Miles Milind Milkha Milton
+Minal Minhaj Miriam Mirza Mitali Mitesh Mithun Mohammad Mohan Mohanraj Mohd Mohinder Mohini Mohit Moin Moinuddin Molly Monica Monika Mordecai Moses Moshe
+Moumita Mrunal Mubarak Mubeen Mudassir Muhsin Mujahid Mujeeb Mukhtar Mukta Mukul Mumtaz Munawar Muneeb Munir Munira Murali Muriel Murtaza Murugan Musa Mushtaq
+Muskaan Mustafa Mustaqeem Muthu Muzammil Myra Nabam Nabeel Nabila Nachiket Nadeem Nadia Naeem Nafisa Nagarjuna Nagesh Naghma Nahid Naila Naima Najeeb Najma
+Nakul Nalini Naman Namrata Nancy Nanda Nandan Nandhini Nandini Nandita Naomi Narayan Narendra Naresh Nargis Nariman Naseer Nasreen Natalie Natasha Nathan Nathaniel
+Nauman Naushad Navdeep Naved Naveed Navin Navjot Navneet Navpreet Navroz Nawaz Naz Nazim Nazima Nazneen Neel Neelam Neiphiu Nelson Nergis Nick Nida
+Nidhi Nigel Nihal Nihar Nikhat Nikita Nikunj Niladri Nilesh Nilima Nilofar Nimesh Nimra Nimrat Nina Niraj Niranjan Nirmala Nishant Nishat Nishi Nita
+Nitesh Nithya Nitin Nitya Niyati Nizam Nizamuddin Noah Noam Noel Noella Noman Noor Noorjahan Nora Norma Norman Nusli Nusrat Obaid Olga Olive
+Oliver Omer Onkar Oscar Oswald Owais Owen Padma Padmavathi Palani Pamela Pankaj Parag Parama Paramjit Paras Parminder Paromita Parth Partha Parthiban Parul
+Parvati Parveen Parvez Pasang Pascal Patricia Patrick Paula Pauline Pavan Pavitra Payal Pearl Peggy Pem Pema Penelope Percy Perin Perry Petra Pheroze
+Philip Phillip Philomena Phoebe Phurba Phyllis Pirojsha Piyali Piyush Poonam Prabhakar Prabhakaran Prabhjot Prabhleen Prabhu Prachi Pradip Pradyumna Praful Pragati Pragya Prajakta
+Prajwal Pramod Pranali Pranav Pranay Pranita Pranjal Prasad Prasanna Prashant Prateek Pratham Pratibha Pratiksha Pravin Precilla Prem Prerna Prince Priscilla Pritam Prithvi
+Priti Priyanka Priyansh Prosenjit Prudence Pruthvi Punit Purnima Purushottam Purva Pushkar Pushpa Qadir Qamar Qasim Qutub Rabia Rabindranath Radha Radhika Raees Rafi
+Rafiq Raghav Raghavan Raghu Raghunath Ragini Raheel Raheela Rahila Rahim Rais Raisa Rajalakshmi Rajan Rajani Rajat Rajendra Rajeshwari Rajinder Rajinikanth Rajiv Rajkumar
+Rajshree Raju Rajvir Rakesh Rakshit Ralph Ram Rama Ramachandran Ramakant Ramakrishna Raman Ramandeep Ramya Ranbir Randeep Ranganathan Ranjan Ranjana Ranjit Ranjodh Ranveer
+Rashid Rashida Rashmi Rauf Ravinder Ravindra Ray Raymond Raza Razi Raziya Reagan Rebecca Regina Rehana Rehman Renu Renuka Reshma Reuben Revathi Revati
+Rex Reyansh Rhoda Richard Rick Rida Riddhi Rina Rinku Rishabh Rishi Rishika Rita Ritesh Ritik Rituparna Rivka Riyaz Rizwan Rizwana Rob Roberta
+Robin Rocky Rodney Roger Rohinton Roland Ronak Ronald Rongmei Ronnie Rony Roopa Roopinder Rosa Rosalind Rose Rosemary Roshan Rosie Roslyn Ross Roy
+Royston Rubina Ruby Ruchi Ruchika Rudra Ruhi Rukaiya Rukhsana Rumaan Rupali Rupam Rupesh Rushikesh Russell Rustam Rustom Ruth Rutuja Rutvik Ryan Saad
+Saadiq Saanvi Sabarinathan Sabiha Sabina Sabir Sabrina Sadaf Sadhana Sadia Safa Safdar Safiya Safwan Sagar Sahib Sahil Sai Saif Saifuddin Saifullah Saikat
+Saima Sajid Sajida Sajjad Saket Sakina Sakshi Salahuddin Saleem Sally Salma Saloni Sam Samantha Samar Samarth Samiksha Samina Samir Samira Samreen Samruddhi
+Samson Samuel Sanchita Sandeep Sandesh Sandhya Sandra Sangay Sangeeta Sania Sanika Sanjana Sanjeev Sanjog Sanket Sanskruti Sapna Saqib Sarabjit Sarang Saraswati Sarath
+Saravanan Sarfaraz Sarfraz Sarika Sarim Saroj Sarojini Sarthak Sathish Satinder Satnam Satwinder Satyajit Satyam Saul Savio Savita Sayed Scott Sebastian Sehar Selvam
+Selvi Selwyn Senthil Serena Seth Shaan Shabbir Shabnam Shadab Shafiq Shagufta Shahbaz Shaheen Shaheena Shahnawaz Shahnaz Shahrukh Shahzad Shaikh Shailendra Shailesh Shaista
+Shakeel Shakir Shalini Shama Shameem Shamim Shams Shane Shankar Shanmugam Shantanu Shanti Shapoor Sharad Sharda Sharif Shariq Sharmila Sharmin Sharmistha Sharon Shashank
+Shashi Shaukat Shaun Shaunak Shawn Shayan Shazia Sheeba Sheela Shehnaz Shehzad Sheila Shekhar Shelton Shernaz Shifa Shilpa Shimon Shirin Shirley Shital Shiv
+Shiva Shivam Shivani Shivansh Shlomo Shmuel Shobha Shoshana Shraddha Shravan Shreyas Shridhar Shrikant Shrishti Shruti Shuaib Shubham Shubhangi Shubhankar Shubhasree Shyam Siddhant
+Siddharth Siddhesh Siddhi Siddique Sidra Silas Simon Simranjeet Siraj Sita Sivakumar Smita Smriti Snehal Snehasish Sofia Sohaib Soham Sohrab Soli Solomon Somnath
+Sonal Sonali Sonam Sonu Sophie Sourabh Sourav Souvik Sowmya Sri Sridevi Sridhar Srikanth Srinivas Srishti Stanley Stella Stephen Steve Subhan Subhas Subhash
+Subodh Subramaniam Subrata Sucheta Sudarshan Sudha Sudhakar Sudhir Sudipta Sufiyan Suhail Suhana Suhas Sujata Sujay Sujit Sukanta Sukhbir Sukhdeep Sukhdev Sukhjinder Sukhwinder
+Sulaiman Sultan Sultana Sumaiya Suman Sumeet Sumitra Sunanda Sundar Sundaram Sunny Supriya Surabhi Suraj Surekha Surendra Surinder Suriya Surjit Surya Susanna Sushant
+Sushil Sushma Suzanne Swaminathan Swapan Swapna Swapnil Swara Swarnali Sylvester Sylvia Tabassum Tabitha Taha Tahir Tahira Tajinder Talha Tamar Tamara Tamilselvan Tanay
+Tanaya Tanisha Tanmay Tanmoy Tanuja Tanveer Tanvi Tanzeela Tapas Tara Taranjit Tariq Tarun Tashi Tasneem Taufiq Tayyab Ted Tehmina Tejal Tejas Tejaswini
+Tejinder Tenzin Terence Theodore Theresa Thinley Thirumal Thulasi Tiffany Tim Timothy Tina Tithi Titus Tobias Tom Tooba Tousif Treesa Trevor Trisha Trupti
+Tshering Tulsi Tushar Tyler Uday Udhayan Ugyen Ujjwal Umair Umesh Unnati Upinder Uri Urmila Ursula Urvashi Usama Usman Utkarsh Uttam Uzair Uzma
+Vaibhav Vaidehi Vaishali Vaishnav Vaishnavi Valentine Valerian Valerie Vandana Vanessa Vani Varad Varinder Varsha Vasant Vasanthi Vasudha Ved Vedant Vedika Veena Velu
+Venkat Venkatesh Vera Verna Vernon Veronica Vetri Vibhav Victor Victoria Vidhya Vidyut Vignesh Vihaan Vijayakumar Vijayalakshmi Vikramjit Vikrant Vimala Vinay Vincent Vineet
+Vinita Vinod Vinoth Viola Violet Vipin Vipul Viraj Virat Virendra Virginia Vishnu Vishwajeet Vishwas Vivaan Vivian Vrinda Vrushali Wahab Wahid Wajid Wajiha
+Wakeel Waleed Walter Wangchuk Waqar Waqas Warda Wasim Wayne Wendy Wesley Wilfred Willie Wilma Wilson Winston Xavier Yadwinder Yael Yahya Yair Yamini
+Yamuna Yaqoob Yaseen Yashoda Yashwant Yasir Yasmeen Yitzhak Yogesh Yogita Yonatan Yosef Younus Yousuf Yug Yusra Yuvraj Yvonne Zachary Zaeem Zafar Zaheer
+Zahid Zahra Zaiba Zain Zakaria Zakia Zakir Zal Zameer Zara Zareen Zarine Zayd Ze'ev Zeenat Zeeshan Zehra Zelda Ziyaad Ziyad Zoe Zoha
+Zohra Zoramthanga Zoya Zubaida Zubair Zubin Zuhair Zulekha Zulfiqar
+# Less common: the lips must fit these better
+Aachal Aadesh Aadhya Aadi Aahan Aahana Aanchal Aarini Aarna Aarnav Aashiq Aayusha Aban Abba Abbie Abeer Abel Abha Abhimanyu Abhiram Abhirup Abinash
+Achintya Achuthan Achyuta Adriana Adrienne Adrija Advaith Advay Advik Advika Adweta Adya Afroza Afsar Afshan Aghilas Agnelo Ahaan Aienla Aimee Aindrila Ainul
+Aishani Aitilin Aizah Ajitpal Akashdeep Akhand Akhila Akhilesh Akhlaq Akila Akilan Akkamma Akriti Akshaya Akumla Alagu Alapan Alauddin Aldrin Alec Aleem Alejandra
+Alejandro Alekha Alekhya Alexa Alexandra Alexandria Alexis Alfaiz Alim Alisha Allen Allison Almas Aloke Alpa Alpesh Alvin Alyssa Amaira Amanullah Amara Amarinder
+Amarnath Amarpreet Amartya Ambalal Ambika Ambili Ambrose Ameya Amitava Amiya Amjad Ammi Ammulu Amogh Amreen Amrinder Amrish Ana Anaisha Anandhi Anandi Ananta
+Anantha Anasuya Anay Anaya Anbarasan Anbarasi Anbuselvan Anchal Andres Angie Angmo Angoori Anik Animesh Anindya Anisa Anjamma Anjan Anjana Anjaneyulu Anmoldeep Annamma
+Annapoorani Annappa Annapurna Annasaheb Annu Ansh Antara Antaryami Antima Antonio Anudeep Anuhya Anupama Anusha Anushri Anushya Anvit Anwesha Anya Aparajita Appalanaidu Appalaraju
+Appasaheb Aradhana Arashdeep Arati Aravindakshan Aravindan Areeb Aria Ariana Ariel Arifa Arin Aritra Arivazhagan Arjuna Arka Arnab Arnavaz Arpit Arshan Arshi Arul
+Arulmozhi Arunima Arup Arya Asadullah Asavari Asenla Ashlee Ashleigh Ashmita Ashoka Asit Asmat Asmita Asrar Astha Astrid Aswathy Aswini Atal Atanu Atharv
+Athira Athulya Ati Atifa Atoho Autumn Avadhoot Avani Avantika Avi Avnish Avyaan Awadhesh Ayaana Ayansh Ayushman Azhagan Baba Baban Babasaheb Babita Babul
+Bachittar Badri Badruddin Baghyawati Bahadurjit Bahram Baidyanath Baiju Baikuntha Bailey Baisakhi Bajirao Bakhshi Bakhtavar Bakul Balabhadra Balachandar Balamurugan Balan Balasaheb Balasubramaniam Balendra
+Balhaar Baliram Baljiwan Balkar Balraj Balvan Balveer Bandana Banita Banjeet Bankyntiew Banri Bansari Banteilang Bapu Bapusaheb Baqir Barasha Barkat Barkha Barnali Barsha
+Barun Basanta Basanti Basappa Basavaraj Basavaraju Basharat Bastian Batul Becky Belinda Bembem Benazir Beth Bethan Beverley Bhabani Bhadresh Bhagwan Bhagwandas Bhagya Bhagyalakshmi
+Bhakti Bhalchandra Bhanita Bhanu Bhanudas Bhanumati Bhargavi Bhausaheb Bhavani Bhavik Bhavika Bhavini Bhawna Bheemappa Bheemesh Bhikhabhai Bhimappa Bhimrao Bholanath Bhrigu Bhumi Bhupali
+Bhupesh Bhuvaneshwari Biaktluanga Bianca Bibhuti Bichitra Bidhan Bidyut Bijay Bijaya Bijayalaxmi Biju Bikash Bikram Bikramjit Bilkis Bill Billy Bimal Bimala Biman Bimola
+Bina Bincy Bineesh Binod Binoy Bipasha Biplab Biranchi Birendra Birsa Bishakha Bishal Bishnupriya Biswaranjan Bitupan Blake Blossom Bob Bobby Bonnie Bonny Bornali
+Brad Bradley Brady Brahmaiah Brahmanandam Brandi Brandy Breanna Brendan Brent Brett Briana Brianna Brinda Brittney Brooke Bruce Brundaban Bryce Buddhadeb Budhni Budhram
+Burhanuddin Burjor Bushara Caitlin Caitlyn Callum Cameron Candace Carla Carlos Carlton Carly Carole Carolyn Carrie Casey Cassandra Cassidy Cassie Cathy Cawas Celestine
+Cesar Chaaya Chad Chaitaly Chaithra Chakradev Chakradhar Chakrika Chaman Chameli Chami Champai Champak Chanakya Chanchal Chandana Chandani Chandiram Chandrababu Chandrabhan Chandrakala Chandran
+Chandrani Chandrappa Chandrasekar Chandrasekaran Chandrasekhar Chandresh Channabasappa Charan Charita Charlene Charlie Charmaine Charmi Charvi Chase Chasmum Chatresh Chatura Chavvi Chayanika Chelsey Chering
+Chetna Cheyenne Chimanlal Chinmoy Chinnaswamy Chinnu Chintan Chittaranjan Choden Chokkalingam Christian Christie Chubatoshi Clare Clayton Cleetus Clinton Cody Cole Collin Colton Connie
+Connor Conor Corey Cory Craig Cristian Cristina Curtis Dadasaheb Dagadu Daiaphi Dakota Dakshesh Dalaja Dalbir Dale Dalton Damanpreet Damayanti Damien Damodar Damon
+Damyanti Dan Dana Daniya Danny Darayus Darika Darin Darlene Darpan Darrell Darsh Dattatreya Daud Daya Dayamai Dayana Dayita Deanna Debabrata Debajit Debanjan
+Debashis Debasish Debbie Debdeep Debendra Debolina Debosmita Debra Declan Deendayal Deep Deepanshu Deependra Deepu Deki Delnaaz Delphine Desiree Destiny Dev Devanshi Devappa
+Devaraj Devaraja Devayani Devdatta Devin Devon Dhairyasheel Dhanaji Dhananjaya Dhanasekaran Dhanashree Dhanashri Dhaneswar Dhara Dharani Dharmaraj Dharti Dhirubhai Dhriti Dhruba Dhrubo Dhruvi
+Dhwani Diamond Dibyendu Digambar Diganta Diki Dilbagh Dilipbhai Dilli Dillon Dilpreet Dineshan Dinkar Dinyar Dipanwita Dipesh Dipjyoti Dipta Diptendu Diptiben Disha Divit
+Divyanshi Dnyandev Dnyaneshwar Dnyaneshwari Dolkar Dolly Dolma Dominique Don Dondor Dosabhai Doulatram Doyel Draupadi Drew Droupadi Duane Dulari Duncan Durairaj Duraisamy Durgadevi
+Dushyant Dustin Dwayne Earl Easter Ebenezer Ebony Eddie Edhitha Eduardo Eesha Eiravati Ekaja Ekalinga Ekani Ekansh Ekanta Ekantika Ekapad Ekaraj Ekavir Ekbal
+Ekiya Elango Elangovan Eldho Ellie Elliot Elliott Erach Erik Erin Eshana Eshwar Eswari Eta Ezhilarasi Fabian Falan Falgun Fali Faqid Faraj Faras
+Faredoon Fariq Faris Feroza Finn Fitan Fiyaz Fiza Forum Frado Francesca Francisco Gabrielle Gadadhar Gajendra Ganga Gangadhar Gangadhara Gangamma Ganpat Gareth Garima
+Garrett Garry Gauhar Gaurang Gaurangi Gauransh Gaurika Gautami Gautom Gayathri Geetika Gegong Gene Georgina Ghanshyam Ghazanfar Ghufran Gillian Girija Girik Girindra Giriraj
+Girishbhai Gitartha Gitashree Gnanasekaran Gobind Godavari Gopa Gopabandhu Gopakumar Gopala Gopalakrishnan Gopan Gope Gopesh Gopi Gopichand Gopika Gordon Govardhan Govindappa Gowramma Gracy
+Graeme Grant Greeshma Gregg Gulab Gulu Guna Gunasekaran Gunbir Guneet Gunjan Gurbachan Gurbir Gurdas Gurdev Gurinder Gurjant Gurjot Gurkirat Gurlal Gurmail Gurmukh
+Gursimran Gurtej Gururaj Guy Gwendolyn Gyanendra Habibullah Halappa Haley Hamsini Haneefa Hanumant Hanumanth Hanumantha Hanumanthappa Haradhan Harbans Harbir Hardev Harekrushna Harendra Haresh
+Haribhau Harika Harikrishna Harikrishnan Harinakshi Harishchandra Harita Harmandeep Harmohinder Harnam Harnoor Harpal Harrison Harshil Harshita Harsimrat Hashir Hasib Hasmukh Hassanand Hayden Hayley
+Hector Hemachandran Hemal Hemalatha Hemang Hemangini Hemani Hemanta Hemavathi Hetvi Hilary Hilla Himakshi Himani Himanshu Himanta Hira Hiral Hiro Hitendra Hmingthanga Hokato
+Hollie Holly Hooriya Hormuz Hredhaan Hridaan Hriday Hrishikesh Hritik Hugh Hunter Huriya Hutokshi Hymavathi Iain Iaishah Ibanrihun Ibemcha Ibetombi Ibobi Idika Ifra
+Ijaya Ikbal Ikshita Ila Ilayaraja Iliyas Imaran Imkongliba Imlikumzuk Immanuel Imna Imtiaz Inban Indali Inderpal Indranil Indubai Indulekha Ingocha Iniyan Intekhab Ipsita
+Ira Irya Isa Ishani Ishant Ishanvi Ishwar Ismat Israr Istiyaq Iswarya Itishree Izhar Jabeen Jacinta Jaclyn Jade Jagabandhu Jagadeesan Jagadeesha Jagan Jaganmohan
+Jagannatha Jagat Jagdeep Jagdev Jagdishbhai Jaginder Jagrati Jagriti Jagtar Jagvi Jahanara Jahangir Jai Jaideep Jaime Jaimin Jainam Jaipal Jaiprakash Jairaj Jaison Jake
+Jal Jalaja Jalaluddin Jalil Jalpa Jalsa Jamila Jamuna Jamyang Janabai Janak Janani Janardan Janarthanan Janki Januja Janya Jarbom Jashubhai Jaskaran Jaskirat Jasmit
+Jasoda Jasper Jassi Javier Jayachandran Jayadev Jayakumar Jayalakshmi Jayamma Jayanna Jayanta Jayanthi Jayantilal Jayaprakash Jayaram Jayaraman Jayasudha Jayati Jaykishan Jayne Jayshree Jaysingh
+Jaywant Jeanette Jeanne Jeevan Jeevika Jeffery Jemma Jermaine Jeroo Jethanand Jeyanthi Jhalak Jhano Jhansi Jhilik Jhuma Jhunu Jigar Jigmet Jigna Jijabai Jijo
+Jillian Jinal Jinu Jisha Jishnu Jitul Jiya Jo Joann Joanne Joby Jodi Jodie Jody Johnathan Jomon Jon Jonali Jonathon Jorge Josy Jotiba
+Joyeeta Joykumar Juan Jugal Jugraj Juhi Juri Jyotiranjan Jyotirmoy Jyotishman Kaberi Kabilan Kadambari Kai Kaikhushru Kailas Kailashben Kairav Kaitlin Kaitlyn Kala Kalaiarasan
+Kalaiarasi Kalaiselvan Kalaiselvi Kalavathi Kalpit Kamaraj Kamla Kamlakar Kamya Kanak Kanakadurga Kandarp Kanhu Kanika Kanimozhi Kanmani Kantilal Kanwal Kanwaljit Kara Karabi Karanbir
+Karandeep Kari Kariyappa Karl Karla Karpagam Karsan Karthi Karthikeya Karthyayani Kartikeya Kashifa Kashinath Kashmir Kashmira Kashvi Katelyn Kathiravan Kathryn Katy Kausalya Kauser
+Kaushlendra Kaveri Kavin Kavish Kawaljeet Kayla Kaylee Kayleigh Kayoze Kedar Keerthana Kekoo Kelli Kellie Kelsey Kempegowda Kendra Kent Kerri Kerry Kesavan Keshava
+Ketki Ketna Kewekhape Keya Khadeeja Khadga Khagen Khairunnisa Khanderao Khriehu Khushdeep Khushru Khyati Kiaan Kieran Kim Kimberley Kingsley Kinto Kipa Kiren Kirit
+Kirk Kirsten Kirsty Kirtan Kishanchand Kishor Kishori Kitboklang Kivi Koel Kokila Konkona Koteswara Koushani Kovalan Kowsalya Kranthi Krisha Krishiv Krishnakant Krishnamoorthy Krishnappa
+Krishnapriya Krishnaveni Krishnendu Krista Kristi Kristie Kristin Kristina Kristine Kristopher Kristy Krupa Krushna Kruti Krutika Krystal Kshitija Kughato Kulbir Kuljeet Kuljit Kultar
+Kumaraswamy Kumkum Kumudha Kundan Kunga Kunj Kunjabihari Kunjamma Kunjarani Kunzang Kurt Kusumlata Kuttan Kyle Kylie Laban Lacey Lachman Ladli Laeeq Lahari Lajita
+Lako Laksh Lakshit Lakshmamma Lakshmana Lakshmanan Lakshmidevi Lakshminarayanan Lalbiakzuala Lalduhoma Lalhmingthanga Lalithamma Laljibhai Lalmuanpuia Lalnunmawia Lalremsiami Lalrinfela Lalrinpuii Lalruatfela Lamphrang Lance Larihun
+Larissa Lasya Latasha Latoya Lavkush Laxmipriya Leander Leanne Leelavathi Leena Leigh Lekha Lekshmi Lesley Lester Lhakpa Liana Libni Liji Lila Lilavati Limawapang
+Lindsey Lingappa Lingaraj Lional Lionel Lipika Lipsa Lissy Liyaqat Lizy Lizzy Lobsang Loganathan Loganayaki Lohit Lokendra Loknath Lokumal Longri Lonnie Lopa Lopamudra
+Loretta Lori Lovely Lucia Lucky Lynda Lynne Maanas Maanav Machindra Mackenzie Madhan Madhavan Madhurima Madhusudan Madhusudhan Madison Magesh Mageshwari Mahadeva Mahadevappa Mahadevi
+Mahalaxmi Mahalingam Mahantesh Mahathi Mahavir Maheep Mahendrabhai Maheswari Mahfooz Mahika Mahinder Mahipal Mahmoud Mahua Mainak Maithili Maitreyi Makayla Malabika Malarvizhi Malavika Malay
+Malik Malkit Mallamma Mallappa Mallesh Mallesha Mallikarjun Mallikarjuna Mallory Malsawmtluanga Malti Mamang Man Manasa Manash Manbir Mandakini Mandira Mandy Mangala Manik Manimaran
+Manimegalai Manivannan Manja Manjappa Manjinder Manjot Manjunath Manjunatha Manjusha Mankhraw Manoharan Manoranjan Manshi Mansimran Mantasha Manthan Manvendra Manya Marc Marco Marghoob Mariah
+Mariam Mariamma Mariammal Marimuthu Marion Marisa Marissa Mariya Marlon Martyn Maruti Marykutty Mashal Mason Masrat Masroor Mathivanan Maulik Mawia Mayuresh Mckenzie Meagan
+Meenu Meghan Meherbai Mehernosh Mehfooz Mehjabeen Mehli Mehraj Mehtab Mehul Mehwish Mekhala Melinda Melody Memcha Menaka Mercedes Meredith Mia Michaela Micheal Michele
+Miguel Mikayla Milan Minati Minaxi Mindy Mingma Mini Minoo Minu Miraan Mirabai Miraj Miranda Mishka Misty Mital Mitchell Mithilesh Mitul Moanungsang Moazzam
+Mobina Mohamed Mohammedi Mohanan Mohanlal Monalisa Monique Moreshwar Morgan Moromi Mousumi Mridul Mridula Mrinal Mrinmoy Mrudula Mrunali Mrunmayee Mrunmayi Mruthyunjaya Mubashir Mugdha
+Mugilan Muhammed Mukarram Mukeshbhai Mukilan Mukund Muniraju Muniyandi Munna Murad Muralidharan Muralikrishna Murli Murlidhar Murugesan Murugesh Mushir Muslim Mussarat Muthukumar Muthuraman Muzaffar
+Mythili Naba Nabajyoti Nabanita Nabin Nachhattar Nadir Nafees Naga Nagamani Nagamma Nagaraj Nagaraja Nagarajan Nagaraju Nagarathna Nagendra Nageswara Naim Naina Naishadh Najmuddin
+Naksh Nalina Nallasivam Namdeo Namdev Nana Nanasaheb Nandagopal Nandakumar Nandhakumar Nandkishor Nandlal Nani Nanik Nanjappa Nanjunda Nanjundaswamy Narasimha Narasimhamurthy Narasimhan Narasimhulu Narhari
+Nari Narinder Narottam Narsinh Nashit Nasiruddin Natalia Nausheen Naval Navnath Navtej Navya Nayan Nayana Nayeem Nayna Naziya Nazma Nedumaran Neelima Neelu Neepa
+Neeru Neethu Neetu Nehal Neikhrietuonuo Nethravathi Netra Netravati Neville Nganba Nganthoi Ngawang Nibedita Nichole Nicola Nicolas Nidra Niharika Nikki Nila Nilakshi Nilanjan
+Nilotpal Nilutpal Nima Nimai Nimish Nimisha Ninad Ningappa Nirali Nirav Nirbhay Nirja Nirmal Nirmalya Nirosha Nirupam Nirvaan Nishikant Nishtha Nitara Nithish Nitu
+Nivedita Nivetha Nivrutti Niyaz Nooreen Nooruddin Norbu Noshir Nungsangla Nutan Nyra Odika Oeshi Oindrila Ojas Ojasvi Oken Om Omair Omaja Omana Omisha
+Omkaar Omprakash Omya Oni Onveer Orinder Osha Oviya Pabitra Padam Padmaja Padmapriya Pahal Paige Palak Palaniappan Palanisamy Pam Pandharinath Pandurang Panini Pankti
+Paoli Papon Parampreet Parashuram Paresh Pari Parismita Parker Parmanand Parneet Parshuram Parvathamma Patty Paulson Pavani Payel Pedro Penny Perumal Pervez Pervin Pesi
+Phulmani Phulo Phuntsog Pihu Pinaki Pinakin Pinal Pinki Piroja Pompi Ponnusamy Poongodi Poonguzhali Poorvi Poulami Prabha Prabhas Prabhat Prabhdeep Prabin Prabir Pradnya
+Pradnyesh Prafulla Prahlad Prajeesh Prakriti Pralhad Prameela Pramila Pranab Pranami Pranathi Praneel Pranit Pranjit Pranshu Prasanta Prasanth Prasenjit Prasitha Prasun Pratap Prathamesh
+Pratim Pratyush Pravallika Pravati Pravinbhai Preetha Preetinder Prema Premachandran Premji Premjit Premkumar Preston Princy Prisha Prithviraj Pritpal Priyabrata Priyadarshini Priyadharshini Priyanshu Priyaranjan
+Pruthviraj Puia Pulkit Purba Purna Pursho Purvesh Pushpaben Pushpalatha Pushpendra Pushti Puspanjali Puttamma Puttaraju Pynshngain Pynskhem Qabil Qadim Qaisar Qarin Qudsiya Quincy
+Quratulain Qushi Qutubuddin Raagini Rabinarayan Rachael Rachana Rachit Rachita Rachna Rafat Raghavendra Raghunathan Rahat Rahima Raima Rajabhau Rajagopal Rajaram Rajasekar Rajashekar Rajashekhar
+Rajashree Rajata Rajbir Rajdeep Rajeesh Rajendran Rajeshri Raji Rajib Rajini Rajmohan Rajnikant Rajnish Rajpal Rajvi Rajvinder Rajwinder Rajyalakshmi Raksha Raktim Ramadevi Ramakrishnan
+Ramalingam Ramana Ramanathan Ramappa Ramarao Ramasamy Ramashankar Rambabu Ramchand Ramchandra Ramdas Ramhluna Ramneek Ramsha Ramu Ranajit Randall Randy Rangarajan Rangaswamy Raosaheb Rashmiranjan
+Rashmita Rasik Rasika Rasool Ratheesh Rathinam Ratna Ratnamma Raven Ravichandran Ravikant Ravikumar Ravji Ravneet Rayaan Rayan Rayees Rayomand Razzaq Rebekah Reece Reginald
+Rehaan Reji Rejitha Remruata Remya Renee Renita Renjith Reshmi Resmi Reva Rhonda Rhys Ria Riaan Ricardo Richa Rickey Riddhima Ridhi Rifat Rigzin
+Rihaan Rikin Rikynti Riley Rimi Rimjhim Rinchen Rinkal Rinki Rinpuii Ritika Rituraj Ritwik Riyazuddin Roberto Robyn Rohaan Rohini Roja Roli Romita Ronith
+Roselin Roshni Rubaiya Ruben Rucha Ruchira Rudransh Rudresh Rugved Rukmini Rumana Rumi Runjun Rupjyoti Rupsa Rushil Ruttonji Rutvi Saadat Sabarinath Sabira Sabitri
+Sabu Sabyasachi Sachi Sachidananda Sachidanandan Sadanand Sadashiv Sadashiva Saddam Sadiya Saee Safina Sahana Sahar Sahebrao Sahiba Sahibjot Sahithi Saikiran Sainath Sajan Sajeev
+Saji Sakharam Sakhubai Saksham Sakthi Sakthivel Salauddin Salge Salkhan Salomi Samadhan Samaira Samaksh Saman Samaresh Sambasiva Sambhaji Sambit Samesh Samiullah Sampat Samrat
+Sanamacha Sanat Sanatan Sanath Sanatomba Sanaya Sanchari Sanchi Sandhiya Sandipan Sandy Sangappa Sanghamitra Sangram Saniya Sanjib Sanjivani Sanoop Santhanam Santhi Santhosh Santhoshi
+Sanya Saptarshi Sarada Saranya Sarbananda Sarbani Saroja Sartaj Sarvesh Saseendran Sasi Sasmita Saswata Sathvik Sathya Sathyaraj Satwant Satyabrata Satyanarayana Satyavan Satyavathi Satyendra
+Saudamini Saumil Saumya Savannah Savithri Savitri Savji Sayali Sayantan Sayeda Sayyid Seetharam Sejal Sekar Selena Selvakumar Selvan Selvaraj Senthilkumar Sentila Sentiyanger Sergio
+Seshadri Sewali Shabeena Shabina Shabista Shahaji Shahida Shahista Shahzeb Shaila Shailaja Shailja Shakeela Shakila Shakuntala Shalaka Shalu Shamik Shamima Shampa Shamshad Shamsher
+Shamshuddin Shanaya Shankaran Shannon Shanta Shantaram Shantha Sharada Sharadamma Sharafat Sharanappa Sharayu Shari Sharvari Sharwan Shashidhar Shashikala Shashikant Shaurya Shawna Shaziya Sheena
+Shefali Shelby Shelia Shelley Sheraz Shereen Sheri Sherin Sherly Sherri Sheryl Shibu Shiji Shikha Shilpi Shiraz Shirish Shirshendu Shivaay Shivaji Shivakumar Shivangi
+Shivanna Shivappa Shivaraj Shivarajkumar Shivendra Shobana Shobhana Shouvik Shrabanti Shravani Shravya Shreyashi Shreyasi Shrihari Shrijana Shrikrishna Shriniwas Shripad Shriram Shrutika Shubhada Shubhajit
+Shubhdeep Shubhi Shubhra Shujaat Shuvo Shyamlal Sian Sibasish Sibi Sibichan Siddamma Siddappa Siddaramaiah Siddhartha Siddu Sido Sierra Sijo Silpa Simarjeet Simra Sindhu
+Sini Sinu Sirajuddin Sireesha Sirisha Sitaram Siva Sivagami Sivakarthikeyan Sivaprakash Sivaraman Sivaranjani Siya Smit Smruti Smrutirekha Snehalata Sofiya Sohini Soma Somashekar Somra
+Sonya Soubhagya Soumen Soumi Soumyadeep Soundarya Sowjanya Sowmiya Spalzes Spencer Spoorthi Srabani Sravani Sravanthi Sreeja Sreejaya Sreejith Sreekala Sreekumar Sreelakshmi Sreelatha Sreelekha
+Sreenath Sreenivasan Sreenu Sreevidya Srijita Srilakshmi Srilatha Srilekha Srinivasa Srinivasulu Srinu Sripriya Srivalli Sruthi Stacey Stacie Stanzin Stefanie Stewart Subashini Subbalakshmi Subbarao
+Subbiah Subbulakshmi Subhadra Subhajit Subhalaxmi Subhankar Subhashree Subhasish Subhransu Subramanya Suchandra Sucharita Suchitra Sudam Sudarsan Sudeep Sudeshna Sudhanshu Sudharani Sudheesh Sudiksha Sudip
+Sue Sufiya Sugandh Suganthi Suganya Sugumar Suhani Suja Sujan Sujoy Sukanya Sukhjit Sukhmani Sukhpreet Sukhram Sukra Suku Sulabha Sulochana Suma Sumangala Sumanta
+Sumathi Sumati Sumbul Sumedha Sumesh Summer Sunaina Sundararajan Sundari Sunder Supongmeren Supraja Supratik Supriyo Suraiya Surajit Suresha Sureshbhai Sureshkumar Suruchi Suryakant Suryanarayana
+Suryansh Susamma Susanta Sushama Susheela Sushila Susmita Sutapa Suvendu Swagata Swagatika Swanand Swapnali Swaraj Swarali Swaran Swarna Swarnalata Swaroopa Swarup Swasti Swastika
+Sweety Sydney Syed Tabrez Tado Tahilram Tahseen Tajuddin Takam Talib Tamal Tamanna Tami Tamilarasan Tamilarasi Tamilselvi Tammie Tanaji Tanish Tanmayi Tanner Tanushree
+Tapan Tapash Tapati Tapir Taqi Tarak Tarali Tarannum Tarla Tarlochan Tasha Tashvi Tasleem Tathagata Tayyaba Teerth Tegh Tehmtan Tehseen Tejashree Tejashwini Tejaswi
+Tejendra Tejpal Temjen Terrance Terri Thamarai Thamizh Thangaraj Thangavel Thankachan Thankam Thara Thenmozhi Thilagavathi Thimmappa Thiru Thirumalai Thirumurugan Thoiba Thomaskutty Tiatoshi Tika
+Tilottama Tinu Tirupathi Tiyasha Toby Todd Tomba Tommy Tomo Tomthin Tomy Toni Tonya Tophan Toral Toshi Tracey Traci Tracie Travis Tresa Tribeni
+Tricia Tridib Trilochan Trilok Trimbak Trinadh Trinayan Tripti Trishaan Tristan Triveni Triya Troy Tsering Tuhin Tuhina Tukaram Tulika Tundup Turvi Twinkle Tyrone
+Ubika Ucchal Udant Udarsh Uddhav Udhaya Udhayakumar Udita Udyati Ujwala Umaima Umamaheswari Umang Umme Unni Unnikrishnan Upadhriti Upasana Upasna Upendra Upkaar Upma
+Urishilla Urmi Urvi Urvish Utpal Utsav Uttara Vadivel Vadivukkarasi Vaidyanathan Vaisakh Valarmathi Vallabhbhai Valli Vamakshi Vamika Vamshi Vamsi Vanajakshi Vanitha Vanlalruata Vansha
+Vanya Varalakshmi Varaprasad Varenya Vartika Vasana Vasantbhai Vasantha Vasatika Vasavi Vasdev Vashi Vasudeo Vasudev Vasudevan Vasuki Vasundhara Vatsal Veda Vedhika Veer Veera
+Veerabhadra Veeranna Veeresh Velmurugan Venkanna Venkata Venkatalakshmi Venkataramana Venkatesan Venkateswara Venkateswarlu Venkatraman Vennila Venu Venugopal Vetrivel Viaan Vibha Vibhor Vicki Vickie Vidhi
+Vidit Vidula Vidyadhar Vijaya Vijayakanth Vijayan Vijaybhai Vijendra Vikheho Vilas Vimal Vinaya Vinayak Vinayan Vinodhini Vinu Viraf Viral Virupaksha Vishesh Vishram Vishrut
+Vishwa Vishwanath Vismaya Vispi Viswanathan Vithal Vitthal Vizo Vrishti Vritti Vrunda Vyanjana Vysakh Wafa Wahida Waida Wakeeta Wali Wanda Wanphrang Wansuk Wapang
+Warhi Warinder Waris Warjas Warren Watika Wazir Whitney Widisha Wishi Wriddhish Wridesh Wyatt Xalak Xerxes Xiti Yachana Yadagiri Yadavi Yagnesh Yahvi Yaima
+Yallappa Yam Yangchen Yanger Yankee Yashasvi Yashaswini Yashawini Yashica Yashodhan Yashodhara Yashpal Yashvi Yasti Yaswanth Yatan Yater Yathish Yatin Yatish Yauvani Yawar
+Yazhini Yesenia Yeshi Yezdi Yochana Yogendra Yolanda Yoshita Yowa Yugal Yugandhar Yumri Yutika Yuvaan Yuvan Yuvaraj Yvette Zahida Zahoor Zaibunnisa Zaina Zainul
+Zaitra Zalak Zansi Zarar Zarna Zashil Zaverchand Zayyan Zehaan Zenobia Zhaleo Zia Ziauddin Zilmil Zinal Zonunmawia Zothanpuii Zuala Zuchamo
+# Rare: only used when the lips fit them clearly better
+Aabida Aadhavan Aaditya Aadvik Aafreen Aaira Aakanksha Aamina Aamna Aar Aarab Aaradhita Aas Aash Aasif Aasu Abdulla Abhayraj Abhigyan Abhilasha Abhilesh Abhiman
+Abhinandan Abhinesh Abhiraj Abhisar Abhishree Abir Achal Acharya Achhelal Adapa Adarsha Adinath Adityanath Adyashankar Afroj Agam Agarwal Agni Agrawal Ahammad Ahemad Ahilya
+Ahir Ainal Aishwaran Aiswarya Ajab Ajahar Ajam Ajaykumar Ajaypal Ajaysingh Ajeet Ajesh Ajgar Ajhar Ajimuddin Ajinath Ajith Ajitha Ajithkumar Ajmat Ajmer Ajmeri
+Akabar Akalesh Akaram Akela Akhatar Akki Akshit Akta Akul Akula Alagar Alagesan Alaka Alihasan Alikhan Alimuddin Alina Aliyas Allarakha Allu Alom Alpana
+Altab Amala Amanat Amaravathi Amarchand Amardeep Amarendra Amaresh Amarpal Amarsingh Amba Ambadas Ambar Ambaram Ambati Ambi Ambu Ambuj Amee Ameen Ameer Amichand
+Amirkhan Amiruddin Amirul Amish Amitkumar Amjid Amma Ammu Amrapali Amritlal Amrut Amrutha Amulya Amyra Anada Anadi Anandan Anandkumar Anandrao Ananth Ananthu Anantram
+Anar Anarul Anbar Anbarasu Anbazhagan Ancy Aneesh Anesh Anga Angu Anila Anilkumar Anima Anitha Anjaneya Anjani Anjar Anjinappa Annadurai Annamalai Anokhi Anowar
+Ansari Anshika Antu Anubhav Anubhuti Anugya Anuja Anul Anupa Anupkumar Anupriya Anusaya Anusree Anusuya Anveshita Anwarul Apoorv Appa Appaji Appala Appanna Apparao
+Apu Apurva Aqib Arasan Arasu Aravinda Arbaz Arbind Arish Ariyan Arju Arjunan Arjunsingh Arjunsinh Arlene Arora Arpan Arpana Arsad Arthi Aru Arulkumar
+Arulraj Arunagiri Arunita Arunkumar Arvindkumar Aryabhatta Asadul Asalam Asar Asaraf Asaram Asari Ashalata Asharaf Asharam Asharani Ashif Ashim Ashirwad Ashiya Ashokan Ashokkumar
+Ashu Ashwani Asik Asok Asokan Asraf Asraful Aswani Aswin Atabul Atahar Ataulla Ataur Ateeq Athar Atishay Atma Atmaram Atulanand Avadh Avan Avanti
+Avatar Avdhesh Avichal Avijit Aviral Avkash Avula Ayaj Ayan Ayisha Ayodhya Ayushi Ayyanar Ayyappan Azim Azimuddin Babai Babaji Babali Babalu Babarao Babariya
+Babaso Babli Babloo Babu Babua Babubhai Babulal Baburam Baburao Baburav Bachcha Bachchan Bachchu Bachu Bada Badavath Bade Badrilal Badrinath Badshah Bag Bagga
+Baghel Bahadur Bahid Bahu Baijnath Baikunth Bairagi Baisa Baji Bajrang Bajrangi Bake Bakkar Bal Balaguru Balai Balakrishna Balakrishnan Balakumar Balamurali Balappa Balaraj
+Balaraju Balaram Balaraman Balaso Balasubramani Balavant Balbhadra Balchand Baleshwar Balgovind Bali Balistar Baljit Balkaran Ballari Balmiki Balmukund Balu Baluram Balvant Balvinder Bamang
+Bamaniya Banarsi Banavath Bandari Bandaru Bandhan Bandhu Bane Bangali Banjara Banka Banmali Banna Bano Banoth Bansal Banshi Banshidhar Banshilal Bansi Bansilal Banti
+Banvari Banwarilal Bappa Bapuji Barani Barik Bariya Barman Barot Basa Basak Basamma Basant Basantlal Basar Basava Basavanna Basavaraja Basha Basir Baskaran Bastiram
+Basu Basudeb Basudev Bathula Bawa Bebi Beena Begum Behera Bela Belim Bengia Betu Bha Bhadra Bhadur Bhagabati Bhagaram Bhagavan Bhagawat Bhagchand Bhagi
+Bhagirath Bhagirathi Bhagu Bhagwansingh Bhagwant Bhagwat Bhagwati Bhagyashri Bhailal Bhaiya Bhaiyalal Bhajan Bhakta Bhan Bhanumathi Bhanuprakash Bhanupratap Bhanwar Bhanwarlal Bharadwaj Bharata Bharath
+Bharathi Bharatkumar Bharatlal Bharatsingh Bhardwaj Bhargava Bharti Bharu Bhat Bhati Bhatiya Bhatu Bhau Bhaumik Bhaurao Bhavarlal Bhavsar Bheem Bheemsen Bheeshma Bheru Bherulal
+Bherusingh Bhikaji Bhikam Bhikan Bhikari Bhikha Bhikhu Bhima Bhimaram Bhimashankar Bhimji Bhimraj Bhiyaram Bhoi Bhoj Bhojraj Bholaram Bhole Bholenath Bholu Bhoma Bhomaram
+Bhoop Bhopal Bhudev Bhujang Bhukya Bhulan Bhuneshwar Bhura Bhuraram Bhure Bhuri Bhuriya Bhuvan Bhuvanesh Bhuvaneshwar Bihari Bijendar Bijendra Bijesh Biji Bijoy Bijoya
+Bijuli Bikki Bilas Billa Billu Bind Binda Bindhu Binesh Bini Binu Bir Bira Biradar Biraj Biram Birbal Biri Birju Birsingh Bishan Bishnoi
+Bishram Bisht Bishwajit Bishwanath Bisnu Biswal Biswas Bittu Boddu Bodhan Boga Boini Boopalan Boro Bosir Boya Braham Brahma Brahmadatta Brahmakumari Brahmanand Brahmananda
+Brahmi Brajendra Brajesh Brajkishor Brajmohan Brajraj Brar Brihaspati Brijbhan Brijbhushan Brijbihari Brijkishor Brijlal Brijmohan Brijpal Brijraj Brindha Britto Buddha Buddhi Budharam Budhia
+Budhiram Bulbul Bunty Butt Chainsingh Chaitali Chaitu Chakali Chakor Chakra Chakraborty Chakrapani Chakravarti Challa Chamanlal Champalal Chand Chanda Chandak Chandar Chandel Chander
+Chandika Chandr Chandrabhaga Chandrabhushan Chandradeep Chandradev Chandrahas Chandrajeet Chandrakanta Chandrakanti Chandrakesh Chandrakiran Chandrakishor Chandrakumar Chandrama Chandramani Chandramauli Chandramohan Chandrapal Chandraprakash Chandrasen Chandrashekar
+Chandrasinh Chandraveer Chandu Chandulal Channa Channappa Chaoba Chapala Charanjeet Charansingh Chatar Chatur Chaturbhuj Chauhan Chaurasiya Chavada Chavan Chavda Chellam Chellapandi Chenaram Cheran
+Cherian Chetana Chethan Chhabila Chhabilal Chhavi Chhotan Chhote Chhotelal Chhotu Chhoturam Chidananda Chikkanna Chiman Chinku Chinnappa Chinnasamy Chinnathambi Chinni Chinta Chintaman Chintamani
+Chinthala Chintu Chiranjeevi Chiranji Chithra Chitta Chitti Chothmal Choudhary Choudhury Chudamani Chudasama Chunaram Chunilal Chunmun Chunni Daanish Dadaji Dadan Dadarao Dadaso Dagdu
+Daka Dakshayani Daktar Dalchand Dalpat Dalu Dalvir Dama Damor Damu Dandu Dangar Dangi Dar Dara Darbar Darji Darvesh Das Dasari Dasharath Dashrath
+Dasi Dasrath Dass Dastagir Dastagiri Dasu Datta Dattaram Dau Daulat Davis Dayal Dayalal Dayalu Dayanand Dayanidhi Dayaram Dayashankar Deb Debiprasad Debnath Debu
+Deeksha Deenbandhu Deepam Deepan Deeparam Deepchand Deepchandra Deepmala Deepnarayan Deepshikha Deepthi Deepti Deka Deo Derangula Desai Deshmukh Deva Devadas Devaji Devakinandan Deval
+Devanand Devanath Devang Devaram Devasena Devashish Devbrat Devchand Devdas Devdatt Devdutt Devendar Devi Devidas Devilal Devindra Devkaran Devki Devkinandan Devkumar Devlal Devnandan
+Devnarayan Devnath Devsingh Devu Devyani Dhamendra Dhan Dhanapal Dhanaraj Dhanaram Dhanasekar Dhandapani Dhanesh Dhaneshwar Dhani Dhaniram Dhanji Dhanpal Dhanpat Dhanpati Dhanraj Dhansingh
+Dhanvi Dhanya Dharam Dharambir Dharampal Dharavath Dharm Dharma Dharmadas Dharmadev Dharmanand Dharmandar Dharmaram Dharmaveer Dharmedra Dharmendar Dharmi Dharmik Dharu Dheeman Dhir Dhirendra
+Dhondiba Dhondiram Dhun Dhurv Dhyaan Dhyanendra Dibya Dikshit Dil Dildar Dileep Dilipkumar Dilipsingh Dillibabu Dillip Dilsad Dina Dinakar Dinakaran Dinanath Dineshkumar Dipak
+Dipali Dipanshi Dishita Divakar Divan Divi Diviya Divyanshu Diwan Dixit Dodiya Dogra Dola Doman Dorji Dost Drema Drishti Drupad Dudekula Dudhnath Dukhan
+Dukhi Dulal Dulare Duli Dulichand Durai Durgadas Durgalal Durgaprasad Durgaram Durjan Durlabh Durva Duryodhan Dwarika Dwarka Dwivedi Ediga Eijaz Ejaj Ejaz Ekanath
+Ekka Eklavya Ekram Ekramul Eliyas Elsy Elumalai Enamul Erfan Ersad Eslavath Esrail Eswaran Evaan Fagu Faheem Faijan Faim Faizaan Fajal Fakir Fakira
+Fareed Farha Farhad Farhat Farjana Farman Faruk Farukh Fathima Fayaj Fayyaz Fazil Fazlu Feroj Firasat Firoj Firoza Foolkumari Foram Fouzia Fulchand Gabbar
+Gabru Gaddam Gadi Gaffar Gafur Gaikwad Gajadhar Gajanana Gajanand Gajendran Gajjar Gaju Gajula Gambhir Gameti Ganapathy Gandham Gandharv Gandla Ganes Ganesan Ganesha
+Ganeshan Ganeshkumar Ganeshram Gangadharan Gangappa Gangaraju Gangaram Gangasagar Gangesh Gangotri Gangu Ganpati Garg Garib Garud Gaurish Gaurishankar Gaus Gavit Gayasuddin Geetam Geetha
+Genaram Ghanashyam Ghani Ghansham Ghasiram Ghuran Ginni Girdhar Girdhari Girdharilal Gireesh Giri Giridhar Girijesh Girja Girraj Gitanjali Gnanam Gnanavel Gobardhan Gobinda Gogoi
+Gohil Gokula Gola Goma Gomed Gopalakrishna Gopalkrishna Goparam Gora Gorakh Gorakhnath Gore Gorelal Gorkha Gosai Goswami Goud Gour Goutam Govinda Govindan Govindaraj
+Govindaraju Gowda Gowthami Goyal Guddi Guddu Gudia Gudiya Guguloth Gujjar Gujju Gulabchand Gulfam Gulfan Guljar Gulsher Gulzarilal Guman Gunaseelan Gunasekar Gundappa Gupta
+Gupteshwar Guriya Gurjar Gurnam Guru Gurucharan Gurudas Gurudev Gurunath Guruprasad Gurusamy Gurwinder Gyan Gyanchand Gyani Gyanu Gyasuddin Habibur Habil Hadiyal Hafij Hafijul
+Hage Haidar Hajarat Hajari Haji Hajira Hajrat Haldhar Halima Halpati Hameed Hameeda Hamja Hamsika Hanamant Hanip Hansika Hansini Hansraj Hansu Hansvi Hanuman
+Hanumanthu Hanumat Hara Haran Harchand Harcharan Hardas Hardayal Hare Hareesh Hareram Hargovind Hargun Haribabu Harichand Harichandana Harichandra Haricharan Haridas Haridwar Harihar Harikant
+Harikesh Harikishan Harikumar Harilal Harimohan Harinandan Harinarayan Harinath Harindar Harindra Hariom Haripal Hariprasad Haripriya Hariraj Hariram Harishankar Harishchand Harishkumar Harisingh Haritha Harivansh
+Harjit Harkesh Harshini Harsukh Harun Harvansh Haseena Hasem Hasen Hashmi Hasibul Hasin Hasini Hasmi Hasmuddin Hasnain Hasrat Haushila Havisha Havya Hekani Hem
+Hemanth Hemantkumar Hemaram Hemchandra Hemendra Hemsingh Het Himadri Himansh Himanshi Himesh Hiralal Hiraman Hiramani Hirani Hiraram Hit Hori Horilal Hoshiyar Hrushikesh Hukam
+Hukum Hun Hussan Hussein Hyder Ibomcha Idrish Imaad Imam Imamuddin Imdad Imteyaj Imtiyaj Indal Indar Inderjit Indhu Indra Indradev Indraj Indrajeet Indrakumar
+Indramani Indrapal Indrasen Indresh Insan Intaj Inus Iranna Irappa Irfana Irom Irsad Ishi Ishika Ishwarlal Islamuddin Israfil Israil Israt Istakhar Istekhar Isteyak
+Istyak Ivaan Jaat Jabed Jabid Jadav Jadeja Jadu Jafir Jaga Jagadish Jaganathan Jagarnath Jagatpal Jagbir Jagdamba Jageshwar Jaggi Jagmal Jagmohan Jagpal Jagu
+Jagvanti Jagveer Jahagir Jahar Jahir Jahur Jaiganesh Jailal Jainuddin Jainul Jairam Jaiswal Jakariya Jaker Jakkula Jalaj Jalam Jalandhar Jalaram Jalindar Jamalu Jamaluddin
+Jamir Jamna Jamsed Jamunadas Janakiraman Janam Janardhana Jangam Jangid Janmejay Jarina Jasimuddin Jasmeen Jasmer Jasraj Jasram Jasu Jasvinder Jatan Jatashankar Javid Javitri
+Jawahar Jawaharlal Jawed Jayan Jayanth Jayapal Jayaraj Jayaseelan Jayasree Jayavel Jaychand Jaydev Jaykaran Jaykumar Jaynarayan Jayveer Jeba Jeetan Jeetlal Jeetram Jeetu Jeeva
+Jessy Jetha Jetharam Jethava Jeyam Jharna Jhulan Jilani Jinesh Jinnat Jishan Jiten Jitend Jitendar Jitendrakumar Jitendrasingh Jithin Jiut Jiyalal Jiyan Jodha Joga
+Jogaram Jogendar Jogendra Jogi Jogindar Joginder Jogindra Jogu Johar Jokhan Jolly Joram Joshi Jothi Jothimani Jotiram Joydeb Juber Jugnu Julekha Julfekar Julfikar
+Jumman Jwala Jyothi Jyothsna Jyotiraditya Jyotsana Kabi Kabiraj Kabul Kadar Kadir Kadu Kafeel Kahar Kajod Kajol Kakarla Kaki Kaku Kalai Kalaimani Kalaivanan
+Kalam Kalamuddin Kalandar Kalandi Kaleeswaran Kalesh Kaleshwar Kali Kalicharan Kalidas Kalika Kalimuddin Kalimullah Kalimuthu Kalindi Kaliraj Kaliram Kalishankar Kaliya Kaliyappan Kallappa Kalloo
+Kalpu Kaluram Kalusingh Kalyan Kamaal Kamalakannan Kamalakant Kamalakar Kamalashankar Kamalesh Kamali Kamalkishor Kamalkumar Kamalsingh Kamaluddin Kamana Kamble Kamesh Kameshwar Kamod Kamru Kamruddin
+Kamu Kanagaraj Kanai Kanaka Kanaklata Kanakprasad Kanakpratap Kanal Kanaram Kanchana Kancharla Kanchu Kanda Kandasamy Kandukuri Kandula Kangana Kanha Kanhaiyalal Kaniya Kanji Kanniyappan
+Kansingh Kanth Kantha Kantharaju Kanti Kanwar Kanya Kapila Kapildev Kapoor Kaptan Kapu Karamat Karamchand Karamvir Karansingh Karanvir Karibasappa Karimulla Kariya Karmveer Karn
+Karna Karnail Karnan Karri Karthick Karthikeyan Karu Karulal Karunakaran Karuppaiya Karuppu Kasam Kashav Kashi Kashika Kashim Kashiram Kashmiri Kashyap Kasu Katariya Kathir
+Kathiresan Kathirvel Katravath Katta Kaushalendra Kaushalya Kaushiki Kavali Kavi Kavindra Kaviraj Kayam Kayum Kedari Kedarnath Kehar Kenchappa Kesaram Kesari Kesh Keshar Keshari
+Keshu Kesu Kethavath Keval Khairul Khaja Khaleel Khalek Khalik Kham Khan Khanday Khandu Kharadi Khatana Khatik Khatri Khatun Khem Khemaram Khemchand Khemraj
+Kher Kheta Khetaram Khiladi Khima Khokan Khokhar Khushali Khushbu Khushiram Khwaja Khyali Kifayat Kinkar Kinnera Kinu Kirankumar Kiranpal Kirat Kirsan Kirubakaran Kisan
+Kisana Kishanlal Kishna Kishorkumar Kishun Kismat Kisna Kisor Kisun Kittu Kobita Kokani Kokil Koli Kommu Komol Konda Kondapalli Konkana Koppula Korada Korim
+Koshti Kothapalli Koustubh Kripa Kripashankar Krishan Krishnadas Krishnakumar Krishnamurthy Krishnan Krishnanand Krishnapal Krishnaraj Krishnarao Krithika Kshatriya Kuber Kuddus Kudrat Kuki Kulbhushan Kulvinder
+Kumar Kumaravel Kumarpal Kumawat Kumbharam Kumud Kundu Kuni Kunja Kunjal Kunjbihari Kunnu Kuntala Kunti Kunwar Kuppu Kuppusamy Kurban Kuriakose Kuruba Kuruva Kushwah
+Kushwaha Kusuma Kuwar Kyamuddin Labh Lad Laddu Laduram Lahu Laishram Lakha Lakhan Lakhani Lakharam Lakhiram Lakhmi Lakshan Lakshmikant Lakshmipathi Lakum Lal Lalan
+Lalawmpuia Lalbabu Lalbahadur Lalbihari Lalchand Laldev Lalitha Lalitkumar Laljeet Lalji Lalla Lalli Lalman Lalmani Lalmohan Lalremruata Lalsingh Lalta Laltu Lalu Laluram Lanka
+Laskar Lateef Latha Lav Lavisha Lavkesh Lavlesh Lekhraj Likha Liladhar Lilly Lilu Limbaji Linga Lingala Lingam Lingaraju Lipi Lochan Lodhi Logu Lohith
+Loke Lone Lotan Luhar Maari Mable Macharla Machhi Madanlal Madanmohan Madansingh Madar Maddela Madesha Madha Madhava Madhavrao Madhesh Madhukumar Madhulika Madhumitha Madri
+Madurai Magar Magaram Magi Magilal Magray Mahabir Mahabul Mahadevan Mahadevaswamy Mahadu Mahajan Mahakal Mahan Mahanand Mahananda Mahant Mahanta Maharaj Maharaja Maharajan Maharana
+Mahasin Mahatab Mahebub Mahendar Mahendiran Mahendrakumar Mahendran Mahendrasingh Maheshkumar Maheshwar Maheshwaran Maheshwari Maheta Mahi Mahibub Mahim Mahindar Mahindra Mahipat Mahmud Mahtab Maibam
+Maina Maini Mainuddin Mainul Majhar Majnu Makhan Makrani Makunda Makwana Malar Malaram Malathi Malav Malaya Malde Malhar Malhari Maliram Malkhan Malla Mallela
+Mallik Mallika Mallu Maloth Malsawma Malviya Mamatha Mamidi Mamtaj Mamu Manak Manaram Manas Manbodh Manda Mandal Mandala Mandavi Manesh Manful Mang Mangal
+Mangalsingh Mangalya Mangat Mange Mangeram Mangi Mangilal Mangla Mangu Manibhushan Manickam Manikarnika Manikram Manikyam Manilal Manir Maniraj Maniram Manishankar Manishkumar Manivel Maniya
+Manjar Manjari Manjesh Manjunathan Manjur Manjushree Mann Manna Manojkumar Manorama Manpal Manraj Mansa Mansaram Mansharam Mansing Mansukh Mansuri Manta Manti Mantri Mantu
+Manzoor Marak Maran Mariyappan Markandey Markandeya Marutanjali Maruthu Masoom Masooma Mastan Mastar Masuk Mathur Matlub Maurya Mausam Mausami Mayaram Mech Meesala Meeta
+Meganathan Megharaj Meghna Meghnath Meghu Mehabub Merugu Mevada Mewalal Mihika Mimansa Mir Mirja Mishra Mishri Mishti Mistry Mit Mitan Mithi Mithlesh Mithu
+Mitra Mittal Miya Mobin Mofizul Mogal Mogili Mohabbat Mohandas Mohani Mohankumar Mohanram Mohansingh Mohanta Mohanty Mohar Mohommad Mohon Moirangthem Moji Mojibur Moli
+Momin Mondal Moni Monirul Monis Monisha Montu Monu Mool Moolchand Moorthy Mori Mosaraf Mosim Motaram Moti Motilal Motiram Mounika Movin Mrityunjay Mubarik
+Mudasir Mudavath Mudiraj Mudita Mudrika Mueen Mufeed Mufti Mujaffar Mujammil Mujibar Mukash Mukeem Mukeshkumar Mukherjee Mukhiya Mukhtiyar Mukhtyar Mukku Mukti Mukunda Mukut
+Mulayam Mulla Multan Multani Mumtaj Mun Munaf Munajir Munawwar Mundrika Muneer Munendra Munesh Muneshwar Muni Munilal Munim Muniraj Muniram Munish Muniya Muniyappa
+Muniyappan Muniyasamy Munja Munmun Munnalal Munshi Munsi Munsur Muntaj Munusamy Muralidhar Murari Murmu Mursaleen Murshid Murtaja Murtuja Murugavel Musafir Musha Mustak Mustufa
+Muthukrishnan Muthukumaran Muthulakshmi Muthumari Muthupandi Muthuraj Muthusamy Muthuvel Muthyala Muthyam Mydeen Naam Nabi Nag Nagalakshmi Nagappa Nagar Nagaram Nagaveni Nagayya Nagendar Nagendran
+Nageshwar Nagina Nagireddy Nagji Nagma Nagnath Nagu Nagur Naha Nahar Naheed Naidu Naik Naimuddin Nain Naitik Naiyar Najakat Najar Najim Najir Najiya
+Najmin Najrul Naju Nakum Nalla Nambi Namita Nanaji Nanak Nanalal Nand Nandakishor Nandalal Nandani Nandi Nandish Nandkumar Nandni Nandram Nandu Nanhe Nanhelal
+Nanji Nanke Nanku Nanu Nanuram Naorem Narad Narahari Narain Naran Narasappa Narayanan Narayanarao Narayani Narayanlal Narayansingh Narendrakumar Narendrasingh Nareshkumar Narmada Narpat Narsaiah
+Narsi Narsimulu Narsingh Naru Naseeb Naseem Naseema Nasima Nasru Nasruddin Nataraj Natarajan Nath Natha Nathiya Nathu Nathulal Nathuni Nathuram Natvar Nausad Nava
+Navanath Naveena Naveenkumar Navi Navratan Nawab Nayab Nayak Nayantara Nayka Nazeer Nazir Nazreen Neelakandan Neelkanth Neelofar Neerajkumar Negi Nehru Nemaram Nemchand Nemi
+Nemichand Nemsingh Nenaram Nenavath Nepal Nepali Nesar Nesha Neta Netaji Nethra Netrapal Neyaz Nigam Nighat Nijam Nimba Nimbaram Nimmala Ninama Ningaraju Ningthoujam
+Nirala Niranjana Nirmalkumar Nisar Nish Nishan Nishar Nishu Nitai Nithin Nitika Nitisha Nityanand Nivas Niyaj Niyamat Nohar Noorhasan Noori Noorulla Norat Nripendra
+Nupur Oinam Okram Ombir Ompal Omprakas Omvir Oraon Paankhi Padala Padmanabha Padmanabhan Padmini Pagadala Pahari Pahlad Pakash Pal Palan Palanikumar Palanivel Palash
+Palki Pallapu Pallav Paltan Paltu Pama Pammi Pampa Pamu Pancha Panchal Panchali Pancham Panchanan Panchanana Panchu Pandab Pandav Panday Pandian Pandit Pandiya
+Pandiyan Pandiyaraj Pandiyarajan Panduranga Pandya Pankajkumar Pannalal Panneer Panneerselvam Pannelal Papanna Pappusingh Paramanand Paramar Paramasivam Paramasivan Paramesh Paramesha Parameswari Paramjeet Paran Paranthaman
+Parasharam Parashurama Parasnath Parasram Parasu Parasuram Parasuraman Paravin Parbat Parbati Parbhu Parbin Pardesi Pardhan Parekh Parida Parihar Parikshit Parimal Parimala Parinita Pariniti
+Paritosh Parkash Parma Parmar Parmesh Parmeshwar Partap Parthasarathi Parthivi Parvat Parvathi Parvathy Parvesh Parvin Pashupati Pasupathi Pasupuleti Paswan Patal Patani Patel Pathak
+Pathan Patidar Patil Patiram Patni Paulraj Pavithra Pavithran Pawar Peer Pemaram Phiroz Phoolchandra Phul Pinaka Pinku Piraji Piru Pitam Pitambar Pittala Play
+Pon Ponnu Ponraj Poornima Popat Potnuru Pra Prabhati Prabhavati Prabhudas Prabhudayal Prabhulal Prabhunath Prabhuram Prabu Pradeepkumar Pradhan Praduman Pradyuman Prajapat Prajapati Prajith
+Prakas Prakasam Prakhar Pramad Pramodkumar Pran Praneeth Prasannakumar Prashansa Prashanth Pratapsinh Pratheesh Prathi Prathibha Prathviraj Pratigya Pratima Pratyasha Pratyusha Praveenkumar Pravesh Prayag
+Preet Preethi Preksha Premalatha Premchand Premchandra Premi Premlal Premlata Premnarayan Premnath Premprakash Premraj Premsagar Premshankar Preyash Pritika Pritish Priyadarshani Priyadarshi Priyali Priyamvada
+Priyanshi Prkash Prokash Prudhvi Puja Pujari Puli Punamchand Punaram Pundalik Puneeth Punita Punjabi Punya Puranmal Purn Purohit Purshottam Purushothaman Pushpam Pushparaj Putul
+Pyar Pyara Pyare Pyarelal Pyari Qureshi Raa Rabbani Rabbul Rabi Rabin Rabindra Rabiya Radhakishan Radhakrishna Radhakrishnan Radhamohan Radharaman Radhe Radhesham Radheshyam Radhu
+Rafeeq Raghavi Raghbir Raghubir Raghunandan Raghuraj Raghuram Raghuveer Ragupathi Rahaman Rahamat Raheem Rahi Rahid Rahiman Rahish Raina Raish Raja Rajababu Rajagopalan Rajaguru
+Rajak Rajakumar Rajam Rajamani Rajanna Rajapandi Rajappa Rajarajan Rajasekaran Rajavel Rajbahadur Rajbali Rajbhan Rajbhar Rajdev Raje Rajen Rajend Rajendar Rajendiran Rajendrakumar Rajendraprasad
+Rajendrasingh Rajes Rajeshkumar Rajeshwar Rajeswari Rajhans Rajia Rajik Rajina Rajindar Rajindra Rajitha Rajiya Rajjab Rajkaran Rajkishor Rajkumari Rajmal Rajman Rajmani Rajnarayan Rajnath
+Rajnesh Rajni Rajpurohit Rajput Rajsingh Rajul Rajuram Rajusingh Rajyawardhan Rakash Rakeshkumar Rakha Rakhe Rakib Rakshita Ralte Ramachal Ramachandra Ramachari Ramadas Ramadhar Ramagya
+Ramaji Ramalakshmi Ramamoorthy Ramanand Ramanath Ramani Ramanuj Ramar Ramaraj Ramaram Ramashish Ramashray Ramaswamy Ramavatar Ramayan Rambadan Rambahadur Rambalak Rambaran Rambha Rambhajan Rambharosh
+Rambhau Rambhavan Rambilas Ramchandar Ramcharan Ramdayal Ramdeen Ramdev Ramdhan Ramdhani Ramdhari Ramdular Ramendra Rameshbabu Rameshchand Rameshchandra Rameshkumar Rameshwar Ramgopal Ramhari Ramhet Ramireddy
+Ramjan Ramjanam Ramjani Ramjas Ramjatan Ramjeevan Ramji Ramjilal Ramjit Ramkaran Ramkesh Ramkishan Ramkishor Ramkishun Ramkripal Ramkrishn Ramkumar Ramlakhan Rammohan Rammurti Ramnandan Ramnarayan
+Ramnath Ramnivas Ramotar Rampati Ramphal Ramphool Ramprakash Ramprasad Rampratap Rampravesh Ramprit Rampyare Ramraj Ramrao Ramratan Ramsagar Ramsahay Ramsajivan Ramsaran Ramsevak Ramshankar Ramsingh
+Ramsundar Ramsurat Ramswaroop Ramudu Ramulu Ramveer Ramvilas Ramvilash Ramzan Rana Ranapratap Ranaram Randhir Rang Ranga Rangan Ranganath Ranganatha Rangappa Rangasamy Rangnath Rangu
+Ranjani Ranji Ranjini Ranjita Ranjith Ranjithkumar Ranju Ranu Ranvijay Rao Rasheed Rashika Rasid Rasida Rasu Ratan Ratanlal Ratansingh Rathi Rathod Rathor Rathore
+Ratilal Ratiram Ratnakar Ratnesh Rattan Raushan Rav Ravan Ravendra Ravichandra Ravidas Ravikiran Ravind Ravindar Ravindrakumar Ravindran Ravindranath Raviprakash Raviraj Ravish Ravishankar Rawal
+Rayudu Rayyan Reddy Reena Reet Rejaul Rekharam Renju Resham Reshama Revanna Reyaz Rezzak Rhea Riba Richhpal Ridheekaran Rifakat Rihana Rijwana Rimsha Rinkesh
+Rishipal Rishiraj Rishu Riyaj Riyajuddin Riyasat Riyazul Rizvan Rizvi Robiul Rohani Rohidas Rohim Rohitash Roj Roohi Roop Roopkishor Roshanlal Rosid Rosy Rouf
+Ruchir Rudal Rudranath Rudrappa Rukaya Rukmani Ruksana Ruma Rumpa Rupa Rupanjali Ruparam Rupchand Ruplal Rupnarayan Ruqayya Rushi Saan Sabita Sabur Sachchidanand Sachidanand
+Sadakat Sadhan Sadhu Sadir Safeer Safik Safikul Safiullah Sagarika Sageer Saha Sahab Sahabu Sahabuddin Sahad Sahadat Sahadev Sahajan Sahani Sahban Sahdev Saheb
+Sahendra Sahidul Sahin Sahiram Sahu Sahzad Saidul Saifi Saiful Saikia Sailu Sairam Saiyad Sajahan Sajeevan Sajina Sajith Sajiya Sajna Saju Sakal Sakaldeep
+Sake Sakhi Sakil Sakila Sakim Sakur Salamat Salendra Salik Salil Salimkhan Salini Salu Salvi Samal Samanata Samant Samarjeet Samat Sambhu Sameet Samim
+Saminathan Sampada Sampangi Sampath Sampathkumar Samraggi Samser Samshad Samsher Samsu Samsuddin Samsul Samu Samudra Samuvel Sanal Sanaullah Sandhyarani Sandip Sandipkumar Sane Sang
+Sanga Sangam Sangeet Sangeetha Sangita Sangma Sangu Sani Sanidhya Sanil Sanjaykumar Sanjaysingh Sanjeet Sanjeevan Sanjeevi Sanjeevkumar Sanju Sankalp Sankar Sankara Sankaran Sanki
+Sanoj Sanowar Sanskriti Sant Santan Santanika Santaram Santha Santhakumar Santkumar Santoshkumar Santra Santraj Santu Sanu Sanyasi Sapana Sarabjeet Sarafat Saraj Saral Sarala
+Saran Saras Saraswathi Saraswathy Sarat Sarathi Sarathkumar Saravanakumar Sarban Sarda Sardar Sarfaraj Sarfuddin Sarif Saritha Sarjan Sarjeet Sarjerao Sarju Sarkar Sarla Sarma
+Sarman Sarosh Saru Saruk Sarup Sarvan Sarvjeet Sarwar Sasidharan Sasikala Sasikumar Satendra Sathees Sathi Sathishkumar Satiram Satnarayan Satpal Satta Sattar Satveer Satyabhama
+Satyabhan Satyadev Satyanarayan Satyapal Satyaprakash Satyaveer Saud Saukat Saumitra Savaliya Savara Savaram Savari Savitha Sawai Sawan Sawant Saxena Sayam Sayan Seela Seelam
+Seena Seenivasan Sekh Selvamani Selvarani Selvarasu Sentu Serah Seraj Serajuddin Serajul Seru Sethi Sethu Sethupathi Seva Sevak Shaba Shabi Shabir Shabu Shabuddin
+Shadul Shafeeque Shafi Shaguun Shah Shahabuddin Shahalam Shahana Shahi Shahina Shahu Shahzada Shajahan Shajan Shaji Shaju Shakar Shakti Shakumbhari Shakya Shalabh Shaligram
+Shalim Sham Shamal Shambhavi Shambhu Shambhunath Shamser Shamshul Shamsuddin Shamu Shankarappa Shankari Shankarlal Shanker Shanmugavel Shanthi Shantilal Shapur Sharanjit Shardul Sharique Sharma
+Sharukh Shashibhushan Shashidhara Shashikumar Shashinath Shashwat Shastri Shatakshi Shatrudhan Shatrughan Shatrughna Shayantani Sheelendra Sheetala Sheetalaprasad Sheikh Sheldon Sher Shera Sherkhan Shesh Sheshmani
+Sheshnath Shetty Shibani Shibin Shikh Shilu Shimbhu Shimpi Shinde Shine Shipra Shiraj Shireen Shishir Shishpal Shishram Shishupal Shiuli Shivakant Shivanand Shivananda Shivanshi
+Shivaraja Shivaraju Shivaram Shivashankar Shivbalak Shivchand Shivchandra Shivcharan Shivdas Shivdayal Shivesh Shivji Shivkant Shivkaran Shivkumar Shivlal Shivmangal Shivmohan Shivnandan Shivnarayan Shivnath Shivpal
+Shivprasad Shivpratap Shivpujan Shivraj Shivram Shivsagar Shivshankar Shobhan Shobharam Shoeb Shokeen Showkat Shravankumar Shree Shreejesh Shresth Shreyansh Shreyash Shrichand Shridevi Shrimant Shrinath
+Shripal Shriya Shruthi Shubh Shubhendu Shuchita Shukla Shwetank Shwetha Shyama Shyamal Shyamala Shyamali Shyambabu Shyambihari Shyamdev Shyamji Shyamkumar Shyamsundar Shyamu Shyamveer Shylaja
+Sid Siddaraju Siddesh Siddik Siddika Sidhu Sidram Sikandar Silambarasan Silu Simhadri Simi Simranjit Singam Singar Singh Singha Sinku Sipahi Sipai Sirajul Sirigiri
+Sisodiya Sitara Sivabalan Sivaguru Sivaji Sivalingam Sivam Sivanesan Sivaprasad Sivaraj Sivaram Sivasakthi Sivasankar Siyaram Smitha Snehlata Snigdha Sobhana Sohal Sohan Sohanlal Sohansingh
+Sohit Solai Solanki Som Somanath Somanna Somasundaram Sombir Somdatt Someshwar Somraj Somu Somveer Sona Sonai Sonaji Sonakshi Sonaram Sonelal Soni Soniya Sonkar
+Soonu Sopan Sorab Soumya Sovan Soyam Sreedevi Sreehari Sreekanth Sreenivas Sreeraj Sridharan Srinivasan Sripathi Sriram Sriramulu Srivastava Stalin Stuti Subash Subba Subbaiah
+Subbarayudu Subbu Sube Subedar Subhani Subramani Subramanian Subramaniyan Subramanyam Suchita Sudakshina Sudalai Sudama Sudarshini Sudesh Sudevi Sudhakaran Sudhan Sudheendra Sudheer Sudhi Sudhirkumar
+Sufal Sugam Sugna Sugreev Sugrim Suguna Suhasini Sujal Sujana Sujatha Suji Sukesh Sukh Sukha Sukhadev Sukhan Sukharam Sukhchain Sukhe Sukhendra Sukhi Sukhlal
+Sukhpal Sukhveer Sukhvinder Sukla Sukriti Sukritika Sukul Sukur Sulabh Sum Sumant Sumar Sumayya Sumer Sumera Sumita Sumithra Sumukhi Sundara Sundarlal Sundram Suneetha
+Sunidhi Sunila Sunilkumar Sunitha Sunkara Sunkari Suprita Sur Surajbhan Surajmal Surajpal Surajsingh Surat Sure Suren Surend Surendar Surendrakumar Surendran Surendrasingh Sures Sureshbabu
+Suri Surjeet Surpal Suru Suruj Survi Suryabhan Suryakanti Suryamani Suryanarayan Suryaprakash Suryavanshi Sushanta Sushilkumar Sushmita Susila Suthar Suva Suvarna Suvas Suvash Suyash
+Swain Swami Swaminath Swaranjali Swathi Syam Syamala Syeda Taba Tadar Taimur Taj Tajmul Taju Take Taksh Taku Talari Talim Talluri Tamang Tandel
+Tandra Tania Tanishka Tank Tanu Tanvir Tanwar Tanzila Tapasi Tapeshwar Tapu Tarachand Taral Tarif Tarsem Taruna Taufeeq Taukir Tausif Tawseef Techi Tej
+Teja Tejaram Tejbahadur Tejmal Tejprakash Tejpratap Tejram Tejsingh Teju Tekchand Teli Telugu Tenu Thakkar Thakur Thambi Thanga Thangamani Thangapandi Thangarasu Thennarasu Thokchom
+Thorat Thota Thrity Tik Tikam Tikaram Tilak Tilakraj Tilakram Tillu Tilok Tinku Tirumala Tiwari Tohid Toko Tomar Toran Touseef Tribhuvan Triloki Tripurari
+Trivedi Tudu Tufail Tufani Tularam Tulasi Tulsa Tulshiram Tulsidas Tulsiram Tyagi Ubaid Udal Udaram Udaybhan Udayraj Udayveer Udit Ugrasen Ukil Ulfat Ullas
+Umadevi Umakant Umanath Umapati Umasankar Umashankar Umed Umeshkumar Upadhyay Upagya Uppala Uppu Urjita Usharani Vaagdevi Vaagishwari Vadher Vadi Vadla Vaghela Vaijanath Vairam
+Vaja Vala Valaram Vallabh Valmik Valmiki Valvi Vaman Vanaja Vanaraj Vanshika Vanshu Vanu Varatha Vardhaman Vardhan Varghese Varish Variya Varma Varu Varuna
+Vasa Vasan Vasanth Vasanthakumar Vasave Vashishth Vaskar Vasu Vats Vatsala Vedang Vedi Vedprakash Veeramani Veeran Veerappan Veeresha Veerpal Veeru Vegad Vel Velan
+Velpula Vemula Veni Venkatachalam Venkates Vennela Verma Vibhuti Vidur Vidushi Vidyanand Vidyasagar Vihan Vij Vijayaraj Vijaykumar Vijaypal Vijayraj Vijayshankar Vijaysingh Vijendar Viju
+Vikalp Vikash Vikesh Vikramsinh Vikranth Vilasrao Vimalesh Vimalraj Vinayagam Vindhyachal Vineesh Vineeta Vineeth Vineetha Vinesh Vinodkumar Vipinkumar Viram Virendar Virju Vishakha Vishali
+Vishan Vishnukant Vishnukumar Vishnupriya Vishun Vishwakarma Viswanath Vithoba Vivasvan Vivekananda Vividha Vora Vrijesh Vyankat Vyankatesh Vyas Wagay Waghmare Waheed Wahengbam War Waseem
+Yaar Yadav Yadu Yaduvanshi Yahiya Yakub Yameen Yashawant Yashika Yashin Yashveer Yasoda Yatendra Yerra Yesu Yogaraj Yogendar Yogeshkumar Yogeshwar Yogi Yogish Yohannan
+Yudhi Yukta Yumnam Yunush Zaara Zachariah Zarina Zayn Zaynab Zishan Zubeen Zuber Zulfikar
